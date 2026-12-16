@@ -317,7 +317,7 @@ def _send_resend_email(to_email: str, subject: str, html_body: str) -> bool:
         print("[outreach] RESEND_API_KEY missing!", flush=True)
         return False
     payload = {
-        "from": "Mustafa - Websipe <websipe@adeolearning.com>",
+        "from": "Mustafa - Websipe <mustafa@websipe.com>",
         "to": [to_email],
         "subject": subject,
         "html": html_body,
