@@ -24,6 +24,8 @@ jobs:
       - name: Run Daily Outreach Engine (up to 50 researched emails + followers filter)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           WHATSAPP_LINK: ${{ secrets.WHATSAPP_LINK }}

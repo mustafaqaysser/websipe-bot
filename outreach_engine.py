@@ -271,9 +271,7 @@ def _clean_text(html: str) -> str:
 
 
 def _gemini_pitch(title: str, url: str, site_text: str, whatsapp_link: str, is_follower: bool = False) -> dict | None:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return None
+    import ai_pool
     follower_note = (
         "This business ALREADY follows our Instagram @websipe.iq — mention that warmly in line 1! "
         if is_follower else ""
@@ -290,25 +288,11 @@ def _gemini_pitch(title: str, url: str, site_text: str, whatsapp_link: str, is_f
         "- End with a direct clickable link to my WhatsApp (" + whatsapp_link + ") OR inviting them to reply with a convenient time for a quick 5-minute call (NEVER say 'رد بكلمة تفاصيل').\n"
         "- Sign as: مصطفى — Websipe (@websipe.iq)."
     )
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json"},
-    }
-    for model_id in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest"):
-        for attempt in range(3):
-            try:
-                res = _http_json(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}",
-                    body, timeout=35,
-                )
-                raw = res["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(raw)
-            except Exception as e:
-                if any(c in str(e) for c in ("429", "500", "502", "503", "504")) and attempt < 2:
-                    time.sleep(10 * (attempt + 1))
-                    continue
-                break
-    return None
+    try:
+        raw = ai_pool.ai_chat([{"role": "user", "content": prompt}], json_mode=True, temperature=0.6, timeout=30)
+        return json.loads(raw)
+    except Exception:
+        return None
 
 
 def _send_resend_email(to_email: str, subject: str, html_body: str) -> bool:
@@ -373,33 +357,26 @@ def _ddg_search(query: str, limit: int = 10) -> list[dict]:
 
 
 def _gemini_batch_follower_pitches(handles: list[str], whatsapp_link: str) -> list[dict]:
-    """Generate tailored short Arabic pitches for up to 15 follower handles in ONE fast Gemini call."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or not handles:
+    """Generate tailored short Arabic pitches for up to 15 follower handles in ONE fast ai_pool call."""
+    import ai_pool
+    if not handles:
         return []
     prompt = (
         "You are Mustafa, founder of Websipe (@websipe.iq). These Instagram business accounts ALREADY follow @websipe.iq:\n"
         + "\n".join(f"- @{h}" for h in handles)
         + f"\n\nMy WhatsApp link: {whatsapp_link}\n"
-        "Return ONLY a JSON array of objects: [{\"handle\": \"...\", \"company_name\": \"...\", \"short_pitch\": \"...\"}].\n"
+        "Return ONLY a JSON object: {\"items\": [{\"handle\": \"...\", \"company_name\": \"...\", \"short_pitch\": \"...\"}]}.\n"
         "Each short_pitch must be 2-3 crisp sentences in Modern Standard Arabic mentioning they follow @websipe.iq, "
         "suggesting 1 specific way a modern website or motion-graphics reel would grow their clients, and ending with my WhatsApp link."
     )
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json"},
-    }
-    for model_id in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest"):
-        try:
-            res = _http_json(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}",
-                body, timeout=30,
-            )
-            arr = json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
-            if isinstance(arr, list):
-                return arr
-        except Exception:
-            continue
+    try:
+        raw = ai_pool.ai_chat([{"role": "user", "content": prompt}], json_mode=True, temperature=0.7, timeout=30)
+        parsed = json.loads(raw)
+        arr = parsed.get("items") if isinstance(parsed, dict) else parsed
+        if isinstance(arr, list):
+            return arr
+    except Exception:
+        pass
     return []
 
 

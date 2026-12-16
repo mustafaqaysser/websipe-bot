@@ -403,37 +403,26 @@ def act_schedule(chat_id, state: dict) -> None:
 
 
 def act_ideas(chat_id, state: dict) -> None:
-    """Dynamically generate 5 fresh, non-cliché viral Reel ideas in Fusha via Gemini
-    with 1-tap buttons to immediately trigger the video factory on any chosen idea."""
-    api_key = get("GEMINI_API_KEY")
+    """Dynamically generate 5 fresh, non-cliché viral Reel ideas in Fusha via ai_pool
+    (Groq 14,400/day -> Gemini -> OpenRouter) with 1-tap launch buttons."""
+    import ai_pool
     ideas: list[dict] = []
-    if api_key:
-        prompt = (
-            "You are the Creative Director of @websipe.iq (high-craft faceless motion-graphics & X-Ray explainer Reels). "
-            "Invent 5 FRESH, jaw-dropping, non-cliché viral Reel ideas in crisp Modern Standard Arabic (الفصحى السلسة). "
-            "Style benchmark: how supermarket anti-theft gates work, how NFC card skimming works from centimeters away, "
-            "hidden physical/digital engineering mechanics that look MIND-BLOWING in 3D/X-Ray motion graphics (30-45s). "
-            "NEVER suggest generic marketing clichés (no 'أخطاء إنستغرام' or 'عرض نهاية الأسبوع'). "
-            "Return ONLY a JSON array of 5 objects: [{\"title\": \"...\", \"hook\": \"...\", \"visual\": \"...\"}]."
-        )
-        body = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.95},
-        }
-        for model_id in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest"):
-            try:
-                res = http_json(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}",
-                    body, timeout=25,
-                )
-                raw = res["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = json.loads(raw)
-                if isinstance(parsed, list) and len(parsed) >= 3:
-                    ideas = parsed[:5]
-                    break
-            except Exception as e:
-                log(f"act_ideas {model_id} failed: {str(e)[:120]}")
-                continue
+    prompt = (
+        "You are the Creative Director of @websipe.iq (high-craft faceless motion-graphics & X-Ray explainer Reels). "
+        "Invent 5 FRESH, jaw-dropping, non-cliché viral Reel ideas in crisp Modern Standard Arabic (الفصحى السلسة). "
+        "Style benchmark: how supermarket anti-theft gates work, how NFC card skimming works from centimeters away, "
+        "hidden physical/digital engineering mechanics that look MIND-BLOWING in 3D/X-Ray motion graphics (30-45s). "
+        "NEVER suggest generic marketing clichés (no 'أخطاء إنستغرام' or 'عرض نهاية الأسبوع'). "
+        "Return ONLY a valid JSON object: {\"ideas\": [{\"title\": \"...\", \"hook\": \"...\", \"visual\": \"...\"}]}."
+    )
+    try:
+        raw = ai_pool.ai_chat([{"role": "user", "content": prompt}], json_mode=True, temperature=0.95, timeout=25)
+        parsed = json.loads(raw)
+        arr = parsed.get("ideas") if isinstance(parsed, dict) else parsed
+        if isinstance(arr, list) and len(arr) >= 3:
+            ideas = arr[:5]
+    except Exception as e:
+        log(f"act_ideas ai_pool failed: {str(e)[:120]}")
 
     if not ideas:
         ideas = [
@@ -453,7 +442,7 @@ def act_ideas(chat_id, state: dict) -> None:
             f"   🎯 الهوك: «{it.get('hook', '')}»\n"
             f"   🎬 المشهد: {it.get('visual', '')}"
         )
-    lines.append("\nاختر رقم الفكرة من الأزرار جوه حتى يشغّل المصنع عليها فوراً بصوت Riko 👇")
+    lines.append("\nاختر رقم الفكرة من الأزرار جوه (أو اكتبلي «نفذ فكرة 2») حتى يشغّل المصنع عليها فوراً بصوت Riko 👇")
     rows = [
         [(f"🎬 نفّذ فكرة {i}", f"run_idea_{i-1}") for i in range(1, min(4, len(ideas) + 1))],
         [(f"🎬 نفّذ فكرة {i}", f"run_idea_{i-1}") for i in range(4, len(ideas) + 1)],
@@ -623,6 +612,20 @@ def dispatch(chat_id, key: str, state: dict) -> None:
         try:
             idx = int(key.split("_")[-1])
             ideas = state["settings"].get("last_ideas") or []
+            if not ideas:
+                # Reload live bot_state.json from GitHub if runner restarted
+                import base64
+                try:
+                    resp = gh("GET", f"/repos/{BOT_REPO}/contents/bot_state.json")
+                    if isinstance(resp, dict) and resp.get("content"):
+                        live_bs = json.loads(base64.b64decode(resp["content"]).decode("utf-8"))
+                        ideas = (live_bs.get("settings") or {}).get("last_ideas") or []
+                        state["settings"]["last_ideas"] = ideas
+                except Exception:
+                    pass
+            if not (0 <= idx < len(ideas)):
+                send(chat_id, "⚠️ اضغط 💡 أفكار ريلز أولاً لتوليد قائمة أفكار جديدة.", menu_keyboard())
+                return
             idea = ideas[idx]
             topic_txt = f"{idea.get('title', '')} — {idea.get('hook', '')}"
             state["settings"]["next_topic"] = topic_txt
@@ -1021,52 +1024,70 @@ def _local_intent(text: str, state: dict) -> dict | None:
 
 
 def handle_free_text(chat_id, text: str, state: dict) -> None:
-    """Free-form owner message -> Gemini intent -> factory action."""
+    """Full Agentic Telegram Brain with 100-message persistent memory powered by ai_pool
+    (Groq 14,400/day -> Gemini -> OpenRouter)."""
+    import ai_pool
     s = state["settings"]
-    if not has_key():
-        send(chat_id, "💬 فهمت عليك، بس ذكاء البوت (GEMINI_API_KEY) مو مضاف بعد. "
-                      "جرّب الأزرار أو /help", menu_keyboard())
-        return
+    hist: list[dict] = state.setdefault("chat_history", [])
+    hist.append({"role": "user", "content": text})
+    state["chat_history"] = hist[-100:]
+
     cmap = s.get("candidates_map") or {}
     cand_lines = "\n".join(
         f"{i}. id={cid} ({(c.get('engine_label') or '')}) {(c.get('hook') or '')[:60]}"
         for i, (cid, c) in enumerate(cmap.items(), 1)) or "(لا يوجد مرشحون حالياً)"
-    ctx = (f"الإعدادات الحالية: الصوت={s.get('voice')}، سرعة الصوت={s.get('voice_speed', 1.2)}x، "
-           f"مواعيد النشر (بغداد)={s.get('publish_times_baghdad')}، إنتاج اليوم={s.get('daily_count', 5)}، "
-           f"حد الجودة={s.get('qa_threshold', 9.7)}، التنبيهات={s.get('notify')}، "
-           f"موضوع قادم={s.get('next_topic') or '—'}، مصادر مضافة={len(s.get('extra_sources') or [])}، "
-           f"مختار حالياً={s.get('selected') or []}، آخر مرشح={s.get('last_candidate_id')}\nالمرشحون الحاليون:\n{cand_lines}")
+    ideas_list = s.get("last_ideas") or []
+    ideas_lines = "\n".join(f"{i}. {it.get('title', '')}" for i, it in enumerate(ideas_list, 1)) or "(لا توجد أفكار حالية)"
+    ctx = (
+        f"الإعدادات: الصوت={s.get('voice')}، سرعة الصوت={s.get('voice_speed', 1.07)}x، "
+        f"مواعيد النشر (بغداد)={s.get('publish_times_baghdad')}، إنتاج اليوم={s.get('daily_count', 5)}، "
+        f"حد الجودة={s.get('qa_threshold', 9.7)}، التنبيهات={s.get('notify')}، "
+        f"موضوع قادم={s.get('next_topic') or '—'}\n"
+        f"الأفكار الأخيرة:\n{ideas_lines}\n"
+        f"المرشحون الحاليون:\n{cand_lines}"
+    )
     system = (
-        "أنت مساعد بوت تيليغرام متخصص بمصنع Websipe (ينتج ريلز إنستغرام من فيديوهات ناجحة أجنبية، "
-        "يختار المالك اثنين من خمسة مرشحين يومياً للنشر). افهم رسالة المالك (عربي/عراقي/انكليزي) "
-        "وحوّلها إلى فعل واحد. أرجع JSON فقط: "
-        '{"action":"...","params":{},"reply":"..."}\n'
-        "الأفعال المسموحة: run_now (شغّل المصنع)، status (الحالة)، last_video، "
-        "set_topic {topic} (موضوع الريل القادم)، set_voice {voice} (غيّر الصوت؛ أسماء مسموحة: Riko, Charon, Achernar, Puck, Kore, Fenrir)، "
-        "add_source {urls:[...]} (أضف روابط إنستغرام كمصادر)، toggle_notify، toggle_publish، "
-        "pick {index} (اختر المرشح رقم index من القائمة)، "
-        "edit_setting {key,value} (عدّل أي إعداد مصنع: publish_times_baghdad [قائمة HH:MM بتوقيت بغداد]، voice_speed [0.5-2.5]، daily_count [1-12]، qa_threshold [8-10]، voice، notify، auto_publish)، "
-        "edit_video {index,instruction,ops} (عدّل على فيديو مرشح: ops قد تتضمن speed/trim_start/trim_end_from_end/mute/volume_db)، "
-        "help، explain (reply فقط، جواب/شرح).\n"
-        "قاعدة صارمة: ممنوع تگول «ما أگدر» لطلبات تعديل الإعدادات أو الفيديو — حوّلها دائماً إلى edit_setting أو edit_video أو run_now. وreply يؤكد القيمة الجديدة الفعلية.\n"
-        "reply: جملة قصيرة ودودة بالعراقي تؤكد ما سيحدث أو تجيب السؤال. إن كان الطلب غير واضح اختر explain واسأل للتوضيح.\n"
-        + ctx)
+        "أنت الشريك التقني الذكي لمصطفى قيسر (مؤسس @websipe.iq ووكالة Websipe للمواقع والريلز). "
+        "تتكلم معه بودّ وذكاء باللهجة العراقية الواضحة، وتتذكر آخر 100 رسالة من محادثتكم. "
+        "أرجع JSON فقط بهذا الشكل: {\"action\":\"...\",\"params\":{},\"reply\":\"...\"}\n"
+        "الأفعال المسموحة التي تقدر تنفذها فوراً:\n"
+        "- run_now: تشغيل مصنع الفيديوهات الآن\n"
+        "- status: عرض حالة التشغيلات\n"
+        "- last_video: إرسال آخر فيديو جاهز\n"
+        "- ideas: توليد 5 أفكار ريلز جديدة بالذكاء الاصطناعي\n"
+        "- run_idea {index}: تنفيذ فكرة رقم index (1..5) من الأفكار الأخيرة\n"
+        "- outreach_menu: فتح لوحة العملاء والعروض\n"
+        "- outreach_run: تشغيل دفعة فحص وإرسال إيميلات للشركات الآن\n"
+        "- outreach_csv: إرسال لوحة العملاء التفاعلية HTML وجداول CSV\n"
+        "- outreach_stats: عرض آخر الشركات التي أُرسل لها إيميل\n"
+        "- outreach_ig_list: عرض قائمة شركات إنستغرام ورسائلها\n"
+        "- outreach_toggle: إيقاف أو تشغيل الإرسال اليومي للشركات\n"
+        "- set_topic {topic}: تحديد موضوع الريل القادم\n"
+        "- set_voice {voice}: تغيير صوت التعليق (Riko, Charon, Achernar, Puck, Kore, Fenrir)\n"
+        "- edit_setting {key,value}: تعديل إعدادات المصنع\n"
+        "- edit_video {index,instruction,ops}: تعديل فيديو مرشح\n"
+        "- pick {index}: اختيار مرشح رقم index للنشر\n"
+        "- help: عرض قائمة الأوامر\n"
+        "- explain: للدردشة الحرة، التخطيط، النصائح، الأسئلة، أو أي نقاش عميق (اكتب ردك الكامل الذكي في حقل reply).\n"
+        + ctx
+    )
     intent = _local_intent(text, state)
     if intent is None:
         try:
-            raw = gemini_generate(TEXT_MODEL,
-                                  [{"text": system}, {"text": text}],
-                                  json_mode=True, temperature=0.2, timeout=90)
+            recent_msgs = state["chat_history"][-40:]
+            raw = ai_pool.ai_chat(recent_msgs, system=system, json_mode=True, temperature=0.4, timeout=30)
             intent = json.loads(raw)
         except Exception as e:  # noqa: BLE001
-            log(f"free-text intent failed: {e}")
-            send(chat_id, "🤔 ما فهمت قصدك بالضبط. جرّب: «النشر يكون ب٥ العصر و٩ بالليل»، "
-                          "«سرعة الصوت 1.2»، «عدّل الفيديو سرّعه وقص أول 5 ثواني»، أو اضغط /help",
-                 menu_keyboard())
+            log(f"free-text ai_pool failed: {e}")
+            send(chat_id, "🤔 صار ضغط لحظي على مزودي الذكاء الاصطناعي — أعد إرسال رسالتك بعد ثواني أو استخدم الأزرار جوه.", menu_keyboard())
             return
     action = str(intent.get("action") or "explain")
     params = intent.get("params") or {}
     reply = str(intent.get("reply") or "").strip()
+    if reply:
+        state["chat_history"].append({"role": "assistant", "content": reply})
+        state["chat_history"] = state["chat_history"][-100:]
+        save_state(state)
     try:
         if action == "run_now":
             act_run_now(chat_id, state)
@@ -1074,6 +1095,13 @@ def handle_free_text(chat_id, text: str, state: dict) -> None:
             act_status(chat_id, state)
         elif action == "last_video":
             act_last_video(chat_id, state)
+        elif action == "ideas":
+            act_ideas(chat_id, state)
+        elif action == "run_idea":
+            idx = max(0, int(params.get("index") or 1) - 1)
+            dispatch(chat_id, f"run_idea_{idx}", state)
+        elif action in ("outreach_menu", "outreach_run", "outreach_csv", "outreach_stats", "outreach_ig_list", "outreach_toggle"):
+            dispatch(chat_id, action, state)
         elif action == "set_topic" and params.get("topic"):
             s["next_topic"] = str(params["topic"])[:200]
             s["awaiting_topic_for"] = ""
