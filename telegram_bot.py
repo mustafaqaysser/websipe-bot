@@ -297,10 +297,16 @@ def act_last_video(chat_id, state: dict) -> None:
 
 def act_run_now(chat_id, state: dict) -> None:
     try:
+        topic = (state.get("settings", {}).get("next_topic") or "").strip()
+        inputs = {"count": "1", "topic": topic} if topic else {"count": "1"}
         gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
-           {"ref": "main"})
-        send(chat_id, "🏭 انطلق المصنع! توليد + تعليق + QA… "
-                      "وبعدها يوصلك الفيديو هنا مباشرة 🎬", menu_keyboard())
+           {"ref": "main", "inputs": inputs})
+        if topic:
+            send(chat_id, f"🏭 انطلق المصنع فوراً (فيديو واحد سريع) على موضوعك:\n📌 {topic[:120]}\n"
+                          "🎙️ بصوت Riko + فحص الجودة… سيصلك هنا مباشرة 🎬", menu_keyboard())
+        else:
+            send(chat_id, "🏭 انطلق المصنع الآن (فيديو واحد سريع)!\n"
+                          "🎙️ بصوت Riko + فحص الجودة… سيصلك هنا مباشرة 🎬", menu_keyboard())
     except Exception as e:  # noqa: BLE001
         send(chat_id, f"⚠️ تعذّر التشغيل: {str(e)[:200]}", menu_keyboard())
 
@@ -320,7 +326,14 @@ def act_status(chat_id, state: dict) -> None:
 
 
 def act_history(chat_id, state: dict) -> None:
-    data = read_json(ROOT / "history.json", [])
+    data = []
+    try:
+        import base64
+        resp = gh("GET", f"/repos/{REPO}/contents/history.json")
+        if isinstance(resp, dict) and resp.get("content"):
+            data = json.loads(base64.b64decode(resp["content"]).decode("utf-8"))
+    except Exception:
+        data = read_json(ROOT / "history.json", [])
     entries = data if isinstance(data, list) else data.get("entries", [])
     if not entries:
         send(chat_id, "🎞️ السجل فارغ بعد — أول ريلات بالمشوار قريباً.", menu_keyboard())
@@ -337,7 +350,7 @@ def act_history(chat_id, state: dict) -> None:
 
 
 def act_voice(chat_id, state: dict) -> None:
-    cur = state["settings"].get("voice", "Charon")
+    cur = state["settings"].get("voice", "Riko")
     nxt = VOICES[(VOICES.index(cur) + 1) % len(VOICES)] if cur in VOICES else VOICES[0]
     state["settings"]["voice"] = nxt
     send(chat_id, f"🎙️ تمام! صوت التعليق للريلز الجاية: *{nxt}*\n"
@@ -631,8 +644,8 @@ def dispatch(chat_id, key: str, state: dict) -> None:
             state["settings"]["next_topic"] = topic_txt
             save_state(state)
             gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
-               {"ref": "main"})
-            send(chat_id, f"🚀 تم تشغيل المصنع فوراً بصوت Riko على الفكرة:\n🔥 {idea.get('title', '')}\n\nسيصلك الفيديو هنا فور اكتمال الرندر وفحص الجودة!", menu_keyboard())
+               {"ref": "main", "inputs": {"topic": topic_txt[:220], "count": "1"}})
+            send(chat_id, f"🚀 تم تشغيل المصنع فوراً (فيديو واحد سريع) بصوت Riko على الفكرة:\n🔥 {idea.get('title', '')}\n\n⏳ سيصلك تحديث مباشر بالستايل المختار ثم الفيديو هنا فور اكتمال الرندر!", menu_keyboard())
         except Exception as e:
             send(chat_id, f"⚠️ تعذّر تشغيل المصنع على الفكرة ({str(e)[:120]})", menu_keyboard())
         return
