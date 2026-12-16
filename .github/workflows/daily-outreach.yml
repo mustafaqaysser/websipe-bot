@@ -35,5 +35,5 @@ jobs:
         run: |
           git config user.name "websipe-bot"
           git config user.email "websipe@adeolearning.com"
-          git add outreach_state.json leads_instagram.csv leads_whatsapp.csv || true
+          git add outreach_state.json leads_instagram.csv leads_whatsapp.csv websipe_leads_dashboard.html || true
           git diff --cached --quiet || (git commit -m "chore: update daily outreach state" && git pull --rebase --autostash origin main && git push)

@@ -30,6 +30,7 @@ STATE_PATH = ROOT / "outreach_state.json"
 FOLLOWERS_DIR = ROOT / "followers_import"
 IG_CSV = ROOT / "leads_instagram.csv"
 WA_CSV = ROOT / "leads_whatsapp.csv"
+DASH_HTML = ROOT / "websipe_leads_dashboard.html"
 
 DEFAULT_STATE = {
     "paused": False,
@@ -101,6 +102,123 @@ def _export_csv_tables(state: dict) -> None:
                 it.get("company", ""), num, wa_url,
                 it.get("website", ""), pitch, it.get("added_at", "")[:10],
             ])
+    _export_interactive_dashboard(state)
+
+
+def _export_interactive_dashboard(state: dict) -> None:
+    """Generate a luxury, mobile-first Arabic RTL interactive presentation HTML dashboard."""
+    payload = json.dumps({
+        "updated": state.get("last_run") or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "ig": state.get("ig_queue", []),
+        "wa": state.get("wa_queue", []),
+        "emails": state.get("sent_emails", []),
+    }, ensure_ascii=False)
+    html = f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Websipe — لوحة العملاء والعروض التفاعلية</title>
+<style>
+:root{{--bg:#090b10;--card:#121622;--border:#232a3d;--accent:#f59e0b;--green:#22c55e;--ig:#e1306c;--text:#f8fafc;--muted:#94a3b8}}
+*{{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif}}
+body{{margin:0;background:var(--bg);color:var(--text);padding:16px 14px 60px}}
+.wrap{{max-width:720px;margin:0 auto}}
+.hero{{background:linear-gradient(135deg,#181f33,#0e1320);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}}
+.hero h1{{margin:0 0 6px;font-size:20px;color:#fff}}
+.hero p{{margin:0;color:var(--muted);font-size:13px}}
+.kpis{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}}
+.kpi{{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}}
+.kpi b{{display:block;font-size:22px;color:var(--accent)}}
+.kpi span{{font-size:12px;color:var(--muted)}}
+.search{{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:#fff;font-size:14px;margin-bottom:12px}}
+.tabs{{display:flex;gap:8px;margin-bottom:14px}}
+.tab{{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-weight:700;font-size:13px;cursor:pointer;text-align:center}}
+.tab.active{{background:var(--accent);color:#090b10;border-color:var(--accent)}}
+.card{{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px;transition:.2s}}
+.card.done{{opacity:.5;border-color:var(--green)}}
+.top{{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}}
+.title{{font-size:16px;font-weight:800;color:#fff}}
+.badge{{font-size:11px;padding:4px 8px;border-radius:99px;background:#1e2638;color:var(--muted)}}
+.pitch{{background:#0b0e17;border:1px solid #1d2436;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.7;color:#e2e8f0;margin:8px 0 12px;white-space:pre-wrap}}
+.btns{{display:flex;flex-wrap:wrap;gap:8px}}
+.btn{{flex:1;min-width:115px;padding:10px 12px;border-radius:10px;border:none;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;text-align:center;color:#fff}}
+.btn-copy{{background:#2563eb}}
+.btn-ig{{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}}
+.btn-wa{{background:#16a34a}}
+.btn-done{{background:#1e293b;color:#cbd5e1;border:1px solid var(--border)}}
+.toast{{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#04120a;padding:10px 18px;border-radius:99px;font-weight:800;font-size:13px;display:none;z-index:99}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>✨ لوحة عملاء وعروض Websipe</h1>
+    <p id="updated">آخر تحديث: —</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k-ig">0</b><span>شركات إنستغرام</span></div>
+    <div class="kpi"><b id="k-wa">0</b><span>شركات واتساب</span></div>
+    <div class="kpi"><b id="k-em">0</b><span>إيميلات مرسلة</span></div>
+  </div>
+  <input id="q" class="search" placeholder="🔍 ابحث باسم الشركة أو الحساب...">
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('ig',this)">📸 إنستغرام</button>
+    <button class="tab" onclick="setTab('wa',this)">💬 واتساب</button>
+    <button class="tab" onclick="setTab('emails',this)">📧 الإيميلات</button>
+  </div>
+  <div id="list"></div>
+</div>
+<div id="toast" class="toast">✅ تم نسخ الرسالة!</div>
+<script>
+const DATA = {payload};
+let TAB = 'ig';
+const DONE = JSON.parse(localStorage.getItem('websipe_done') || '{{}}');
+document.getElementById('updated').textContent = 'آخر تحديث: ' + DATA.updated;
+document.getElementById('k-ig').textContent = DATA.ig.length;
+document.getElementById('k-wa').textContent = DATA.wa.length;
+document.getElementById('k-em').textContent = DATA.emails.length;
+
+function toast(msg){{const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',1600)}}
+function copyTxt(txt){{navigator.clipboard.writeText(txt).then(()=>toast('✅ تم نسخ الرسالة!')).catch(()=>{{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('✅ تم نسخ الرسالة!')}})}}
+function toggleDone(id){{DONE[id]=!DONE[id];localStorage.setItem('websipe_done',JSON.stringify(DONE));render()}}
+function setTab(t,el){{TAB=t;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));el.classList.add('active');render()}}
+document.getElementById('q').addEventListener('input',render);
+
+function render(){{
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const list = document.getElementById('list');
+  const items = (DATA[TAB] || []).filter(x => JSON.stringify(x).toLowerCase().includes(q));
+  if(!items.length){{list.innerHTML='<div class="card" style="text-align:center;color:#94a3b8">لا توجد نتائج حالياً في هذا القسم.</div>';return}}
+  list.innerHTML = items.map((x, i) => {{
+    const id = TAB + '_' + (x.handle || x.phone || x.email || i);
+    const isDone = !!DONE[id];
+    const title = x.company || x.handle || x.phone || x.email;
+    const sub = x.handle ? '@'+x.handle : (x.phone ? '+'+x.phone : (x.email || ''));
+    const pitch = x.pitch || '';
+    let actions = '';
+    if(TAB === 'ig'){{
+      actions = `<button class="btn btn-copy" onclick='copyTxt(${{JSON.stringify(pitch)}})'>📋 نسخ الرسالة</button>
+        <a class="btn btn-ig" href="https://instagram.com/${{x.handle}}" target="_blank">📸 فتح إنستغرام</a>`;
+    }} else if(TAB === 'wa'){{
+      const waUrl = 'https://wa.me/' + x.phone + '?text=' + encodeURIComponent(pitch);
+      actions = `<a class="btn btn-wa" href="${{waUrl}}" target="_blank">💬 إرسال واتساب الآن</a>
+        <button class="btn btn-copy" onclick='copyTxt(${{JSON.stringify(pitch)}})'>📋 نسخ الرسالة</button>`;
+    }} else {{
+      actions = `<a class="btn btn-copy" href="mailto:${{x.email}}">📧 ${{x.email}}</a>`;
+    }}
+    return `<div class="card ${{isDone?'done':''}}">
+      <div class="top"><div class="title">${{title}}</div><span class="badge">${{sub}}</span></div>
+      ${{pitch ? `<div class="pitch">${{pitch.replace(/</g,'&lt;')}}</div>` : ''}}
+      <div class="btns">${{actions}}<button class="btn btn-done" onclick="toggleDone('${{id}}')">${{isDone?'↩️ إلغاء التحديد':'✅ تم التواصل'}}</button></div>
+    </div>`;
+  }}).join('');
+}}
+render();
+</script>
+</body>
+</html>"""
+    DASH_HTML.write_text(html, encoding="utf-8")
 
 
 def _http_json(url: str, payload: dict | None = None, headers: dict | None = None, timeout: int = 30) -> dict:

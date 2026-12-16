@@ -511,9 +511,10 @@ def dispatch(chat_id, key: str, state: dict) -> None:
         os_st = _load_live_outreach_state()
         oe._export_csv_tables(os_st)
         sent_any = False
-        for path, cap_txt in [
-            (oe.IG_CSV, f"📸 جدول شركات إنستغرام ({len(os_st.get('ig_queue', []))} شركة + رسائلها الجاهزة)"),
-            (oe.WA_CSV, f"💬 جدول شركات واتساب ({len(os_st.get('wa_queue', []))} شركة + روابط تواصل بنقرة واحدة)"),
+        for path, cap_txt, ctype in [
+            (oe.DASH_HTML, f"✨ لوحة العملاء التفاعلية للموبايل (إنستغرام: {len(os_st.get('ig_queue', []))} | واتساب: {len(os_st.get('wa_queue', []))} | إيميلات: {len(os_st.get('sent_emails', []))}) — افتحها بـ Safari للنسخ والفتح بنقرة واحدة!", "text/html"),
+            (oe.IG_CSV, f"📸 جدول CSV إنستغرام ({len(os_st.get('ig_queue', []))} شركة)", "text/csv"),
+            (oe.WA_CSV, f"💬 جدول CSV واتساب ({len(os_st.get('wa_queue', []))} شركة)", "text/csv"),
         ]:
             if path.exists():
                 token = get("TELEGRAM_BOT_TOKEN")
@@ -523,7 +524,7 @@ def dispatch(chat_id, key: str, state: dict) -> None:
                         f"--{boundary}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{chat_id}\r\n"
                         f"--{boundary}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n{cap_txt}\r\n"
                         f"--{boundary}\r\nContent-Disposition: form-data; name=\"document\"; filename=\"{path.name}\"\r\n"
-                        f"Content-Type: text/csv\r\n\r\n"
+                        f"Content-Type: {ctype}\r\n\r\n"
                     ).encode("utf-8") + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode("utf-8")
                     req = urllib.request.Request(
                         f"https://api.telegram.org/bot{token}/sendDocument",
