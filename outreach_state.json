@@ -25,9 +25,54 @@
     "asascogroups.com",
     "moqawl.net",
     "isolationdammam.com",
-    "wcc-con.sa"
+    "wcc-con.sa",
+    "durproperties.com",
+    "munjam.com",
+    "ora-iraq.com",
+    "wmc.om",
+    "muscatcare.com",
+    "moh.gov.om",
+    "medcare.ae",
+    "alharubmedical.com"
   ],
-  "sent_emails": [],
+  "sent_emails": [
+    {
+      "company": "شركة دور للاستثمار والتطوير والتسويق العقاري",
+      "email": "info@durproperties.com",
+      "domain": "durproperties.com",
+      "sent_at": "2026-12-16T21:51:56.498059+00:00"
+    },
+    {
+      "company": "منجم",
+      "email": "84@hotmail.com",
+      "domain": "munjam.com",
+      "sent_at": "2026-12-16T21:53:37.581390+00:00"
+    },
+    {
+      "company": "دليل عقارات بغداد",
+      "email": "info@ora-iraq.com",
+      "domain": "ora-iraq.com",
+      "sent_at": "2026-12-16T21:55:23.904357+00:00"
+    },
+    {
+      "company": "Home",
+      "email": "info@wmc.om",
+      "domain": "wmc.om",
+      "sent_at": "2026-12-16T21:57:12.073390+00:00"
+    },
+    {
+      "company": "Muscat Care Medical Center",
+      "email": "info@muscatcare.com",
+      "domain": "muscatcare.com",
+      "sent_at": "2026-12-16T21:59:38.441699+00:00"
+    },
+    {
+      "company": "JCI Accredited Hospital in Dubai & Sharjah I Medcare Clinics ...",
+      "email": "info@medcare.ae",
+      "domain": "medcare.ae",
+      "sent_at": "2026-12-16T22:01:25.873048+00:00"
+    }
+  ],
   "ig_queue": [
     {
       "handle": "24ho_store",
@@ -315,6 +360,132 @@
       "website": "",
       "pitch": "مرحباً فريق almuntaha_pharmacy، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
       "added_at": "2026-12-16T21:12:33.471157+00:00"
+    },
+    {
+      "handle": "durproperties",
+      "company": "شركة دور للاستثمار والتطوير والتسويق العقاري",
+      "website": "https://durproperties.com/",
+      "pitch": "تحديث موقع شركة دور العقارية بإضافة أنظمة تصفية ذكية للمشاريع وأدوات أتمتة ترفع من كفاءة تحويل الزوار إلى عملاء فعليين.",
+      "added_at": "2026-12-16T21:51:56.498059+00:00"
+    },
+    {
+      "handle": "madinatalward",
+      "company": "دليل عقارات بغداد",
+      "website": "https://www.ora-iraq.com/ar/blogs/j8hisxlzg7fdpgvq4wl4d777",
+      "pitch": "مرحباً فريق دليل عقارات بغداد، راجعت حضوركم الرقمي اليوم وعندي فكرة عملية لمضاعفة طلبات العملاء عبر تحديث الموقع والريلز — نقدّم هذا الأسبوع ميزة تطويرية بقيمة 1,000$ مجاناً لـ 3 شركات فقط. للتواصل السريع: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T21:55:23.904357+00:00"
+    },
+    {
+      "handle": "muscatcare_mc",
+      "company": "Muscat Care Medical Center",
+      "website": "https://muscatcare.com/",
+      "pitch": "مرحباً فريق Muscat Care Medical Center، راجعت حضوركم الرقمي اليوم وعندي فكرة عملية لمضاعفة طلبات العملاء عبر تحديث الموقع والريلز — نقدّم هذا الأسبوع ميزة تطويرية بقيمة 1,000$ مجاناً لـ 3 شركات فقط. للتواصل السريع: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T21:59:38.441699+00:00"
+    },
+    {
+      "handle": "alruwad_company",
+      "company": "alruwad_company",
+      "website": "",
+      "pitch": "مرحباً فريق alruwad_company، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "alsadiq.academy",
+      "company": "alsadiq.academy",
+      "website": "",
+      "pitch": "مرحباً فريق alsadiq.academy، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "alyasmeen_group",
+      "company": "alyasmeen_group",
+      "website": "",
+      "pitch": "مرحباً فريق alyasmeen_group، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "am.designo",
+      "company": "am.designo",
+      "website": "",
+      "pitch": "مرحباً فريق am.designo، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "amall_cherni",
+      "company": "amall_cherni",
+      "website": "",
+      "pitch": "مرحباً فريق amall_cherni، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "anasalmallah",
+      "company": "anasalmallah",
+      "website": "",
+      "pitch": "مرحباً فريق anasalmallah، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "ap4store.comm",
+      "company": "ap4store.comm",
+      "website": "",
+      "pitch": "مرحباً فريق ap4store.comm، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "aquaflowers1",
+      "company": "aquaflowers1",
+      "website": "",
+      "pitch": "مرحباً فريق aquaflowers1، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "arabtravelgate",
+      "company": "arabtravelgate",
+      "website": "",
+      "pitch": "مرحباً فريق arabtravelgate، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "architect_venus_sa",
+      "company": "architect_venus_sa",
+      "website": "",
+      "pitch": "مرحباً فريق architect_venus_sa، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "areen_beauty_clinic_369",
+      "company": "areen_beauty_clinic_369",
+      "website": "",
+      "pitch": "مرحباً فريق areen_beauty_clinic_369، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "aristokrat.perfumery",
+      "company": "aristokrat.perfumery",
+      "website": "",
+      "pitch": "مرحباً فريق aristokrat.perfumery، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "arizonacafe",
+      "company": "arizonacafe",
+      "website": "",
+      "pitch": "مرحباً فريق arizonacafe، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "art2__store",
+      "company": "art2__store",
+      "website": "",
+      "pitch": "مرحباً فريق art2__store، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "artline_studio_05",
+      "company": "artline_studio_05",
+      "website": "",
+      "pitch": "مرحباً فريق artline_studio_05، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:36.876209+00:00"
     }
   ],
   "wa_queue": [
@@ -352,8 +523,29 @@
       "website": "https://moqawl.net/",
       "pitch": "تطوير موقع مقاولات الدمام العامة عبر إضافة أنظمة أتمتة لطلبات عروض الأسعار وتحديث الواجهة الرقمية لتعكس الاحترافية العالية في تنفيذ المشاريع.",
       "added_at": "2026-12-16T21:12:20.354337+00:00"
+    },
+    {
+      "phone": "9647729985000",
+      "company": "دليل عقارات بغداد",
+      "website": "https://www.ora-iraq.com/ar/blogs/j8hisxlzg7fdpgvq4wl4d777",
+      "pitch": "مرحباً فريق دليل عقارات بغداد، راجعت حضوركم الرقمي اليوم وعندي فكرة عملية لمضاعفة طلبات العملاء عبر تحديث الموقع والريلز — نقدّم هذا الأسبوع ميزة تطويرية بقيمة 1,000$ مجاناً لـ 3 شركات فقط. للتواصل السريع: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T21:55:23.904357+00:00"
+    },
+    {
+      "phone": "96879144469",
+      "company": "Muscat Care Medical Center",
+      "website": "https://muscatcare.com/",
+      "pitch": "مرحباً فريق Muscat Care Medical Center، راجعت حضوركم الرقمي اليوم وعندي فكرة عملية لمضاعفة طلبات العملاء عبر تحديث الموقع والريلز — نقدّم هذا الأسبوع ميزة تطويرية بقيمة 1,000$ مجاناً لـ 3 شركات فقط. للتواصل السريع: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T21:59:38.441699+00:00"
+    },
+    {
+      "phone": "97143020600",
+      "company": "JCI Accredited Hospital in Dubai & Sharjah I Medcare Clinics ...",
+      "website": "https://www.medcare.ae/en",
+      "pitch": "مرحباً فريق JCI Accredited Hospital in Dubai & Sharjah I Medcare Clinics ...، راجعت حضوركم الرقمي اليوم وعندي فكرة عملية لمضاعفة طلبات العملاء عبر تحديث الموقع والريلز — نقدّم هذا الأسبوع ميزة تطويرية بقيمة 1,000$ مجاناً لـ 3 شركات فقط. للتواصل السريع: https://wa.me/9647738901404",
+      "added_at": "2026-12-16T22:01:25.873048+00:00"
     }
   ],
-  "last_run": "2026-12-16 21:12 UTC",
-  "last_summary": "فُحصت 24 | إيميلات 0 | انستا +26 | واتساب +5"
+  "last_run": "2026-12-16 22:01 UTC",
+  "last_summary": "فُحصت 8 | إيميلات 6 | انستا +18 | واتساب +3"
 }
