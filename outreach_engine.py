@@ -209,6 +209,12 @@ def _send_resend_email(to_email: str, subject: str, html_body: str) -> bool:
 def _notify_telegram(text: str) -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not chat_id:
+        try:
+            bs = json.loads((ROOT / "bot_state.json").read_text(encoding="utf-8"))
+            chat_id = str(bs.get("chat_id") or bs.get("owner_chat_id") or "").strip()
+        except Exception:
+            pass
     if not token or not chat_id:
         return
     try:
@@ -218,6 +224,23 @@ def _notify_telegram(text: str) -> None:
         )
     except Exception:
         pass
+
+
+def _ddg_search(query: str, limit: int = 10) -> list[dict]:
+    """Zero-API-key DuckDuckGo HTML fallback when SERPER_API_KEY is not set."""
+    url = "https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(query)
+    html = _fetch_text(url, timeout=15)
+    results = []
+    for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"[^>]*>([^<]+)<', html):
+        href, title = m.group(1), m.group(2).strip()
+        if "uddg=" in href:
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
+            href = qs.get("uddg", [href])[0]
+        if href.startswith("http"):
+            results.append({"link": href, "title": title})
+            if len(results) >= limit:
+                break
+    return results
 
 
 def process_followers_import(state: dict) -> int:
@@ -283,21 +306,25 @@ def run_daily_outreach() -> dict:
     existing_ig = {x.get("handle") for x in state.get("ig_queue", [])}
     existing_wa = {x.get("phone") for x in state.get("wa_queue", [])}
 
-    if serper_key:
-        day = datetime.now(timezone.utc).weekday()
-        for i in range(5):
-            if sent_now >= cap:
-                break
-            q = QUERIES[(day * 2 + i) % len(QUERIES)]
+    day = datetime.now(timezone.utc).weekday()
+    for i in range(5):
+        if sent_now >= cap:
+            break
+        q = QUERIES[(day * 2 + i) % len(QUERIES)]
+        organic = []
+        if serper_key:
             try:
                 res = _http_json(
                     "https://google.serper.dev/search",
                     {"q": q, "gl": "ae", "hl": "ar", "num": 10},
                     headers={"X-API-KEY": serper_key},
                 )
+                organic = res.get("organic", [])
             except Exception:
-                continue
-            for item in res.get("organic", []):
+                organic = []
+        if not organic:
+            organic = _ddg_search(q, limit=10)
+        for item in organic:
                 if sent_now >= cap:
                     break
                 url = item.get("link", "")
