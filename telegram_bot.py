@@ -211,6 +211,103 @@ def send(chat_id, text: str, keyboard: dict | None = None) -> None:
         log(f"bot send failed: {e}")
 
 
+def send_photo(chat_id, photo_url: str, caption: str, keyboard: dict | None = None) -> None:
+    payload: dict = {"chat_id": chat_id, "photo": photo_url, "caption": caption[:1024]}
+    if keyboard:
+        payload["reply_markup"] = keyboard
+    try:
+        tg("sendPhoto", payload)
+    except Exception as e:  # noqa: BLE001
+        log(f"bot sendPhoto failed ({e}); falling back to text")
+        send(chat_id, caption, keyboard)
+
+
+def _load_lemo_styles() -> list[dict]:
+    data = read_json(ROOT / "lemo_styles.json", [])
+    return [c for c in data if isinstance(c, dict) and not c.get("needs")]
+
+
+def _style_poster_url(engine_hint: str) -> str:
+    h = (engine_hint or "").strip()
+    if h.startswith("lemo:"):
+        slug = h[5:].strip()
+        return f"https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/{slug}/poster.jpg"
+    if h == "michelin":
+        return "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/storybook-ink/poster.jpg"
+    if h == "three3d":
+        return "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/isometric-3d/poster.jpg"
+    return "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/blueprint/poster.jpg"
+
+
+def _propose_styles_for_topic(topic_txt: str) -> dict:
+    """Use Groq ai_pool to pick the #1 best style + 3 strong distinct alternatives
+    from the 99-style lemo-opuscar library (+ michelin / three3d)."""
+    import ai_pool
+    styles = _load_lemo_styles()
+    valid_slugs = {c["slug"] for c in styles}
+    short_cat = "\n".join(
+        f"- lemo:{c['slug']} ({c.get('en', c['slug'])} | {c.get('category', '')})"
+        for c in styles[:96]
+    )
+    prompt = (
+        "You are the Creative Director of @websipe.iq (studio-grade motion graphics Reels).\n"
+        f"Topic: {topic_txt}\n\n"
+        "Pick the SINGLE BEST visual style (`primary`) and 3 DISTINCT strong alternative styles (`alternatives`) "
+        "from the list below (you may also pick `michelin` for ink-storybook storytelling or `three3d` for cinematic 3D).\n"
+        "Every `hint` MUST be either `michelin`, `three3d`, or `lemo:<slug>` from the exact list below.\n"
+        "Write `reason_ar` in crisp Arabic (1 short sentence explaining how the video will look).\n"
+        "Return ONLY valid JSON: "
+        "{\"primary\": {\"hint\": \"lemo:...\", \"name\": \"...\", \"reason_ar\": \"...\"}, "
+        "\"alternatives\": [{\"hint\": \"lemo:...\", \"name\": \"...\", \"reason_ar\": \"...\"}, ... (3 items)]}\n\n"
+        f"Available styles:\n{short_cat}"
+    )
+    fallback = {
+        "primary": {"hint": "lemo:blueprint", "name": "Blueprint X-Ray", "reason_ar": "مخطط هندسي تقني يكشف التفاصيل الداخلية بدقة سينمائية."},
+        "alternatives": [
+            {"hint": "lemo:briefing-board", "name": "Briefing Board", "reason_ar": "لوحة تحقيق احترافية تعرض الأدلة والخطوات بشكل مشوّق."},
+            {"hint": "lemo:chalkboard", "name": "Chalkboard Explainer", "reason_ar": "شرح بصري سريع وواضح على سبورة سينمائية متحركة."},
+            {"hint": "lemo:caption-news", "name": "Caption News", "reason_ar": "أسلوب إخباري حديث سريع الإيقاع يجذب الانتباه من أول ثانية."},
+        ],
+    }
+    try:
+        raw = ai_pool.ai_chat([{"role": "user", "content": prompt}], json_mode=True, temperature=0.5, timeout=20)
+        obj = json.loads(raw)
+        def _clean(item):
+            h = str(item.get("hint") or "").strip()
+            if h not in ("michelin", "three3d"):
+                if h.startswith("lemo:") and h[5:] in valid_slugs:
+                    pass
+                elif h in valid_slugs:
+                    h = f"lemo:{h}"
+                else:
+                    return None
+            return {
+                "hint": h,
+                "name": str(item.get("name") or h)[:50],
+                "reason_ar": str(item.get("reason_ar") or "ستايل موشن غرافيك متناسق مع الفكرة.")[:160],
+            }
+        prim = _clean(obj.get("primary") or {})
+        alts = [x for x in (_clean(a) for a in (obj.get("alternatives") or [])) if x]
+        # Ensure uniqueness
+        seen_h = {prim["hint"]} if prim else set()
+        uniq_alts = []
+        for a in alts:
+            if a["hint"] not in seen_h:
+                seen_h.add(a["hint"])
+                uniq_alts.append(a)
+        for fb in fallback["alternatives"]:
+            if len(uniq_alts) >= 3:
+                break
+            if fb["hint"] not in seen_h:
+                seen_h.add(fb["hint"])
+                uniq_alts.append(fb)
+        if prim:
+            return {"primary": prim, "alternatives": uniq_alts[:3]}
+    except Exception as e:
+        log(f"style propose failed: {e}")
+    return fallback
+
+
 def menu_text(state: dict) -> str:
     s = state["settings"]
     return (
@@ -626,7 +723,6 @@ def dispatch(chat_id, key: str, state: dict) -> None:
             idx = int(key.split("_")[-1])
             ideas = state["settings"].get("last_ideas") or []
             if not ideas:
-                # Reload live bot_state.json from GitHub if runner restarted
                 import base64
                 try:
                     resp = gh("GET", f"/repos/{BOT_REPO}/contents/bot_state.json")
@@ -641,13 +737,83 @@ def dispatch(chat_id, key: str, state: dict) -> None:
                 return
             idea = ideas[idx]
             topic_txt = f"{idea.get('title', '')} — {idea.get('hook', '')}"
+            send(chat_id, "🎨 جاري اختيار أفضل ستايل بصري للفكرة وتجهيز صورة المعاينة…")
+            proposal = _propose_styles_for_topic(topic_txt)
+            state["settings"]["pending_style"] = {
+                "topic": topic_txt,
+                "title": idea.get("title", ""),
+                "primary": proposal["primary"],
+                "alternatives": proposal["alternatives"],
+            }
             state["settings"]["next_topic"] = topic_txt
             save_state(state)
-            gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
-               {"ref": "main", "inputs": {"topic": topic_txt[:220], "count": "1"}})
-            send(chat_id, f"🚀 تم تشغيل المصنع فوراً (فيديو واحد سريع) بصوت Riko على الفكرة:\n🔥 {idea.get('title', '')}\n\n⏳ سيصلك تحديث مباشر بالستايل المختار ثم الفيديو هنا فور اكتمال الرندر!", menu_keyboard())
+            p = proposal["primary"]
+            cap = (
+                f"🎨 الستايل المقترح للفيديو:\n"
+                f"🔥 {idea.get('title', '')}\n\n"
+                f"✨ الستايل: {p['name']} ({p['hint']})\n"
+                f"💡 لماذا يناسبها: {p['reason_ar']}\n\n"
+                f"شوف الصورة فوق 👆 — موافق نرندر بهالستايل لو تحب تشوف 3 ستايلات بديلة؟"
+            )
+            kb = _rows([
+                [("✅ موافق — ابدأ الرندر فوراً", "style_go_primary")],
+                [("🔄 غيّر الستايل (3 خيارات بديلة)", "style_show_alts")],
+                [("⬅️ القائمة الرئيسية", "menu")],
+            ])
+            send_photo(chat_id, _style_poster_url(p["hint"]), cap, kb)
         except Exception as e:
-            send(chat_id, f"⚠️ تعذّر تشغيل المصنع على الفكرة ({str(e)[:120]})", menu_keyboard())
+            send(chat_id, f"⚠️ تعذّر تجهيز معاينة الستايل ({str(e)[:120]})", menu_keyboard())
+        return
+    if key == "style_show_alts":
+        pend = state["settings"].get("pending_style") or {}
+        alts = pend.get("alternatives") or []
+        if not alts:
+            send(chat_id, "⚠️ اختر فكرة من 💡 أفكار ريلز أولاً حتى أجهزلك خيارات الستايلات.", menu_keyboard())
+            return
+        send(chat_id, "🎨 تمام! هذه 3 ستايلات بديلة قوية — اضغط الزر تحت الصورة الي تعجبك حتى أبلّش الرندر فوراً 👇")
+        for i, a in enumerate(alts[:3]):
+            cap = (
+                f"🎨 خيار بديل #{i+1}: {a['name']} ({a['hint']})\n"
+                f"💡 {a['reason_ar']}"
+            )
+            kb = _rows([[
+                (f"🎬 اختر ستايل #{i+1} وابدأ الرندر", f"style_go_alt_{i}"),
+            ]])
+            send_photo(chat_id, _style_poster_url(a["hint"]), cap, kb)
+        return
+    if key == "style_go_primary" or key.startswith("style_go_alt_"):
+        pend = state["settings"].get("pending_style") or {}
+        topic_txt = (pend.get("topic") or state["settings"].get("next_topic") or "").strip()
+        if not topic_txt:
+            send(chat_id, "⚠️ لا توجد فكرة محددة حالياً — اضغط 💡 أفكار ريلز أولاً.", menu_keyboard())
+            return
+        if key == "style_go_primary":
+            chosen = pend.get("primary") or {"hint": "lemo:blueprint", "name": "Blueprint"}
+        else:
+            try:
+                ai = int(key.split("_")[-1])
+                chosen = (pend.get("alternatives") or [])[ai]
+            except Exception:
+                send(chat_id, "⚠️ تعذّر قراءة الخيار — جرّب الضغط على 💡 أفكار ريلز مرة ثانية.", menu_keyboard())
+                return
+        try:
+            gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
+               {"ref": "main", "inputs": {
+                   "topic": topic_txt[:220],
+                   "count": "1",
+                   "style_hint": chosen["hint"],
+               }})
+            send(
+                chat_id,
+                f"🚀 انطلق المصنع فوراً على ستايلك المختار!\n"
+                f"📌 الفكرة: {pend.get('title') or topic_txt[:90]}\n"
+                f"🎨 الستايل: {chosen['name']} ({chosen['hint']})\n"
+                f"🎙️ الصوت: Riko (فصحى)\n\n"
+                f"⏳ خلال ~5–8 دقائق يوصلك الفيديو هنا مباشرة!",
+                menu_keyboard(),
+            )
+        except Exception as e:
+            send(chat_id, f"⚠️ تعذّر تشغيل المصنع ({str(e)[:140]})", menu_keyboard())
         return
     if key.startswith("pick_"):
         cid = key[5:]
