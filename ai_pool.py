@@ -22,7 +22,7 @@ def _post_json(url: str, payload: dict, headers: dict, timeout: int = 30) -> dic
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "User-Agent": "WebsipeAIPool/1.0", **headers},
+        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", **headers},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -47,9 +47,9 @@ def ai_chat(
     full_msgs = ([{"role": "system", "content": system}] if system else []) + messages
     last_err: Exception | None = None
 
-    # 1. Groq Free (14,400 req/day, ultra-fast!)
+    # 1. Groq Free (14,400 req/day, ultra-fast 2026 models!)
     if groq_key:
-        for model_id in ("llama-3.3-70b-versatile", "qwen/qwen3-32b", "llama-3.1-8b-instant"):
+        for model_id in ("openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"):
             payload: dict = {"model": model_id, "messages": full_msgs, "temperature": temperature}
             if json_mode:
                 payload["response_format"] = {"type": "json_object"}
