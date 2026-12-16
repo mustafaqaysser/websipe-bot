@@ -1,5 +1,5 @@
 {
-  "offset": 0,
+  "offset": 61881854,
   "settings": {
     "auto_publish": false,
     "notify": true,
@@ -11,5 +11,6 @@
     "candidates_run": "",
     "candidates_map": {},
     "extra_sources": []
-  }
+  },
+  "owner_chat_id": "8398178688"
 }
