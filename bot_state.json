@@ -10,7 +10,16 @@
     "selected": [],
     "candidates_run": "",
     "candidates_map": {},
-    "extra_sources": []
+    "extra_sources": [],
+    "publish_times_baghdad": [
+      "17:00",
+      "21:00"
+    ],
+    "voice_speed": 1.2,
+    "daily_count": 5,
+    "qa_threshold": 9.7,
+    "last_slots": {},
+    "last_candidate_id": ""
   },
   "owner_chat_id": "8398178688"
 }

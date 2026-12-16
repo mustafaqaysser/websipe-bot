@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import argparse
 import base64
+import re
+from datetime import datetime, timedelta, timezone
 import io
 import json
 import sys
@@ -45,6 +47,12 @@ DEFAULT_STATE = {
         "candidates_run": "",
         "candidates_map": {},
         "extra_sources": [],
+        "publish_times_baghdad": ["17:00", "21:00"],
+        "voice_speed": 1.2,
+        "daily_count": 5,
+        "qa_threshold": 9.7,
+        "last_slots": {},
+        "last_candidate_id": "",
     },
 }
 
@@ -110,6 +118,44 @@ def tg_send_video(chat_id, path: Path, caption: str = "",
         return False
 
 
+def tg_send_document(chat_id, path: Path, caption: str = "",
+                     keyboard: dict | None = None) -> bool:
+    """Send as a file (document): keeps the original portrait file intact —
+    Telegram serves it without the squeeze/re-encode video playback can add."""
+    token = get("TELEGRAM_BOT_TOKEN")
+    if not token or not Path(path).exists():
+        return False
+    boundary = "----ws" + uuid.uuid4().hex
+    data = Path(path).read_bytes()
+    parts = []
+    parts.append((f"--{boundary}\r\n"
+                  f'Content-Disposition: form-data; name="chat_id"\r\n\r\n'
+                  f"{chat_id}\r\n").encode())
+    if caption:
+        parts.append((f"--{boundary}\r\n"
+                      f'Content-Disposition: form-data; name="caption"\r\n\r\n'
+                      f"{caption[:1024]}\r\n").encode())
+    if keyboard:
+        parts.append((f"--{boundary}\r\n"
+                      f'Content-Disposition: form-data; name="reply_markup"\r\n\r\n'
+                      f"{json.dumps(keyboard)}\r\n").encode())
+    parts.append((f"--{boundary}\r\n"
+                  f'Content-Disposition: form-data; name="document"; '
+                  f'filename="{Path(path).name}"\r\n'
+                  f"Content-Type: video/mp4\r\n\r\n").encode() + data + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/sendDocument",
+        data=b"".join(parts),
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            return json.loads(resp.read().decode()).get("ok", False)
+    except Exception as e:  # noqa: BLE001
+        log(f"bot sendDocument failed: {e}")
+        return False
+
+
 def menu_keyboard() -> dict:
     rows = [
         [("🎬 آخر فيديو جاهز", "last_video"), ("🏭 شغّل المصنع الآن", "run_now")],
@@ -143,7 +189,9 @@ def menu_text(state: dict) -> str:
         "وبعد كل تشغيل يوصلك الفيديو هنا مباشرة 🎬\n\n"
         f"🚀 النشر التلقائي: {'شغّال ✅' if s['auto_publish'] else 'موقوف ⏸️'}\n"
         f"🔔 التنبيهات: {'شغّالة ✅' if s['notify'] else 'موقوفة ⏸️'}\n"
-        f"🎙️ الصوت الحالي: {s['voice']}\n\n"
+        f"🎙️ الصوت الحالي: {s['voice']} (سرعة {s.get('voice_speed', 1.2)}x)\n"
+        f"🕔 مواعيد النشر (بغداد): {'، '.join(s.get('publish_times_baghdad') or ['—'])}\n"
+        f"🎬 إنتاج اليوم: {s.get('daily_count', 5)} فيديوهات | جودة ≥{s.get('qa_threshold', 9.7)}\n\n"
         "اختر وحدة من القائمة 👇"
     )
 
@@ -209,7 +257,7 @@ def act_last_video(chat_id, state: dict) -> None:
             log(f"model download failed: {e}")
     if not path:
         path = latest_video_path()
-    if path and tg_send_video(chat_id, path, "🎬 آخر ريل من مصنع Websipe"):
+    if path and tg_send_document(chat_id, path, "🎬 آخر ريل من مصنع Websipe"):
         send(chat_id, "✅ هذا آخر فيديو. تريد تولّد واحد جديد؟ اضغط «شغّل المصنع الآن» 🏭",
              menu_keyboard())
     else:
@@ -314,11 +362,13 @@ def act_insta(chat_id, state: dict) -> None:
 
 
 def act_schedule(chat_id, state: dict) -> None:
-    send(chat_id, "📅 جدول المصنع التلقائي:\n"
-                  "• يومياً 11:00 UTC (2:00 ظهراً بغداد)\n"
-                  "• يومياً 17:00 UTC (8:00 مساءً بغداد)\n"
-                  "ريلين باليوم، وبعد كل واحد يوصلك الفيديو هنا 🎬\n"
-                  "وتگدر تشغّل المصنع بأي وقت من زر «شغّل المصنع الآن» 🏭",
+    s = state["settings"]
+    times = s.get("publish_times_baghdad") or []
+    ttxt = "، ".join(times) if times else "غير مضبوطة"
+    send(chat_id, f"📅 مواعيد النشر الحالية (بتوقيت بغداد): {ttxt}\n"
+                  f"• إنتاج اليوم: {s.get('daily_count', 5)} فيديوهات | سرعة الصوت {s.get('voice_speed', 1.2)}x | جودة ≥{s.get('qa_threshold', 9.7)}\n"
+                  "البوت يشغّل المصنع تلقائياً بهالمواعيد 🎬\n"
+                  "تريد تغيّر المواعيد؟ اكتبلي مثلاً: «النشر يكون ب٥ العصر و٩ بالليل» وأنا أعدّلها فوراً ✅",
          menu_keyboard())
 
 
@@ -347,6 +397,8 @@ def act_help(chat_id, state: dict) -> None:
                   "/help — هذه القائمة\n\n"
                   "💬 أو اكتبلي بأي صيغة حرة وأنا أفهمك وأنفذ:\n"
                   "«شغّل المصنع»، «خلي الصوت Charon»، «اختر المرشح الثاني»،\n"
+                  "«النشر يكون ب٥ العصر و٩ بالليل»، «سرعة الصوت 1.2»، «عدد الفيديوهات 7»،\n"
+                  "«عدّل الفيديو: قص أول 5 ثواني وسرّعه»، «الجودة ≥9.5»\n"
                   "«ضيف هذا المصدر <رابط>»، «شو حالة التشغيل؟»\n"
                   "🎬 كل يوم يوصلك إنتاج بجودة ≥9.7 — اختر اثنين بأزرار الاختيار وينشرون فوراً.", menu_keyboard())
 
@@ -542,18 +594,240 @@ def sync_candidates(state: dict) -> None:
                 if len(blob) < 49 * 1024 * 1024:
                     p = Path(f"/tmp/ws_cand_{cid}.mp4")
                     p.write_bytes(blob)
-                    sent = tg_send_video(chat_id, p, caption, kb)
+                    sent = tg_send_document(chat_id, p, caption, kb)
             except Exception as e:  # noqa: BLE001
                 log(f"candidate send failed {cid}: {e}")
         if not sent:
             send(chat_id, caption + "\n(تعذر إرفاق الفيديو — الرابط بالمصنع)",
                  kb)
     s["candidates_map"] = cmap
+    if cmap:
+        s["last_candidate_id"] = list(cmap.keys())[-1]
     # mark the run consumed only after every candidate was delivered,
     # so a crash mid-loop re-sends instead of silently dropping reels
     s["candidates_run"] = run_id
     save_state(state)
     log(f"candidates synced: {len(cmap)} (run {run_id})")
+
+
+_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+_WORD_NUM = {"واحد": 1, "واحدة": 1, "اثنين": 2, "ثنين": 2, "ثلاثة": 3, "ثلاث": 3,
+             "أربعة": 4, "أربع": 4, "خمسة": 5, "خمس": 5, "ستة": 6, "ست": 6,
+             "سبعة": 7, "سبع": 7, "ثمانية": 8, "ثمان": 8, "تسعة": 9, "تسع": 9,
+             "عشرة": 10, "عشر": 10}
+_ORDINALS = {"الأول": 1, "الثاني": 2, "الثالث": 3, "الرابع": 4, "الخامس": 5}
+
+
+def _ar_digits(t: str) -> str:
+    return t.translate(_AR_DIGITS)
+
+
+def _find_numbers(t: str) -> list[int]:
+    out = []
+    for m in re.finditer(r"\d+", t):
+        out.append((m.start(), int(m.group())))
+    for w, v in _WORD_NUM.items():
+        for m in re.finditer(r"(?<![ء-ي])" + re.escape(w) + r"(?![ء-ي])", t):
+            out.append((m.start(), v))
+    return [v for _, v in sorted(out)]
+
+
+def _apply_setting(state: dict, key: str, value) -> tuple[bool, str]:
+    s = state["settings"]
+    if key in ("publish_times_baghdad", "publish_times"):
+        vals = value if isinstance(value, list) else [value]
+        times = []
+        for v in vals:
+            m = re.match(r"^(\d{1,2}):(\d{2})$", str(v).strip())
+            if m and int(m.group(1)) < 24:
+                times.append(f"{int(m.group(1)):02d}:{m.group(2)}")
+        if not times:
+            return False, "⚠️ ما فهمت المواعيد. گولّي مثلاً: «النشر ب٥ العصر و٩ بالليل»."
+        s["publish_times_baghdad"] = sorted(set(times))
+        return True, (f"✅ تم! مواعيد النشر (بغداد) صارت: {'، '.join(s['publish_times_baghdad'])}"
+                      " — البوت يشغّل المصنع بهالمواعيد تلقائياً 🕔")
+    if key == "voice_speed":
+        try:
+            v = max(0.5, min(2.5, float(value)))
+        except Exception:
+            return False, "⚠️ سرعة الصوت لازم رقم مثل 1.2"
+        s["voice_speed"] = round(v, 2)
+        return True, f"✅ تمام! سرعة الصوت للفيديوهات الجاية: {v}x 🎙️"
+    if key == "daily_count":
+        try:
+            v = max(1, min(12, int(value)))
+        except Exception:
+            return False, "⚠️ عدد الفيديوهات لازم رقم بين 1 و12."
+        s["daily_count"] = v
+        return True, f"✅ تمام! إنتاج اليوم صار {v} فيديوهات/يوم 🎬"
+    if key == "qa_threshold":
+        try:
+            v = max(8.0, min(10.0, float(value)))
+        except Exception:
+            return False, "⚠️ حد الجودة لازم رقم بين 8 و10."
+        s["qa_threshold"] = v
+        return True, f"✅ تمام! حد الجودة الأدنى صار ≥{v}/10"
+    if key == "voice":
+        if str(value) in VOICES:
+            s["voice"] = str(value)
+            return True, f"🎙️ تمام! صوت التعليق صار {value}"
+        return False, f"⚠️ الصوت هذا ما عندي. المتاح: {', '.join(VOICES)}"
+    if key in ("notify", "auto_publish"):
+        s[key] = bool(value) if not isinstance(value, str) else value.lower() not in ("off", "0", "no", "false")
+        lab = "التنبيهات" if key == "notify" else "النشر التلقائي"
+        return True, f"{'✅' if s[key] else '⏸️'} {lab}: {'شغّال' if s[key] else 'موقوف'}"
+    return False, ("⚠️ ما أعرف هذا الإعداد. أگدر أعدّل: مواعيد النشر، سرعة الصوت، "
+                    "عدد الفيديوهات اليوم، حد الجودة، الصوت، التنبيهات، النشر التلقائي.")
+
+
+def _parse_ops(text: str) -> dict:
+    t = _ar_digits(text)
+    ops: dict = {}
+    m = (re.search(r"(\d+(?:\.\d+)?)\s*(?:x|×)", t)
+         or re.search(r"سرعة\s*(?:الصوت\s*)?(\d+(?:\.\d+)?)", t)
+         or re.search(r"(?:سرّع|تسريع|بنسبة)[^0-9]{0,24}(\d+(?:\.\d+)?)", t))
+    if m:
+        ops["speed"] = float(m.group(1))
+    elif "سرّع" in t or "سرع" in t:
+        ops["speed"] = 1.2
+    m = re.search(r"(?:قص|احذف|ابدأ)\s*(?:من\s*)?(?:أول|اول)\s*(\d+)\s*(?:ثواني|ثانية|دقائق)", t)
+    if m:
+        ops["trim_start"] = float(m.group(1))
+    m = re.search(r"(?:قص|احذف)\s*(?:من\s*)?(?:آخر|اخر)\s*(\d+)\s*(?:ثواني|ثانية|دقائق)", t)
+    if m:
+        ops["trim_end_from_end"] = float(m.group(1))
+    if "بدون صوت" in t or "كتم" in t or "اسكت" in t:
+        ops["mute"] = True
+    if "ارفع الصوت" in t or "علّي الصوت" in t:
+        ops["volume_db"] = 6.0
+    if "خفض الصوت" in t or "نزّل الصوت" in t:
+        ops["volume_db"] = -6.0
+    return ops
+
+
+def _apply_video_edit(chat_id, state: dict, params: dict) -> None:
+    s = state["settings"]
+    cmap = s.get("candidates_map") or {}
+    cid = str(params.get("candidate_id") or "")
+    if not cid and params.get("index") is not None:
+        ids = list(cmap.keys())
+        try:
+            i = int(params["index"]) - 1
+        except Exception:
+            i = -1
+        if 0 <= i < len(ids):
+            cid = ids[i]
+    if not cid:
+        cid = str(s.get("last_candidate_id") or "")
+    if not cid and cmap:
+        cid = list(cmap.keys())[-1]
+    cand = cmap.get(cid) or {}
+    url = str(cand.get("url") or "")
+    if not url:
+        send(chat_id, "⚠️ ما عندي فيديو محفوظ أعدّل عليه حالياً. "
+                      "شغّل المصنع أولاً أو اختر مرشحاً من إنتاج اليوم 🎬", menu_keyboard())
+        return
+    ops = params.get("ops") if isinstance(params.get("ops"), dict) else {}
+    if not ops:
+        ops = _parse_ops(str(params.get("instruction") or ""))
+    if not ops:
+        send(chat_id, "✂️ گولّي شنو أعدّل بالضبط على الفيديو؟ مثلاً: "
+                      "«سرّع الفيديو 1.2x»، «قص أول 5 ثواني»، «بدون صوت».", menu_keyboard())
+        return
+    instr = str(params.get("instruction") or "")[:80]
+    try:
+        gh("POST", f"/repos/{REPO}/actions/workflows/edit-video.yml/dispatches",
+           {"ref": "main", "inputs": {"url": url, "ops": json.dumps(ops),
+                                      "caption": f"🎬 نسخة معدّلة: {instr}"}})
+        send(chat_id, "✂️ تم! انطلق التعديل بالمصنع على الفيديو "
+                      f"({json.dumps(ops, ensure_ascii=False)}) — يوصلك هنا كملف فور ما يخلص 🎬",
+             menu_keyboard())
+    except Exception as e:  # noqa: BLE001
+        send(chat_id, f"⚠️ تعذّر تنفيذ التعديل: {str(e)[:180]}", menu_keyboard())
+
+
+def _local_intent(text: str, state: dict) -> dict | None:
+    """Deterministic fast-path for the owner's common edit commands."""
+    t = _ar_digits(text)
+    low = t.lower()
+    s = state["settings"]
+    cmap = s.get("candidates_map") or {}
+    # 1) video edits (explicit video context wins over settings)
+    edit_words = any(w in t for w in ("عدّل", "عدل", "تعديل", "قص", "سرّع", "سرع",
+                                      "كتم", "بدون صوت", "ارفع الصوت", "خفض الصوت"))
+    video_ctx = any(w in t for w in ("فيديو", "مرشح", "المقطع"))
+    _ops_pre = _parse_ops(t)
+    _speed_is_setting = ("سرعة الصوت" in t or "سرعة صوت" in t
+                         or ("الصوت" in t and set(_ops_pre.keys()) <= {"speed"}))
+    if edit_words and (video_ctx or s.get("last_candidate_id") or cmap) and not _speed_is_setting:
+        ops = _parse_ops(t)
+        idx = None
+        m = re.search(r"(?:مرشح|فيديو|مقطع)\s*(?:رقم|#)?\s*(\d+)(?!\.\d)", t)
+        if m:
+            idx = int(m.group(1))
+        else:
+            for w, v in _ORDINALS.items():
+                if w in t:
+                    idx = v
+                    break
+        return {"action": "edit_video",
+                "params": {"index": idx, "ops": ops, "instruction": text}, "reply": ""}
+    # 2) publish times
+    if any(w in t for w in ("نشر", "موعد", "جدول")):
+        nums = _find_numbers(t)
+        if nums:
+            pm = any(w in t for w in ("العصر", "المغرب", "الليل", "مساء", "بالليل")) or "pm" in low
+            times = []
+            for v in nums:
+                h = v + 12 if (pm and 1 <= v <= 11) else v
+                if 0 <= h <= 23:
+                    times.append(f"{h:02d}:00")
+            if times:
+                return {"action": "edit_setting",
+                        "params": {"key": "publish_times_baghdad", "value": sorted(set(times))},
+                        "reply": ""}
+    # 3) voice speed (settings)
+    if "سرعة" in t or "سرّع" in t or re.search(r"\d+(?:\.\d+)?\s*(?:x|×)", t):
+        m = (re.search(r"(\d+(?:\.\d+)?)\s*(?:x|×)", t)
+             or re.search(r"سرعة\s*(\d+(?:\.\d+)?)", t)
+             or re.search(r"بنسبة\s*(\d+(?:\.\d+)?)", t)
+             or re.search(r"(\d+\.\d+)", t))
+        val = float(m.group(1)) if m else 1.2
+        return {"action": "edit_setting",
+                "params": {"key": "voice_speed", "value": val}, "reply": ""}
+    # 4) daily count
+    m = re.search(r"(\d+)\s*(?:فيديوهات|مرشحين|ريلز)", t) or re.search(r"عدد[^\d]{0,20}(\d+)", t)
+    if m and ("فيديو" in t or "عدد" in t):
+        return {"action": "edit_setting",
+                "params": {"key": "daily_count", "value": int(m.group(1))}, "reply": ""}
+    # 5) QA threshold
+    m = re.search(r"جودة\s*(?:≥|>=|الى|إلى|:)?\s*(\d+(?:\.\d+)?)", t)
+    if m:
+        return {"action": "edit_setting",
+                "params": {"key": "qa_threshold", "value": float(m.group(1))}, "reply": ""}
+    # 6) voice name mention
+    for v in VOICES:
+        if v.lower() in low and any(w in t for w in ("صوت", "خلي", "بدل", "غيّر", "غير")):
+            return {"action": "set_voice", "params": {"voice": v}, "reply": ""}
+    # 7) pick by number/ordinal
+    if "اختر" in t or "اختار" in t:
+        idx = None
+        m = re.search(r"(?:مرشح|فيديو|رقم)\s*(?:رقم|#)?\s*(\d+)", t) or re.search(r"\d+", t)
+        if m:
+            idx = int(m.group())
+        else:
+            for w, v in _ORDINALS.items():
+                if w in t:
+                    idx = v
+                    break
+        if idx:
+            return {"action": "pick", "params": {"index": idx}, "reply": ""}
+    # 8) run / status phrases
+    if "شغل" in t and "مصنع" in t:
+        return {"action": "run_now", "params": {}, "reply": ""}
+    if "حالة" in t and ("تشغيل" in t or "مصنع" in t):
+        return {"action": "status", "params": {}, "reply": ""}
+    return None
 
 
 def handle_free_text(chat_id, text: str, state: dict) -> None:
@@ -567,9 +841,11 @@ def handle_free_text(chat_id, text: str, state: dict) -> None:
     cand_lines = "\n".join(
         f"{i}. id={cid} ({(c.get('engine_label') or '')}) {(c.get('hook') or '')[:60]}"
         for i, (cid, c) in enumerate(cmap.items(), 1)) or "(لا يوجد مرشحون حالياً)"
-    ctx = (f"الإعدادات الحالية: الصوت={s.get('voice')}، التنبيهات={s.get('notify')}، "
+    ctx = (f"الإعدادات الحالية: الصوت={s.get('voice')}، سرعة الصوت={s.get('voice_speed', 1.2)}x، "
+           f"مواعيد النشر (بغداد)={s.get('publish_times_baghdad')}، إنتاج اليوم={s.get('daily_count', 5)}، "
+           f"حد الجودة={s.get('qa_threshold', 9.7)}، التنبيهات={s.get('notify')}، "
            f"موضوع قادم={s.get('next_topic') or '—'}، مصادر مضافة={len(s.get('extra_sources') or [])}، "
-           f"مختار حالياً={s.get('selected') or []}\nالمرشحون الحاليون:\n{cand_lines}")
+           f"مختار حالياً={s.get('selected') or []}، آخر مرشح={s.get('last_candidate_id')}\nالمرشحون الحاليون:\n{cand_lines}")
     system = (
         "أنت مساعد بوت تيليغرام متخصص بمصنع Websipe (ينتج ريلز إنستغرام من فيديوهات ناجحة أجنبية، "
         "يختار المالك اثنين من خمسة مرشحين يومياً للنشر). افهم رسالة المالك (عربي/عراقي/انكليزي) "
@@ -578,19 +854,26 @@ def handle_free_text(chat_id, text: str, state: dict) -> None:
         "الأفعال المسموحة: run_now (شغّل المصنع)، status (الحالة)، last_video، "
         "set_topic {topic} (موضوع الريل القادم)، set_voice {voice} (غيّر الصوت؛ أسماء مسموحة: Riko, Charon, Achernar, Puck, Kore, Fenrir)، "
         "add_source {urls:[...]} (أضف روابط إنستغرام كمصادر)، toggle_notify، toggle_publish، "
-        "pick {index} (اختر المرشح رقم index من القائمة)، help، explain (reply فقط، جواب/شرح).\n"
+        "pick {index} (اختر المرشح رقم index من القائمة)، "
+        "edit_setting {key,value} (عدّل أي إعداد مصنع: publish_times_baghdad [قائمة HH:MM بتوقيت بغداد]، voice_speed [0.5-2.5]، daily_count [1-12]، qa_threshold [8-10]، voice، notify، auto_publish)، "
+        "edit_video {index,instruction,ops} (عدّل على فيديو مرشح: ops قد تتضمن speed/trim_start/trim_end_from_end/mute/volume_db)، "
+        "help، explain (reply فقط، جواب/شرح).\n"
+        "قاعدة صارمة: ممنوع تگول «ما أگدر» لطلبات تعديل الإعدادات أو الفيديو — حوّلها دائماً إلى edit_setting أو edit_video أو run_now. وreply يؤكد القيمة الجديدة الفعلية.\n"
         "reply: جملة قصيرة ودودة بالعراقي تؤكد ما سيحدث أو تجيب السؤال. إن كان الطلب غير واضح اختر explain واسأل للتوضيح.\n"
         + ctx)
-    try:
-        raw = gemini_generate(TEXT_MODEL,
-                              [{"text": system}, {"text": text}],
-                              json_mode=True, temperature=0.2, timeout=90)
-        intent = json.loads(raw)
-    except Exception as e:  # noqa: BLE001
-        log(f"free-text intent failed: {e}")
-        send(chat_id, "🤔 ما فهمت قصدك بالضبط. جرّب: «شغّل المصنع»، «اختر المرشح الثاني»، "
-                      "«خلي الصوت Riko»، أو اضغط /help", menu_keyboard())
-        return
+    intent = _local_intent(text, state)
+    if intent is None:
+        try:
+            raw = gemini_generate(TEXT_MODEL,
+                                  [{"text": system}, {"text": text}],
+                                  json_mode=True, temperature=0.2, timeout=90)
+            intent = json.loads(raw)
+        except Exception as e:  # noqa: BLE001
+            log(f"free-text intent failed: {e}")
+            send(chat_id, "🤔 ما فهمت قصدك بالضبط. جرّب: «النشر يكون ب٥ العصر و٩ بالليل»، "
+                          "«سرعة الصوت 1.2»، «عدّل الفيديو سرّعه وقص أول 5 ثواني»، أو اضغط /help",
+                 menu_keyboard())
+            return
     action = str(intent.get("action") or "explain")
     params = intent.get("params") or {}
     reply = str(intent.get("reply") or "").strip()
@@ -634,6 +917,13 @@ def handle_free_text(chat_id, text: str, state: dict) -> None:
                 dispatch(chat_id, f"pick_{ids[idx]}", state)
             else:
                 send(chat_id, reply or "⚠️ ما لگيت مرشح بهالرقم. شوف القائمة بالأعلى.")
+        elif action == "edit_setting":
+            ok, msg = _apply_setting(state, str(params.get("key") or ""), params.get("value"))
+            if ok:
+                save_state(state)
+            send(chat_id, msg, menu_keyboard())
+        elif action == "edit_video":
+            _apply_video_edit(chat_id, state, params)
         elif action == "help":
             act_help(chat_id, state)
         else:
@@ -668,7 +958,41 @@ def sync_used_topic(state: dict) -> None:
         log(f"topic sync skipped: {e}")
 
 
+def tick_schedules(state: dict) -> None:
+    """Fire the factory at the owner-set publish times (Baghdad)."""
+    s = state["settings"]
+    times = s.get("publish_times_baghdad") or []
+    if not times:
+        return
+    now_b = datetime.now(timezone.utc) + timedelta(hours=3)
+    slot = now_b.strftime("%H:%M")
+    if slot not in times:
+        return
+    key = f"{now_b:%Y-%m-%d}@{slot}"
+    done = s.setdefault("last_slots", {})
+    if key in done:
+        return
+    done[key] = int(time.time())
+    for old in sorted(done.keys())[:-30]:
+        done.pop(old, None)
+    save_state(state)
+    try:
+        gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
+           {"ref": "main"})
+        chat_id = get("TELEGRAM_CHAT_ID") or s.get("owner_chat_id", "")
+        if chat_id and s.get("notify", True):
+            send(chat_id, f"🕔 حان وقت النشر المجدول ({slot} بغداد) — انطلق المصنع 🏭 "
+                          "يوصلك الإنتاج هنا كملف 🎬")
+        log(f"scheduled run dispatched for slot {key}")
+    except Exception as e:  # noqa: BLE001
+        log(f"scheduled dispatch failed: {e}")
+
+
 def poll_once(state: dict, wait: int = 5) -> int:
+    try:
+        tick_schedules(state)
+    except Exception as e:  # noqa: BLE001
+        log(f"tick_schedules failed: {e}")
     sync_used_topic(state)
     sync_candidates(state)
     resp = tg("getUpdates", {"offset": state.get("offset", 0), "timeout": wait,
