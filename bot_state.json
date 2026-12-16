@@ -5,6 +5,7 @@
     "notify": true,
     "voice": "Charon",
     "next_topic": "",
-    "awaiting_topic_for": ""
+    "awaiting_topic_for": "",
+    "model_url": "https://pomf2.lain.la/f/c81j6z2y.mp4"
   }
 }

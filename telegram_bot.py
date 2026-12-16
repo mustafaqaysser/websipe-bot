@@ -30,6 +30,7 @@ STATE_PATH = ROOT / "bot_state.json"
 GRAPH = "https://graph.facebook.com/v27.0"
 VOICES = ["Charon", "Puck", "Kore", "Fenrir", "Aoede", "Leda", "Orus", "Zephyr"]
 REPO = get("GITHUB_REPOSITORY") or "mustafaqaysser/websipe-autonomous-factory"
+MODEL_URL = "https://pomf2.lain.la/f/c81j6z2y.mp4"  # V2 motion model preview
 
 DEFAULT_STATE = {
     "offset": 0,
@@ -186,7 +187,18 @@ def latest_video_path() -> Path | None:
 # ---------------------------------------------------------------- actions --
 def act_last_video(chat_id, state: dict) -> None:
     send(chat_id, "🎬 جايبة آخر فيديو جاهز… لحظات")
-    path = latest_video_path()
+    path = None
+    url = state["settings"].get("model_url", "") or MODEL_URL
+    if url:  # approved model preview hosted for review
+        try:
+            data = urllib.request.urlopen(url, timeout=120).read()
+            p = Path("/tmp/ws_model.mp4")
+            p.write_bytes(data)
+            path = p
+        except Exception as e:  # noqa: BLE001
+            log(f"model download failed: {e}")
+    if not path:
+        path = latest_video_path()
     if path and tg_send_video(chat_id, path, "🎬 آخر ريل من مصنع Websipe"):
         send(chat_id, "✅ هذا آخر فيديو. تريد تولّد واحد جديد؟ اضغط «شغّل المصنع الآن» 🏭",
              menu_keyboard())
