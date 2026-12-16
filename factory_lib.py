@@ -110,7 +110,8 @@ def http_json(url: str, payload=None, headers=None, timeout: int = 60,
                                  method=method or ("POST" if data else "GET"))
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            raw = resp.read().decode("utf-8").strip()
+            return json.loads(raw) if raw else {}
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "ignore")[-800:]
         raise RuntimeError(f"HTTP {e.code} {url.split('?')[0]}: {body}") from e
