@@ -84,6 +84,22 @@ def run(cmd, cwd=None, check: bool = True) -> subprocess.CompletedProcess:
     return r
 
 
+def compress_mp4(path: Path, max_mb: float = 20.0) -> Path:
+    """Re-encode oversize renders (lemo mux can emit ~250MB) to ~10-20MB."""
+    if not path.exists() or path.stat().st_size <= max_mb * 1024 * 1024:
+        return path
+    tmp = path.with_suffix(".tmp.mp4")
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(path), "-c:v", "libx264",
+         "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+         "-vf", "scale=1080:1920", "-c:a", "copy", "-movflags", "+faststart",
+         str(tmp)], capture_output=True, text=True)
+    if r.returncode == 0 and tmp.exists():
+        tmp.replace(path)
+        log(f"compressed {path.name} -> {path.stat().st_size // 1024}KB")
+    return path
+
+
 def http_json(url: str, payload=None, headers=None, timeout: int = 60,
               method: str | None = None) -> dict:
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
@@ -119,8 +135,21 @@ def gemini_generate(model: str, parts, *, json_mode: bool = False,
     if json_mode:
         gen["responseMimeType"] = "application/json"
     body = {"contents": [{"parts": parts}], "generationConfig": gen}
-    resp = http_json(f"{GEMINI_BASE}/models/{model}:generateContent", body,
-                     headers={"x-goog-api-key": key}, timeout=timeout)
+    last_err = None
+    for attempt in range(3):
+        try:
+            resp = http_json(f"{GEMINI_BASE}/models/{model}:generateContent", body,
+                             headers={"x-goog-api-key": key}, timeout=timeout)
+            break
+        except RuntimeError as e:
+            last_err = e
+            if "503" in str(e) and attempt < 2:  # transient high-demand
+                import time as _t
+                _t.sleep(20 * (attempt + 1))
+                continue
+            raise
+    else:
+        raise last_err  # type: ignore[misc]
     try:
         return resp["candidates"][0]["content"]["parts"][0]["text"]
     except Exception as e:
