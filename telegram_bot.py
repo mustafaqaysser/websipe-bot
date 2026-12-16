@@ -628,7 +628,7 @@ def dispatch(chat_id, key: str, state: dict) -> None:
             state["settings"]["next_topic"] = topic_txt
             save_state(state)
             gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
-               {"ref": "main", "inputs": {"topic": topic_txt}})
+               {"ref": "main"})
             send(chat_id, f"🚀 تم تشغيل المصنع فوراً بصوت Riko على الفكرة:\n🔥 {idea.get('title', '')}\n\nسيصلك الفيديو هنا فور اكتمال الرندر وفحص الجودة!", menu_keyboard())
         except Exception as e:
             send(chat_id, f"⚠️ تعذّر تشغيل المصنع على الفكرة ({str(e)[:120]})", menu_keyboard())
