@@ -15,12 +15,15 @@ import csv
 import json
 import os
 import re
+import socket
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+socket.setdefaulttimeout(10)
 
 ROOT = Path(__file__).resolve().parent
 STATE_PATH = ROOT / "outreach_state.json"
@@ -243,13 +246,43 @@ def _ddg_search(query: str, limit: int = 10) -> list[dict]:
     return results
 
 
+def _gemini_batch_follower_pitches(handles: list[str], whatsapp_link: str) -> list[dict]:
+    """Generate tailored short Arabic pitches for up to 15 follower handles in ONE fast Gemini call."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or not handles:
+        return []
+    prompt = (
+        "You are Mustafa, founder of Websipe (@websipe.iq). These Instagram business accounts ALREADY follow @websipe.iq:\n"
+        + "\n".join(f"- @{h}" for h in handles)
+        + f"\n\nMy WhatsApp link: {whatsapp_link}\n"
+        "Return ONLY a JSON array of objects: [{\"handle\": \"...\", \"company_name\": \"...\", \"short_pitch\": \"...\"}].\n"
+        "Each short_pitch must be 2-3 crisp sentences in Modern Standard Arabic mentioning they follow @websipe.iq, "
+        "suggesting 1 specific way a modern website or motion-graphics reel would grow their clients, and ending with my WhatsApp link."
+    )
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }
+    for model_id in ("gemini-2.5-flash", "gemini-3.5-flash"):
+        try:
+            res = _http_json(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}",
+                body, timeout=30,
+            )
+            arr = json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
+            if isinstance(arr, list):
+                return arr
+        except Exception:
+            continue
+    return []
+
+
 def process_followers_import(state: dict) -> int:
     """Reads official Instagram export (followers_1.json or .txt) in followers_import/."""
     if not FOLLOWERS_DIR.exists():
         return 0
-    whatsapp_link = os.environ.get("WHATSAPP_LINK", "https://wa.me/YOUR_NUMBER")
+    whatsapp_link = os.environ.get("WHATSAPP_LINK", "https://wa.me/9647738901404")
     existing = {x.get("handle") for x in state.get("ig_queue", [])}
-    added = 0
     handles: list[str] = []
 
     for f in FOLLOWERS_DIR.iterdir():
@@ -271,19 +304,35 @@ def process_followers_import(state: dict) -> int:
                     handles.append(h)
 
     biz_re = re.compile(r"(clinic|dental|realty|estate|studio|agency|cafe|rest|hotel|travel|tour|shop|store|med|design|arch|build|tech|soft|group|co|iq|ae|sa|kw|qa|tr|عياد|عقار|مطعم|سياح|شرك|تصميم|متجر|مكتب)", re.I)
-    for h in handles:
-        if added >= 25:
-            break
-        if h in existing or not biz_re.search(h):
-            continue
-        pitch = _gemini_pitch(f"@{h}", f"https://instagram.com/{h}", f"Instagram business follower: @{h}", whatsapp_link, is_follower=True)
-        if pitch and pitch.get("short_pitch"):
+    batch = [h for h in handles if h not in existing and biz_re.search(h)][:15]
+    if not batch:
+        return 0
+
+    results = _gemini_batch_follower_pitches(batch, whatsapp_link)
+    now_iso = datetime.now(timezone.utc).isoformat()
+    added = 0
+    if results:
+        for item in results:
+            h = str(item.get("handle") or "").strip().lstrip("@")
+            pitch = str(item.get("short_pitch") or "").strip()
+            if h and pitch and h not in existing:
+                state["ig_queue"].append({
+                    "handle": h,
+                    "company": str(item.get("company_name") or h),
+                    "website": "",
+                    "pitch": pitch,
+                    "added_at": now_iso,
+                })
+                existing.add(h)
+                added += 1
+    else:
+        for h in batch:
             state["ig_queue"].append({
                 "handle": h,
-                "company": pitch.get("company_name") or h,
+                "company": h,
                 "website": "",
-                "pitch": pitch["short_pitch"],
-                "added_at": datetime.now(timezone.utc).isoformat(),
+                "pitch": f"مرحباً فريق {h}، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: {whatsapp_link}",
+                "added_at": now_iso,
             })
             existing.add(h)
             added += 1
@@ -307,8 +356,9 @@ def run_daily_outreach() -> dict:
     existing_wa = {x.get("phone") for x in state.get("wa_queue", [])}
 
     day = datetime.now(timezone.utc).weekday()
+    deadline = time.time() + 360  # hard 6-minute budget so job never hangs
     for i in range(5):
-        if sent_now >= cap:
+        if sent_now >= cap or time.time() > deadline:
             break
         q = QUERIES[(day * 2 + i) % len(QUERIES)]
         organic = []

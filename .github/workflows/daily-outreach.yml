@@ -11,6 +11,7 @@ permissions:
 jobs:
   outreach:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout bot repo
         uses: actions/checkout@v4
