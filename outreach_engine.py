@@ -166,16 +166,17 @@ def _gemini_pitch(title: str, url: str, site_text: str, whatsapp_link: str, is_f
         f"Company: {title}\nURL: {url}\nHas working site: {len(site_text) > 150}\nSite Text: {site_text}\n"
         f"My WhatsApp Contact Link: {whatsapp_link}\n\n"
         "RULES:\n"
-        "- Clean, executive Modern Standard Arabic (الفصحى السلسة), max 4-5 short sentences.\n"
-        "- Mention 1 concrete, practical idea how a modern website / booking flow / speed upgrade would bring them more clients.\n"
-        "- Include my WhatsApp link clearly so they can contact me directly.\n"
+        "- Clean, executive Modern Standard Arabic (الفصحى السلسة), max 4-5 short sentences. NEVER spammy.\n"
+        "- Subject line: personal and curious using their company name (e.g. 'ملاحظة سريعة بخصوص موقع {company_name}') — NEVER put 'خصم' or '$' in the subject line so it lands in Primary Inbox.\n"
+        "- Body: mention 1 real improvement spotted in their site, then offer our exclusive weekly slot for 3 companies: a $1,000-value upgrade/automation feature included free within their website/app build in exchange for featuring the project in our new portfolio.\n"
+        "- End with a direct clickable link to my WhatsApp (" + whatsapp_link + ") OR inviting them to reply with a convenient time for a quick 5-minute call (NEVER say 'رد بكلمة تفاصيل').\n"
         "- Sign as: مصطفى — Websipe (@websipe.iq)."
     )
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    for model_id in ("gemini-3.5-flash", "gemini-2.5-flash", "gemini-2.5-pro"):
+    for model_id in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest"):
         for attempt in range(3):
             try:
                 res = _http_json(
@@ -263,7 +264,7 @@ def _gemini_batch_follower_pitches(handles: list[str], whatsapp_link: str) -> li
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    for model_id in ("gemini-2.5-flash", "gemini-3.5-flash"):
+    for model_id in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest"):
         try:
             res = _http_json(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}",
