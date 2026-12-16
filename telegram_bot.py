@@ -32,7 +32,8 @@ from factory_lib import OUT, ROOT, TEXT_MODEL, gemini_generate, get, has_key, \
 STATE_PATH = ROOT / "bot_state.json"
 GRAPH = "https://graph.facebook.com/v27.0"
 VOICES = ["Riko", "Charon", "Achernar", "Puck", "Kore", "Fenrir", "Aoede", "Leda", "Orus", "Zephyr"]
-REPO = get("GITHUB_REPOSITORY") or "mustafaqaysser/websipe-autonomous-factory"
+REPO = get("FACTORY_REPO") or "mustafaqaysser/websipe-autonomous-factory"
+BOT_REPO = get("GITHUB_REPOSITORY") or "mustafaqaysser/websipe-bot"
 MODEL_URL = "https://pomf2.lain.la/f/c81j6z2y.mp4"  # V2 motion model preview
 
 DEFAULT_STATE = {
@@ -534,7 +535,7 @@ def dispatch(chat_id, key: str, state: dict) -> None:
         return
     if key == "outreach_run":
         try:
-            gh("POST", f"/repos/{REPO}/actions/workflows/daily-outreach.yml/dispatches", {"ref": "main"})
+            gh("POST", f"/repos/{BOT_REPO}/actions/workflows/daily-outreach.yml/dispatches", {"ref": "main"})
             send(chat_id, "🚀 تم تشغيل دفعة فحص وإرسال الإيميلات على السحابة (GitHub Actions)! سيصلك التقرير هنا فور الانتهاء.", outreach_keyboard())
         except Exception as e:
             send(chat_id, f"⚠️ تعذّر تشغيل السحابة تلقائياً ({str(e)[:120]}) — تأكد من رفع `daily-outreach.yml` إلى GitHub.", outreach_keyboard())
