@@ -1,0 +1,63 @@
+name: telegram-bot
+
+# Advanced Telegram control bot, served 24/7 from GitHub Actions.
+# An hourly cron starts a ~55-minute long-polling serve session (standard
+# runners are free for public repos), so menu buttons are answered within
+# seconds even when the owner's laptop is off. State (offset/settings) is
+# committed back at the end of each session.
+# Manual dispatch runs a short session (input minutes, default 5).
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Serve session length in minutes"
+        required: false
+        default: "5"
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: telegram-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FACTORY_TOKEN: ${{ secrets.FACTORY_TOKEN }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+      WHATSAPP_LINK: ${{ secrets.WHATSAPP_LINK }}
+      PORTFOLIO_URL: ${{ secrets.PORTFOLIO_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Serve Telegram bot
+        run: |
+          MINUTES="${{ inputs.minutes }}"
+          [ -z "$MINUTES" ] && MINUTES=55
+          echo "serving for $MINUTES minutes"
+          python3 telegram_bot.py --serve --run-for $((MINUTES * 60))
+
+      - name: Commit bot state
+        if: always()
+        run: |
+          git config user.name "websipe-factory"
+          git config user.email "factory@websipe.iq"
+          git add bot_state.json
+          if git diff --cached --quiet; then
+            echo "bot_state.json unchanged"
+          else
+            git commit -m "bot: telegram state $(date -u +%H:%M)"
+            git pull --rebase origin main
+            git push
+          fi

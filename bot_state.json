@@ -1,0 +1,10 @@
+{
+  "offset": 0,
+  "settings": {
+    "auto_publish": true,
+    "notify": true,
+    "voice": "Charon",
+    "next_topic": "",
+    "awaiting_topic_for": ""
+  }
+}
