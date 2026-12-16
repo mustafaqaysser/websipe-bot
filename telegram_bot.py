@@ -164,7 +164,18 @@ def menu_keyboard() -> dict:
         [("🎙️ صوت التعليق", "voice"), ("✍️ موضوع الريل الجاي", "topic")],
         [("💰 الباقات والأسعار", "prices"), ("🖼️ معرض الأعمال", "portfolio")],
         [("📱 حالة إنستغرام", "insta"), ("🔔 تنبيهات تيليغرام", "notify_toggle")],
-        [("🚀 النشر التلقائي", "publish_toggle"), ("🆘 مساعدة", "help")],
+        [("🚀 النشر التلقائي", "publish_toggle"), ("🏢 لوحة العملاء والعروض", "outreach_menu")],
+        [("🆘 مساعدة", "help")],
+    ]
+    return {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row]
+                                for row in rows]}
+
+
+def outreach_keyboard() -> dict:
+    rows = [
+        [("📊 ملخص العملاء والإيميلات", "outreach_stats"), ("🚀 تشغيل دفعة إيميلات الآن", "outreach_run")],
+        [("📋 شركات إنستغرام + رسائلهم", "outreach_ig_list"), ("📥 تحميل جداول CSV (إنستا+واتساب)", "outreach_csv")],
+        [("⏸️ إيقاف / تشغيل الإرسال", "outreach_toggle"), ("🔙 القائمة الرئيسية", "menu")],
     ]
     return {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row]
                                 for row in rows]}
@@ -422,13 +433,111 @@ COMMANDS = {
     "/start": "menu", "/menu": "menu", "/video": "last_video",
     "/run": "run_now", "/status": "status", "/schedule": "schedule",
     "/ideas": "ideas", "/history": "history", "/voice": "voice",
-    "/topic": "topic", "/price": "prices", "/help": "help",
+    "/topic": "topic", "/price": "prices", "/outreach": "outreach_menu", "/help": "help",
 }
 
 
 def dispatch(chat_id, key: str, state: dict) -> None:
     if key == "menu":
         send(chat_id, menu_text(state), menu_keyboard())
+        return
+    if key == "outreach_menu":
+        import outreach_engine as oe
+        os_st = oe.load_outreach_state()
+        status_lbl = "موقوف ⏸️" if os_st.get("paused") else "شغّال تلقائياً يومياً ✅"
+        send(
+            chat_id,
+            "🏢 لوحة تحكم مصنع العملاء والعروض (Websipe)\n\n"
+            f"⚙️ الحالة: {status_lbl}\n"
+            f"📧 إجمالي الإيميلات المرسلة: {len(os_st.get('sent_emails', []))}\n"
+            f"📸 شركات متابعة جاهزة بقائمة انستغرام: {len(os_st.get('ig_queue', []))}\n"
+            f"🕒 آخر تشغيل: {os_st.get('last_run') or 'لم يعمل بعد'}\n"
+            f"📝 آخر ملخص: {os_st.get('last_summary') or '—'}\n\n"
+            "اختر إجراء من الأزرار 👇",
+            outreach_keyboard(),
+        )
+        return
+    if key == "outreach_stats":
+        import outreach_engine as oe
+        os_st = oe.load_outreach_state()
+        recent = os_st.get("sent_emails", [])[-5:]
+        lines = [f"• {x.get('company')} ({x.get('email')})" for x in recent] or ["لا توجد إيميلات مرسلة بعد."]
+        send(
+            chat_id,
+            f"📊 آخر 5 شركات تم مراسلتها بالإيميل (من أصل {len(os_st.get('sent_emails', []))}):\n\n"
+            + "\n".join(lines),
+            outreach_keyboard(),
+        )
+        return
+    if key == "outreach_ig_list":
+        import outreach_engine as oe
+        os_st = oe.load_outreach_state()
+        q = os_st.get("ig_queue", [])[:5]
+        if not q:
+            send(
+                chat_id,
+                "📋 قائمة شركات المتابعين فاضية حالياً.\n"
+                "ضع ملف المتابعين الرسمي `followers_1.json` (أو `followers.txt`) داخل فولدر `~/websipe-bot/followers_import/` وشغّل دفعة جديدة ليتم تحليل الشركات وتجهيز رسائلها فوراً!",
+                outreach_keyboard(),
+            )
+            return
+        chunks = []
+        for idx, item in enumerate(q, 1):
+            chunks.append(
+                f"{idx}) 🏢 {item.get('company')}\n"
+                f"📸 https://instagram.com/{item.get('handle')}\n"
+                f"💬 الرسالة المختصرة:\n{item.get('pitch')}"
+            )
+        send(chat_id, "📋 أول 5 شركات متابعة جاهزة للإرسال:\n\n" + "\n\n---\n\n".join(chunks), outreach_keyboard())
+        return
+    if key == "outreach_csv":
+        import outreach_engine as oe
+        os_st = oe.load_outreach_state()
+        oe._export_csv_tables(os_st)
+        sent_any = False
+        for path, cap_txt in [
+            (oe.IG_CSV, f"📸 جدول شركات إنستغرام ({len(os_st.get('ig_queue', []))} شركة + رسائلها الجاهزة)"),
+            (oe.WA_CSV, f"💬 جدول شركات واتساب ({len(os_st.get('wa_queue', []))} شركة + روابط تواصل بنقرة واحدة)"),
+        ]:
+            if path.exists():
+                token = get("TELEGRAM_BOT_TOKEN")
+                if token:
+                    boundary = "----WebsipeCsvBoundary"
+                    body = (
+                        f"--{boundary}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{chat_id}\r\n"
+                        f"--{boundary}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n{cap_txt}\r\n"
+                        f"--{boundary}\r\nContent-Disposition: form-data; name=\"document\"; filename=\"{path.name}\"\r\n"
+                        f"Content-Type: text/csv\r\n\r\n"
+                    ).encode("utf-8") + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode("utf-8")
+                    req = urllib.request.Request(
+                        f"https://api.telegram.org/bot{token}/sendDocument",
+                        data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+                    )
+                    try:
+                        urllib.request.urlopen(req, timeout=30)
+                        sent_any = True
+                    except Exception:
+                        pass
+        if not sent_any:
+            send(chat_id, "⚠️ الجداول جاهزة على السيرفر، اضغط 🚀 تشغيل دفعة إيميلات الآن لتعبئتها بأول دفعة شركات.", outreach_keyboard())
+        return
+    if key == "outreach_toggle":
+        import outreach_engine as oe
+        os_st = oe.load_outreach_state()
+        os_st["paused"] = not os_st.get("paused", False)
+        oe.save_outreach_state(os_st)
+        send(
+            chat_id,
+            f"⚙️ الإرسال اليومي للعملاء الآن: {'موقوف ⏸️' if os_st['paused'] else 'شغّال يومياً ✅'}",
+            outreach_keyboard(),
+        )
+        return
+    if key == "outreach_run":
+        try:
+            gh("POST", f"/repos/{REPO}/actions/workflows/daily-outreach.yml/dispatches", {"ref": "main"})
+            send(chat_id, "🚀 تم تشغيل دفعة فحص وإرسال الإيميلات على السحابة (GitHub Actions)! سيصلك التقرير هنا فور الانتهاء.", outreach_keyboard())
+        except Exception as e:
+            send(chat_id, f"⚠️ تعذّر تشغيل السحابة تلقائياً ({str(e)[:120]}) — تأكد من رفع `daily-outreach.yml` إلى GitHub.", outreach_keyboard())
         return
     if key == "notify_toggle":
         state["settings"]["notify"] = not state["settings"].get("notify", True)

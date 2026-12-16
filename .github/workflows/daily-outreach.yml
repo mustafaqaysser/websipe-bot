@@ -1,0 +1,38 @@
+name: Websipe Daily Outreach (24/7 Cloud)
+
+on:
+  schedule:
+    - cron: '0 7 * * *' # 10:00 AM Baghdad / Turkey time every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  outreach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout bot repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Daily Outreach Engine (up to 50 researched emails + followers filter)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          WHATSAPP_LINK: ${{ secrets.WHATSAPP_LINK }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 outreach_engine.py
+
+      - name: Save updated outreach_state.json
+        run: |
+          git config user.name "websipe-bot"
+          git config user.email "websipe@adeolearning.com"
+          git add outreach_state.json leads_instagram.csv leads_whatsapp.csv || true
+          git diff --cached --quiet || (git commit -m "chore: update daily outreach state" && git push)
