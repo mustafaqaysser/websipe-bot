@@ -24,22 +24,27 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from factory_lib import OUT, ROOT, get, http_json, log, read_json, write_json  # noqa: E402
+from factory_lib import OUT, ROOT, TEXT_MODEL, gemini_generate, get, has_key, \
+    http_json, log, read_json, write_json  # noqa: E402
 
 STATE_PATH = ROOT / "bot_state.json"
 GRAPH = "https://graph.facebook.com/v27.0"
-VOICES = ["Charon", "Puck", "Kore", "Fenrir", "Aoede", "Leda", "Orus", "Zephyr"]
+VOICES = ["Riko", "Charon", "Achernar", "Puck", "Kore", "Fenrir", "Aoede", "Leda", "Orus", "Zephyr"]
 REPO = get("GITHUB_REPOSITORY") or "mustafaqaysser/websipe-autonomous-factory"
 MODEL_URL = "https://pomf2.lain.la/f/c81j6z2y.mp4"  # V2 motion model preview
 
 DEFAULT_STATE = {
     "offset": 0,
     "settings": {
-        "auto_publish": True,
+        "auto_publish": False,
         "notify": True,
-        "voice": "Charon",
+        "voice": "Riko",
         "next_topic": "",
         "awaiting_topic_for": "",
+        "selected": [],
+        "candidates_run": "",
+        "candidates_map": {},
+        "extra_sources": [],
     },
 }
 
@@ -67,7 +72,8 @@ def tg(method: str, payload: dict | None = None, timeout: int = 30):
                      payload, timeout=timeout)
 
 
-def tg_send_video(chat_id, path: Path, caption: str = "") -> bool:
+def tg_send_video(chat_id, path: Path, caption: str = "",
+                  keyboard: dict | None = None) -> bool:
     token = get("TELEGRAM_BOT_TOKEN")
     if not token or not Path(path).exists():
         return False
@@ -83,6 +89,10 @@ def tg_send_video(chat_id, path: Path, caption: str = "") -> bool:
         parts.append((f"--{boundary}\r\n"
                       f'Content-Disposition: form-data; name="caption"\r\n\r\n'
                       f"{caption[:1024]}\r\n").encode())
+    if keyboard:
+        parts.append((f"--{boundary}\r\n"
+                      f'Content-Disposition: form-data; name="reply_markup"\r\n\r\n'
+                      f"{json.dumps(keyboard)}\r\n").encode())
     parts.append((f"--{boundary}\r\n"
                   f'Content-Disposition: form-data; name="video"; '
                   f'filename="{Path(path).name}"\r\n'
@@ -334,7 +344,11 @@ def act_help(chat_id, state: dict) -> None:
                   "/voice — تبديل صوت التعليق 🎙️\n"
                   "/topic — تحديد موضوع الريل الجاي ✍️\n"
                   "/price — الباقات 💰\n"
-                  "/help — هذه القائمة", menu_keyboard())
+                  "/help — هذه القائمة\n\n"
+                  "💬 أو اكتبلي بأي صيغة حرة وأنا أفهمك وأنفذ:\n"
+                  "«شغّل المصنع»، «خلي الصوت Charon»، «اختر المرشح الثاني»،\n"
+                  "«ضيف هذا المصدر <رابط>»، «شو حالة التشغيل؟»\n"
+                  "🎬 كل يوم يوصلك إنتاج بجودة ≥9.7 — اختر اثنين بأزرار الاختيار وينشرون فوراً.", menu_keyboard())
 
 
 ACTIONS = {
@@ -376,6 +390,29 @@ def dispatch(chat_id, key: str, state: dict) -> None:
         on = state["settings"]["auto_publish"]
         send(chat_id, f"🚀 النشر التلقائي على إنستغرام: {'شغّال ✅' if on else 'موقوف ⏸️'}",
              menu_keyboard())
+        return
+    if key.startswith("pick_"):
+        cid = key[5:]
+        sel = state["settings"].setdefault("selected", [])
+        if cid in (state["settings"].get("candidates_map") or {}):
+            if cid not in sel:
+                sel.append(cid)
+            save_state(state)
+            if len(sel) >= 2:
+                _publish_selected(chat_id, state)
+            else:
+                send(chat_id, f"✅ اخترته ({len(sel)}/2) — اختر واحد بعد حتى أنشرهم 🚀")
+        else:
+            send(chat_id, "⚠️ هذا المرشح مو متوفر بعد (ربما إنتاج جديد نزل).")
+        return
+    if key.startswith("skip_"):
+        cid = key[5:]
+        sel = state["settings"].get("selected") or []
+        if cid in sel:
+            sel.remove(cid)
+            state["settings"]["selected"] = sel
+            save_state(state)
+        send(chat_id, "⏭ تخطّيته.")
         return
     fn = ACTIONS.get(key)
     if fn:
@@ -426,7 +463,184 @@ def process_update(u: dict, state: dict) -> None:
     if key:
         dispatch(chat_id, key, state)
     else:
-        dispatch(chat_id, "menu", state)
+        handle_free_text(chat_id, text, state)
+
+
+def _publish_selected(chat_id, state: dict) -> None:
+    s = state["settings"]
+    cmap = s.get("candidates_map") or {}
+    chosen = [cmap[i] for i in (s.get("selected") or [])[:2] if i in cmap]
+    payload = [{"id": c.get("id", ""), "url": c.get("url", ""),
+                "caption": c.get("caption", "")} for c in chosen]
+    if not payload:
+        send(chat_id, "⚠️ ما لگيت المرشحين المختارين بعد.")
+        return
+    try:
+        gh("POST", f"/repos/{REPO}/actions/workflows/publish-selected.yml/dispatches",
+           {"ref": "main", "inputs": {"candidates": json.dumps(payload)}})
+        send(chat_id, "🚀 انطلق النشر! أنشر الاثنين المختارين على @websipe.iq "
+                      "وأوصلك النتيجة هنا فوراً 📲")
+    except Exception as e:  # noqa: BLE001
+        send(chat_id, f"⚠️ تعذّر النشر: {str(e)[:200]}")
+    s["selected"] = []
+    save_state(state)
+
+
+_last_cand_sync = 0.0
+
+
+def sync_candidates(state: dict) -> None:
+    """Poll the factory repo candidates.json; send each new candidate
+    video to the owner with pick/skip buttons (once per run_id)."""
+    global _last_cand_sync
+    now = time.time()
+    if now - _last_cand_sync < 90:
+        return
+    _last_cand_sync = now
+    s = state["settings"]
+    chat_id = get("TELEGRAM_CHAT_ID") or s.get("owner_chat_id", "")
+    if not chat_id:
+        return
+    try:
+        data = gh("GET", f"/repos/{REPO}/contents/candidates.json")
+        manifest = json.loads(base64.b64decode(data["content"]).decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        log(f"candidates sync skipped: {e}")
+        return
+    run_id = manifest.get("run_id", "")
+    if not run_id or run_id == s.get("candidates_run"):
+        return
+    cands = manifest.get("candidates") or []
+    s["selected"] = []
+    save_state(state)
+    if not cands:
+        send(chat_id, "🏭 خلص تشغيل اليوم، لكن ما وصل أي مرشح بجودة ≥9.7. "
+                      "جرّب «شغّل المصنع» أو ضيف مصادر ناجحة بروابط.")
+        s["candidates_map"] = {}
+        s["candidates_run"] = run_id
+        save_state(state)
+        return
+    send(chat_id, f"🎬 إنتاج اليوم جاهز: {len(cands)} مرشح بجودة ≥9.7/10\n"
+                  "شوف كل واحد واختر اثنين للنشر بأزرار الاختيار 👇")
+    cmap: dict[str, dict] = {}
+    for i, c in enumerate(cands, 1):
+        cid = str(c.get("id") or f"c{i}")
+        cmap[cid] = c
+        kb = {"inline_keyboard": [[
+            {"text": "✅ اختيار للنشر", "callback_data": f"pick_{cid}"},
+            {"text": "⏭ تخطّي", "callback_data": f"skip_{cid}"}]]}
+        caption = (f"#{i} — {c.get('engine_label', '')}\n"
+                   f"QA {c.get('qa_score')}/10 | المصدر: {c.get('source_likes')} لايك "
+                   f"({c.get('source_lang')})\n"
+                   f"الهوك: {(c.get('hook') or '')[:90]}\n"
+                   f"المصدر الأصلي: {c.get('source_url', '')}")
+        sent = False
+        url = c.get("url") or ""
+        if url:
+            try:
+                blob = urllib.request.urlopen(url, timeout=180).read()
+                if len(blob) < 49 * 1024 * 1024:
+                    p = Path(f"/tmp/ws_cand_{cid}.mp4")
+                    p.write_bytes(blob)
+                    sent = tg_send_video(chat_id, p, caption, kb)
+            except Exception as e:  # noqa: BLE001
+                log(f"candidate send failed {cid}: {e}")
+        if not sent:
+            send(chat_id, caption + "\n(تعذر إرفاق الفيديو — الرابط بالمصنع)",
+                 kb)
+    s["candidates_map"] = cmap
+    # mark the run consumed only after every candidate was delivered,
+    # so a crash mid-loop re-sends instead of silently dropping reels
+    s["candidates_run"] = run_id
+    save_state(state)
+    log(f"candidates synced: {len(cmap)} (run {run_id})")
+
+
+def handle_free_text(chat_id, text: str, state: dict) -> None:
+    """Free-form owner message -> Gemini intent -> factory action."""
+    s = state["settings"]
+    if not has_key():
+        send(chat_id, "💬 فهمت عليك، بس ذكاء البوت (GEMINI_API_KEY) مو مضاف بعد. "
+                      "جرّب الأزرار أو /help", menu_keyboard())
+        return
+    cmap = s.get("candidates_map") or {}
+    cand_lines = "\n".join(
+        f"{i}. id={cid} ({(c.get('engine_label') or '')}) {(c.get('hook') or '')[:60]}"
+        for i, (cid, c) in enumerate(cmap.items(), 1)) or "(لا يوجد مرشحون حالياً)"
+    ctx = (f"الإعدادات الحالية: الصوت={s.get('voice')}، التنبيهات={s.get('notify')}، "
+           f"موضوع قادم={s.get('next_topic') or '—'}، مصادر مضافة={len(s.get('extra_sources') or [])}، "
+           f"مختار حالياً={s.get('selected') or []}\nالمرشحون الحاليون:\n{cand_lines}")
+    system = (
+        "أنت مساعد بوت تيليغرام متخصص بمصنع Websipe (ينتج ريلز إنستغرام من فيديوهات ناجحة أجنبية، "
+        "يختار المالك اثنين من خمسة مرشحين يومياً للنشر). افهم رسالة المالك (عربي/عراقي/انكليزي) "
+        "وحوّلها إلى فعل واحد. أرجع JSON فقط: "
+        '{"action":"...","params":{},"reply":"..."}\n'
+        "الأفعال المسموحة: run_now (شغّل المصنع)، status (الحالة)، last_video، "
+        "set_topic {topic} (موضوع الريل القادم)، set_voice {voice} (غيّر الصوت؛ أسماء مسموحة: Riko, Charon, Achernar, Puck, Kore, Fenrir)، "
+        "add_source {urls:[...]} (أضف روابط إنستغرام كمصادر)، toggle_notify، toggle_publish، "
+        "pick {index} (اختر المرشح رقم index من القائمة)، help، explain (reply فقط، جواب/شرح).\n"
+        "reply: جملة قصيرة ودودة بالعراقي تؤكد ما سيحدث أو تجيب السؤال. إن كان الطلب غير واضح اختر explain واسأل للتوضيح.\n"
+        + ctx)
+    try:
+        raw = gemini_generate(TEXT_MODEL,
+                              [{"text": system}, {"text": text}],
+                              json_mode=True, temperature=0.2, timeout=90)
+        intent = json.loads(raw)
+    except Exception as e:  # noqa: BLE001
+        log(f"free-text intent failed: {e}")
+        send(chat_id, "🤔 ما فهمت قصدك بالضبط. جرّب: «شغّل المصنع»، «اختر المرشح الثاني»، "
+                      "«خلي الصوت Riko»، أو اضغط /help", menu_keyboard())
+        return
+    action = str(intent.get("action") or "explain")
+    params = intent.get("params") or {}
+    reply = str(intent.get("reply") or "").strip()
+    try:
+        if action == "run_now":
+            act_run_now(chat_id, state)
+        elif action == "status":
+            act_status(chat_id, state)
+        elif action == "last_video":
+            act_last_video(chat_id, state)
+        elif action == "set_topic" and params.get("topic"):
+            s["next_topic"] = str(params["topic"])[:200]
+            s["awaiting_topic_for"] = ""
+            save_state(state)
+            send(chat_id, reply or f"✅ تمام! موضوع الريل الجاي: «{s['next_topic'][:100]}»",
+                 menu_keyboard())
+        elif action == "set_voice" and str(params.get("voice") or "") in VOICES:
+            s["voice"] = str(params["voice"])
+            save_state(state)
+            send(chat_id, reply or f"🎙️ تمام، صوت التعليق صار {s['voice']}", menu_keyboard())
+        elif action == "add_source":
+            urls = [u for u in (params.get("urls") or []) if isinstance(u, str) and "instagram.com" in u]
+            cur = s.get("extra_sources") or []
+            for u in urls:
+                if u not in cur:
+                    cur.append(u)
+            s["extra_sources"] = cur[-20:]
+            save_state(state)
+            send(chat_id, reply or f"✅ أضفت {len(urls)} مصدر، بيُستخدم بالتشغيل الجاي.")
+        elif action == "toggle_notify":
+            dispatch(chat_id, "notify_toggle", state)
+        elif action == "toggle_publish":
+            dispatch(chat_id, "publish_toggle", state)
+        elif action == "pick":
+            ids = list(cmap.keys())
+            try:
+                idx = int(params.get("index") or 0) - 1
+            except Exception:
+                idx = -1
+            if 0 <= idx < len(ids):
+                dispatch(chat_id, f"pick_{ids[idx]}", state)
+            else:
+                send(chat_id, reply or "⚠️ ما لگيت مرشح بهالرقم. شوف القائمة بالأعلى.")
+        elif action == "help":
+            act_help(chat_id, state)
+        else:
+            send(chat_id, reply or menu_text(state), menu_keyboard() if not reply else None)
+    except Exception as e:  # noqa: BLE001
+        log(f"free-text action failed: {e}")
+        send(chat_id, f"⚠️ صار خلل بالتنفيذ: {str(e)[:160]}", menu_keyboard())
 
 
 _last_sync = 0.0
@@ -456,6 +670,7 @@ def sync_used_topic(state: dict) -> None:
 
 def poll_once(state: dict, wait: int = 5) -> int:
     sync_used_topic(state)
+    sync_candidates(state)
     resp = tg("getUpdates", {"offset": state.get("offset", 0), "timeout": wait,
                              "limit": 50,
                              "allowed_updates": ["message", "callback_query"]},

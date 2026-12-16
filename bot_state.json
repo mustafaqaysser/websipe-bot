@@ -1,11 +1,15 @@
 {
   "offset": 0,
   "settings": {
-    "auto_publish": true,
+    "auto_publish": false,
     "notify": true,
-    "voice": "Charon",
+    "voice": "Riko",
     "next_topic": "",
     "awaiting_topic_for": "",
-    "model_url": "https://pomf2.lain.la/f/c81j6z2y.mp4"
+    "model_url": "https://pomf2.lain.la/f/c81j6z2y.mp4",
+    "selected": [],
+    "candidates_run": "",
+    "candidates_map": {},
+    "extra_sources": []
   }
 }
