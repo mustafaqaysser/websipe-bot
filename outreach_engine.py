@@ -303,7 +303,7 @@ def process_followers_import(state: dict) -> int:
                 if h and not h.startswith("#"):
                     handles.append(h)
 
-    biz_re = re.compile(r"(clinic|dental|realty|estate|studio|agency|cafe|rest|hotel|travel|tour|shop|store|med|design|arch|build|tech|soft|group|co|iq|ae|sa|kw|qa|tr|عياد|عقار|مطعم|سياح|شرك|تصميم|متجر|مكتب)", re.I)
+    biz_re = re.compile(r"(clinic|dental|realty|realestate|estate|studio|agency|cafe|coffee|restaurant|hotel|travel|tourism|tours|shop|store|medical|pharmacy|design|architect|interior|decor|furniture|motors|auto|jewelry|beauty|salon|spa|academy|institute|school|center|market|mall|brand|company|group|marketing|media|print|tech|soft|solutions|trading|logistics|shipping|flowers|bakery|sweets|optics|watches|perfume)", re.I)
     batch = [h for h in handles if h not in existing and biz_re.search(h)][:15]
     if not batch:
         return 0
