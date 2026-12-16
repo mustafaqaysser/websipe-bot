@@ -174,12 +174,30 @@ def menu_keyboard() -> dict:
 
 def outreach_keyboard() -> dict:
     rows = [
-        [("📊 ملخص العملاء والإيميلات", "outreach_stats"), ("🚀 تشغيل دفعة إيميلات الآن", "outreach_run")],
-        [("📋 شركات إنستغرام + رسائلهم", "outreach_ig_list"), ("📥 تحميل جداول CSV (إنستا+واتساب)", "outreach_csv")],
-        [("⏸️ إيقاف / تشغيل الإرسال", "outreach_toggle"), ("🔙 القائمة الرئيسية", "menu")],
+        [("📊 ملخص العملاء", "outreach_stats"), ("🚀 تشغيل دفعة الآن", "outreach_run")],
+        [("📋 شركات إنستغرام", "outreach_ig_list"), ("📥 تحميل الجداول CSV", "outreach_csv")],
+        [("⏸️ إيقاف / تشغيل", "outreach_toggle"), ("🔙 القائمة الرئيسية", "menu")],
     ]
     return {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row]
                                 for row in rows]}
+
+
+def _load_live_outreach_state() -> dict:
+    """Always fetch the freshest outreach_state.json directly from GitHub so the
+    long-running bot runner never displays stale local disk data."""
+    import base64
+    import outreach_engine as oe
+    try:
+        resp = gh("GET", f"/repos/{BOT_REPO}/contents/outreach_state.json")
+        if isinstance(resp, dict) and resp.get("content"):
+            raw = base64.b64decode(resp["content"]).decode("utf-8")
+            data = json.loads(raw)
+            for k, v in oe.DEFAULT_STATE.items():
+                data.setdefault(k, v if not isinstance(v, list) else list(v))
+            return data
+    except Exception:
+        pass
+    return oe.load_outreach_state()
 
 
 def send(chat_id, text: str, keyboard: dict | None = None) -> None:
@@ -443,15 +461,15 @@ def dispatch(chat_id, key: str, state: dict) -> None:
         send(chat_id, menu_text(state), menu_keyboard())
         return
     if key == "outreach_menu":
-        import outreach_engine as oe
-        os_st = oe.load_outreach_state()
+        os_st = _load_live_outreach_state()
         status_lbl = "موقوف ⏸️" if os_st.get("paused") else "شغّال تلقائياً يومياً ✅"
         send(
             chat_id,
             "🏢 لوحة تحكم مصنع العملاء والعروض (Websipe)\n\n"
             f"⚙️ الحالة: {status_lbl}\n"
             f"📧 إجمالي الإيميلات المرسلة: {len(os_st.get('sent_emails', []))}\n"
-            f"📸 شركات متابعة جاهزة بقائمة انستغرام: {len(os_st.get('ig_queue', []))}\n"
+            f"📸 شركات بجدول إنستغرام: {len(os_st.get('ig_queue', []))}\n"
+            f"💬 شركات بجدول واتساب: {len(os_st.get('wa_queue', []))}\n"
             f"🕒 آخر تشغيل: {os_st.get('last_run') or 'لم يعمل بعد'}\n"
             f"📝 آخر ملخص: {os_st.get('last_summary') or '—'}\n\n"
             "اختر إجراء من الأزرار 👇",
@@ -459,8 +477,7 @@ def dispatch(chat_id, key: str, state: dict) -> None:
         )
         return
     if key == "outreach_stats":
-        import outreach_engine as oe
-        os_st = oe.load_outreach_state()
+        os_st = _load_live_outreach_state()
         recent = os_st.get("sent_emails", [])[-5:]
         lines = [f"• {x.get('company')} ({x.get('email')})" for x in recent] or ["لا توجد إيميلات مرسلة بعد."]
         send(
@@ -471,14 +488,12 @@ def dispatch(chat_id, key: str, state: dict) -> None:
         )
         return
     if key == "outreach_ig_list":
-        import outreach_engine as oe
-        os_st = oe.load_outreach_state()
+        os_st = _load_live_outreach_state()
         q = os_st.get("ig_queue", [])[:5]
         if not q:
             send(
                 chat_id,
-                "📋 قائمة شركات المتابعين فاضية حالياً.\n"
-                "ضع ملف المتابعين الرسمي `followers_1.json` (أو `followers.txt`) داخل فولدر `~/websipe-bot/followers_import/` وشغّل دفعة جديدة ليتم تحليل الشركات وتجهيز رسائلها فوراً!",
+                "📋 قائمة شركات إنستغرام فاضية حالياً — اضغط 🚀 تشغيل دفعة الآن لتعبئتها فوراً!",
                 outreach_keyboard(),
             )
             return
@@ -489,11 +504,11 @@ def dispatch(chat_id, key: str, state: dict) -> None:
                 f"📸 https://instagram.com/{item.get('handle')}\n"
                 f"💬 الرسالة المختصرة:\n{item.get('pitch')}"
             )
-        send(chat_id, "📋 أول 5 شركات متابعة جاهزة للإرسال:\n\n" + "\n\n---\n\n".join(chunks), outreach_keyboard())
+        send(chat_id, f"📋 أول 5 شركات من أصل {len(os_st.get('ig_queue', []))} جاهزة للإرسال:\n\n" + "\n\n---\n\n".join(chunks), outreach_keyboard())
         return
     if key == "outreach_csv":
         import outreach_engine as oe
-        os_st = oe.load_outreach_state()
+        os_st = _load_live_outreach_state()
         oe._export_csv_tables(os_st)
         sent_any = False
         for path, cap_txt in [
@@ -517,10 +532,10 @@ def dispatch(chat_id, key: str, state: dict) -> None:
                     try:
                         urllib.request.urlopen(req, timeout=30)
                         sent_any = True
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        log(f"sendDocument CSV failed: {e}")
         if not sent_any:
-            send(chat_id, "⚠️ الجداول جاهزة على السيرفر، اضغط 🚀 تشغيل دفعة إيميلات الآن لتعبئتها بأول دفعة شركات.", outreach_keyboard())
+            send(chat_id, "⚠️ تعذّر إرسال ملفات CSV — اضغط 🚀 تشغيل دفعة الآن أولاً.", outreach_keyboard())
         return
     if key == "outreach_toggle":
         import outreach_engine as oe

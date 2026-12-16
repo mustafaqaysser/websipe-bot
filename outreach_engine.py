@@ -196,6 +196,7 @@ def _gemini_pitch(title: str, url: str, site_text: str, whatsapp_link: str, is_f
 def _send_resend_email(to_email: str, subject: str, html_body: str) -> bool:
     api_key = os.environ.get("RESEND_API_KEY", "").strip()
     if not api_key:
+        print("[outreach] RESEND_API_KEY missing!", flush=True)
         return False
     payload = {
         "from": "Mustafa - Websipe <websipe@adeolearning.com>",
@@ -205,8 +206,14 @@ def _send_resend_email(to_email: str, subject: str, html_body: str) -> bool:
     }
     try:
         _http_json("https://api.resend.com/emails", payload, headers={"Authorization": f"Bearer {api_key}"})
+        print(f"[outreach] EMAIL SENT -> {to_email}", flush=True)
         return True
-    except Exception:
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="ignore")[:250]
+        print(f"[outreach] RESEND HTTP {e.code} for {to_email}: {err_body}", flush=True)
+        return False
+    except Exception as e:
+        print(f"[outreach] RESEND ERR for {to_email}: {e}", flush=True)
         return False
 
 
@@ -388,14 +395,44 @@ def run_daily_outreach() -> dict:
                 state["seen_domains"].append(domain)
                 checked += 1
                 html = _fetch_text(url)
-                email, ig, wa = _extract_contacts(html)
+                snippet = str(item.get("snippet") or "")
+                email, ig, wa = _extract_contacts(snippet + "\n" + html)
+                if not email or not wa:
+                    base_origin = f"https://{domain}"
+                    for sub in ("/contact", "/contact-us", "/اتصل-بنا"):
+                        c_html = _fetch_text(base_origin + sub, timeout=6)
+                        if c_html:
+                            e2, ig2, wa2 = _extract_contacts(c_html)
+                            email = email or e2
+                            ig = ig or ig2
+                            wa = wa or wa2
+                            if email and wa:
+                                break
                 if not (email or ig or wa):
                     continue
-                pitch = _gemini_pitch(item.get("title", domain), url, _clean_text(html), whatsapp_link)
+                comp_title = item.get("title", domain).split("|")[0].split("-")[0].strip() or domain
+                pitch = _gemini_pitch(comp_title, url, _clean_text(html) or snippet, whatsapp_link)
                 if not pitch:
-                    continue
+                    # Zero-fail executive fallback pitch if Gemini is rate-limited
+                    pitch = {
+                        "company_name": comp_title,
+                        "email_subject": f"ملاحظة سريعة بخصوص موقع {comp_title}",
+                        "email_body_html": (
+                            f"<div dir='rtl' style='font-family:Arial,sans-serif;line-height:1.8;font-size:15px'>"
+                            f"<p>مرحباً فريق <b>{comp_title}</b>،</p>"
+                            f"<p>راجعت موقعكم اليوم ولاحظت إمكانية تحسين تجربة الحجز وسرعة الموقع على الموبايل لمضاعفة طلبات العملاء.</p>"
+                            f"<p>هذا الأسبوع نختار <b>3 شركات فقط</b> ونقدّم لها <b>ميزة تطويرية بقيمة 1,000$ مجاناً</b> ضمن باقة بناء أو تحديث الموقع والنظام مقابل عرض المشروع في معرض أعمالنا الجديد.</p>"
+                            f"<p>للاطلاع على الفكرة خلال دقيقتين، تواصلوا معي مباشرة عبر واتساب: "
+                            f"<a href='{whatsapp_link}'>{whatsapp_link}</a> أو ردّوا على هذا الإيميل بوقت مناسب لمكالمة سريعة من 5 دقائق.</p>"
+                            f"<p>مع التحية،<br><b>مصطفى — Websipe (@websipe.iq)</b></p></div>"
+                        ),
+                        "short_pitch": (
+                            f"مرحباً فريق {comp_title}، راجعت حضوركم الرقمي اليوم وعندي فكرة عملية لمضاعفة طلبات العملاء عبر تحديث الموقع والريلز — "
+                            f"نقدّم هذا الأسبوع ميزة تطويرية بقيمة 1,000$ مجاناً لـ 3 شركات فقط. للتواصل السريع: {whatsapp_link}"
+                        ),
+                    }
                 now_iso = datetime.now(timezone.utc).isoformat()
-                comp = pitch.get("company_name", domain)
+                comp = pitch.get("company_name", comp_title)
                 short_p = pitch.get("short_pitch", "")
 
                 if email and pitch.get("email_body_html"):
