@@ -403,14 +403,64 @@ def act_schedule(chat_id, state: dict) -> None:
 
 
 def act_ideas(chat_id, state: dict) -> None:
-    send(chat_id, "💡 أفكار ريلز جاهزة للتنفيذ:\n"
-                  "١) «أكبر غلطة تخسرك زبائن بالإنستغرام»\n"
-                  "٢) «قبل/بعد: فيديو عادي × موشن احترافي»\n"
-                  "٣) «٣ ثواني تخلي الزبون يوقف»\n"
-                  "٤) «عرض نهاية الأسبوع لمتجرك»\n"
-                  "٥) «منو يسوي لك ريلز مثل هاي؟»\n\n"
-                  "عجبك واحد؟ اكتبه بزر «موضوع الريل الجاي» ✍️",
-         menu_keyboard())
+    """Dynamically generate 5 fresh, non-cliché viral Reel ideas in Fusha via Gemini
+    with 1-tap buttons to immediately trigger the video factory on any chosen idea."""
+    api_key = get("GEMINI_API_KEY")
+    ideas: list[dict] = []
+    if api_key:
+        prompt = (
+            "You are the Creative Director of @websipe.iq (high-craft faceless motion-graphics & X-Ray explainer Reels). "
+            "Invent 5 FRESH, jaw-dropping, non-cliché viral Reel ideas in crisp Modern Standard Arabic (الفصحى السلسة). "
+            "Style benchmark: how supermarket anti-theft gates work, how NFC card skimming works from centimeters away, "
+            "hidden physical/digital engineering mechanics that look MIND-BLOWING in 3D/X-Ray motion graphics (30-45s). "
+            "NEVER suggest generic marketing clichés (no 'أخطاء إنستغرام' or 'عرض نهاية الأسبوع'). "
+            "Return ONLY a JSON array of 5 objects: [{\"title\": \"...\", \"hook\": \"...\", \"visual\": \"...\"}]."
+        )
+        body = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.95},
+        }
+        for model_id in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest"):
+            try:
+                res = http_json(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}",
+                    body, timeout=25,
+                )
+                raw = res["candidates"][0]["content"]["parts"][0]["text"]
+                parsed = json.loads(raw)
+                if isinstance(parsed, list) and len(parsed) >= 3:
+                    ideas = parsed[:5]
+                    break
+            except Exception as e:
+                log(f"act_ideas {model_id} failed: {str(e)[:120]}")
+                continue
+
+    if not ideas:
+        ideas = [
+            {"title": "كيف تسرق بطاقتك البنكية داخل جيبك عبر NFC؟", "hook": "يُسحب المبلغ من بطاقتك وأنت واقف بالمول دون أن يلمس أحد جيبك!", "visual": "X-Ray لمحفظة وجهاز قارئ NFC"},
+            {"title": "كيف تكشف بوابات المولات السرقة خلال جزء من الثانية؟", "hook": "ملصق ورقي صغير داخل العلبة هو ما يطلق صفارة الإنذار!", "visual": "تشريح مغناطيسي لبوابة الأمان"},
+            {"title": "كيف تتعرف شاشة الصراف الآلي على النقود المزورة؟", "hook": "في 0.2 ثانية تفحص الماكينة 7 طبقات مخفية داخل الورقة النقدية!", "visual": "أشعة فوق بنفسجية ومغناطيسية للعملة"},
+            {"title": "كيف يلتقط الرادار سرعتك من مسافة كيلومتر بالليل؟", "hook": "موجة غير مرئية ترتد عن سيارتك وتحسب سرعتك بدقة مليمترية!", "visual": "تأثير دوبلر ثلاثي الأبعاد على الطريق"},
+            {"title": "كيف تحمي شريحة SIM بياناتك داخل هاتفك المغلق؟", "hook": "شريحة بحجم الظفر تحتوي معالجاً ونظام تشغيل سرياً لا تراه!", "visual": "تكبير ميكروسكوبي لطبقات شريحة SIM"},
+        ]
+
+    state["settings"]["last_ideas"] = ideas
+    save_state(state)
+    lines = ["💡 5 أفكار جديدة مولّدة بالذكاء الاصطناعي (مخصصة للموشن غرافيك):\n"]
+    for idx, it in enumerate(ideas, 1):
+        lines.append(
+            f"{idx}) 🔥 {it.get('title', '')}\n"
+            f"   🎯 الهوك: «{it.get('hook', '')}»\n"
+            f"   🎬 المشهد: {it.get('visual', '')}"
+        )
+    lines.append("\nاختر رقم الفكرة من الأزرار جوه حتى يشغّل المصنع عليها فوراً بصوت Riko 👇")
+    rows = [
+        [(f"🎬 نفّذ فكرة {i}", f"run_idea_{i-1}") for i in range(1, min(4, len(ideas) + 1))],
+        [(f"🎬 نفّذ فكرة {i}", f"run_idea_{i-1}") for i in range(4, len(ideas) + 1)],
+        [("🔄 ولّد 5 أفكار جديدة", "ideas"), ("🔙 القائمة الرئيسية", "menu")],
+    ]
+    kb = {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row] for row in rows if row]}
+    send(chat_id, "\n".join(lines), kb)
 
 
 def act_help(chat_id, state: dict) -> None:
@@ -568,6 +618,20 @@ def dispatch(chat_id, key: str, state: dict) -> None:
         on = state["settings"]["auto_publish"]
         send(chat_id, f"🚀 النشر التلقائي على إنستغرام: {'شغّال ✅' if on else 'موقوف ⏸️'}",
              menu_keyboard())
+        return
+    if key.startswith("run_idea_"):
+        try:
+            idx = int(key.split("_")[-1])
+            ideas = state["settings"].get("last_ideas") or []
+            idea = ideas[idx]
+            topic_txt = f"{idea.get('title', '')} — {idea.get('hook', '')}"
+            state["settings"]["next_topic"] = topic_txt
+            save_state(state)
+            gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
+               {"ref": "main", "inputs": {"topic": topic_txt}})
+            send(chat_id, f"🚀 تم تشغيل المصنع فوراً بصوت Riko على الفكرة:\n🔥 {idea.get('title', '')}\n\nسيصلك الفيديو هنا فور اكتمال الرندر وفحص الجودة!", menu_keyboard())
+        except Exception as e:
+            send(chat_id, f"⚠️ تعذّر تشغيل المصنع على الفكرة ({str(e)[:120]})", menu_keyboard())
         return
     if key.startswith("pick_"):
         cid = key[5:]
