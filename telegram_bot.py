@@ -200,15 +200,21 @@ def _load_live_outreach_state() -> dict:
     return oe.load_outreach_state()
 
 
+def _rows(rows: list[list[tuple[str, str]]]) -> dict:
+    return {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in r] for r in rows if r]}
+
+
 def send(chat_id, text: str, keyboard: dict | None = None) -> None:
-    payload: dict = {"chat_id": chat_id, "text": text,
-                     "disable_web_page_preview": True}
-    if keyboard:
-        payload["reply_markup"] = keyboard
-    try:
-        tg("sendMessage", payload)
-    except Exception as e:  # noqa: BLE001
-        log(f"bot send failed: {e}")
+    chunks = [text[i:i + 3900] for i in range(0, max(1, len(text)), 3900)]
+    for idx, ch in enumerate(chunks):
+        payload: dict = {"chat_id": chat_id, "text": ch,
+                         "disable_web_page_preview": True}
+        if keyboard and idx == len(chunks) - 1:
+            payload["reply_markup"] = keyboard
+        try:
+            tg("sendMessage", payload)
+        except Exception as e:  # noqa: BLE001
+            log(f"bot send failed: {e}")
 
 
 def send_photo(chat_id, photo_url: str, caption: str, keyboard: dict | None = None) -> None:
@@ -233,9 +239,9 @@ def _style_poster_url(engine_hint: str) -> str:
         slug = h[5:].strip()
         return f"https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/{slug}/poster.jpg"
     if h == "michelin":
-        return "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/storybook-ink/poster.jpg"
+        return "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/chalkboard/poster.jpg"
     if h == "three3d":
-        return "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/isometric-3d/poster.jpg"
+        return "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/assembly-line-diagram/poster.jpg"
     return "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/styles/blueprint/poster.jpg"
 
 
@@ -399,6 +405,8 @@ def act_run_now(chat_id, state: dict) -> None:
         gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
            {"ref": "main", "inputs": inputs})
         if topic:
+            state["settings"]["next_topic"] = ""
+            save_state(state)
             send(chat_id, f"🏭 انطلق المصنع فوراً (فيديو واحد سريع) على موضوعك:\n📌 {topic[:120]}\n"
                           "🎙️ بصوت Riko + فحص الجودة… سيصلك هنا مباشرة 🎬", menu_keyboard())
         else:
@@ -803,6 +811,8 @@ def dispatch(chat_id, key: str, state: dict) -> None:
                    "count": "1",
                    "style_hint": chosen["hint"],
                }})
+            state["settings"]["next_topic"] = ""
+            save_state(state)
             send(
                 chat_id,
                 f"🚀 انطلق المصنع فوراً على ستايلك المختار!\n"

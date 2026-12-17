@@ -449,7 +449,7 @@ def run_daily_outreach() -> dict:
         return {"status": "paused"}
 
     serper_key = os.environ.get("SERPER_API_KEY", "").strip()
-    whatsapp_link = os.environ.get("WHATSAPP_LINK", "https://wa.me/YOUR_NUMBER")
+    whatsapp_link = os.environ.get("WHATSAPP_LINK", "").strip() or "https://wa.me/9647738901404"
     cap = int(state.get("daily_cap", 50))
     sent_now = 0
     new_ig = 0

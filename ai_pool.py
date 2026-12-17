@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -16,6 +17,14 @@ import urllib.request
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+
+def _strip_json_fences(txt: str) -> str:
+    s = txt.strip()
+    if s.startswith("```"):
+        s = re.sub(r"^```(?:json)?\s*", "", s, flags=re.I)
+        s = re.sub(r"\s*```$", "", s)
+    return s.strip()
 
 
 def _post_json(url: str, payload: dict, headers: dict, timeout: int = 30) -> dict:
@@ -55,37 +64,45 @@ def ai_chat(
                 payload["response_format"] = {"type": "json_object"}
             try:
                 res = _post_json(GROQ_URL, payload, {"Authorization": f"Bearer {groq_key}"}, timeout=timeout)
-                txt = str(res["choices"][0]["message"]["content"]).strip()
+                raw_c = res["choices"][0]["message"].get("content")
+                txt = raw_c.strip() if isinstance(raw_c, str) else ""
                 if txt:
-                    return txt
+                    return _strip_json_fences(txt) if json_mode else txt
             except Exception as e:
                 last_err = e
                 if "429" in str(e):
                     time.sleep(2)
                 continue
 
-    # 2. Google Gemini Free fallback
+    # 2. Google Gemini Free fallback (key in header, never URL!)
     if gemini_key:
         contents = []
-        if system:
-            contents.append({"role": "user", "parts": [{"text": f"[SYSTEM INSTRUCTIONS]\n{system}"}]})
-            contents.append({"role": "model", "parts": [{"text": "Understood."}]})
         for m in messages:
             role = "model" if m.get("role") == "assistant" else "user"
-            contents.append({"role": role, "parts": [{"text": str(m.get("content", ""))}]})
+            txt_m = str(m.get("content", ""))
+            if contents and contents[-1]["role"] == role:
+                contents[-1]["parts"][0]["text"] += "\n" + txt_m
+            else:
+                contents.append({"role": role, "parts": [{"text": txt_m}]})
+        if not contents:
+            contents = [{"role": "user", "parts": [{"text": "Hello"}]}]
         gen_cfg: dict = {"temperature": temperature}
         if json_mode:
             gen_cfg["responseMimeType"] = "application/json"
-        body = {"contents": contents, "generationConfig": gen_cfg}
+        body: dict = {"contents": contents, "generationConfig": gen_cfg}
+        if system:
+            body["systemInstruction"] = {"parts": [{"text": system}]}
         for model_id in ("gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest"):
             try:
                 res = _post_json(
-                    f"{GEMINI_BASE}/models/{model_id}:generateContent?key={gemini_key}",
-                    body, {}, timeout=timeout,
+                    f"{GEMINI_BASE}/models/{model_id}:generateContent",
+                    body, {"x-goog-api-key": gemini_key}, timeout=timeout,
                 )
-                txt = str(res["candidates"][0]["content"]["parts"][0]["text"]).strip()
+                cands = res.get("candidates") or []
+                parts = ((cands[0].get("content") or {}).get("parts") or []) if cands else []
+                txt = str(parts[0].get("text") or "").strip() if parts else ""
                 if txt:
-                    return txt
+                    return _strip_json_fences(txt) if json_mode else txt
             except Exception as e:
                 last_err = e
                 continue
@@ -94,11 +111,14 @@ def ai_chat(
     if or_key:
         for model_id in ("openrouter/free", "nvidia/nemotron-3-ultra-550b-a55b:free"):
             payload = {"model": model_id, "messages": full_msgs, "temperature": temperature}
+            if json_mode:
+                payload["response_format"] = {"type": "json_object"}
             try:
                 res = _post_json(OPENROUTER_URL, payload, {"Authorization": f"Bearer {or_key}"}, timeout=timeout)
-                txt = str(res["choices"][0]["message"]["content"]).strip()
+                raw_c = res["choices"][0]["message"].get("content")
+                txt = raw_c.strip() if isinstance(raw_c, str) else ""
                 if txt:
-                    return txt
+                    return _strip_json_fences(txt) if json_mode else txt
             except Exception as e:
                 last_err = e
                 continue

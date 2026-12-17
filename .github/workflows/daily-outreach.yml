@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-outreach
+  cancel-in-progress: false
+
 jobs:
   outreach:
     runs-on: ubuntu-latest
@@ -34,8 +38,9 @@ jobs:
         run: python3 outreach_engine.py
 
       - name: Save updated outreach_state.json
+        if: always()
         run: |
           git config user.name "websipe-bot"
-          git config user.email "websipe@adeolearning.com"
+          git config user.email "mustafa@websipe.com"
           git add outreach_state.json leads_instagram.csv leads_whatsapp.csv websipe_leads_dashboard.html || true
           git diff --cached --quiet || (git commit -m "chore: update daily outreach state" && git pull --rebase --autostash origin main && git push)
