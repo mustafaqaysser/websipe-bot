@@ -351,7 +351,7 @@ def latest_video_path() -> Path | None:
         log(f"list artifacts failed: {e}")
         return None
     items = [a for a in arts.get("artifacts", [])
-             if str(a.get("name", "")).startswith("reel-") and not a.get("expired")]
+             if str(a.get("name", "")).startswith(("daily5-", "reel-")) and not a.get("expired")]
     if not items:
         return None
     art = items[0]
@@ -1196,7 +1196,7 @@ def _local_intent(text: str, state: dict) -> dict | None:
         idx = None
         m = re.search(r"(?:مرشح|فيديو|رقم)\s*(?:رقم|#)?\s*(\d+)", t) or re.search(r"\d+", t)
         if m:
-            idx = int(m.group())
+            idx = int(m.group(1) if m.lastindex else m.group(0))
         else:
             for w, v in _ORDINALS.items():
                 if w in t:

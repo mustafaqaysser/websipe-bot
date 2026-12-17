@@ -80,6 +80,11 @@ def save_outreach_state(state: dict) -> None:
     _export_csv_tables(state)
 
 
+def _csv_safe(val: str) -> str:
+    s = str(val or "")
+    return "'" + s if s.startswith(("=", "+", "-", "@")) else s
+
+
 def _export_csv_tables(state: dict) -> None:
     """Write clean UTF-8-SIG (Excel/Arabic-friendly) CSV tables for IG & WhatsApp leads."""
     with IG_CSV.open("w", newline="", encoding="utf-8-sig") as f:
@@ -88,8 +93,8 @@ def _export_csv_tables(state: dict) -> None:
         for it in state.get("ig_queue", []):
             h = it.get("handle", "")
             w.writerow([
-                it.get("company", h), f"@{h}", f"https://instagram.com/{h}",
-                it.get("website", ""), it.get("pitch", ""), it.get("added_at", "")[:10],
+                _csv_safe(it.get("company", h)), f"@{h}", f"https://instagram.com/{h}",
+                _csv_safe(it.get("website", "")), _csv_safe(it.get("pitch", "")), it.get("added_at", "")[:10],
             ])
     with WA_CSV.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
@@ -99,8 +104,8 @@ def _export_csv_tables(state: dict) -> None:
             pitch = it.get("pitch", "")
             wa_url = f"https://wa.me/{num}?text={urllib.parse.quote(pitch)}" if num else ""
             w.writerow([
-                it.get("company", ""), num, wa_url,
-                it.get("website", ""), pitch, it.get("added_at", "")[:10],
+                _csv_safe(it.get("company", "")), _csv_safe(num), wa_url,
+                _csv_safe(it.get("website", "")), _csv_safe(pitch), it.get("added_at", "")[:10],
             ])
     _export_interactive_dashboard(state)
 
@@ -112,7 +117,7 @@ def _export_interactive_dashboard(state: dict) -> None:
         "ig": state.get("ig_queue", []),
         "wa": state.get("wa_queue", []),
         "emails": state.get("sent_emails", []),
-    }, ensure_ascii=False)
+    }, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     html = f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -290,7 +295,8 @@ def _gemini_pitch(title: str, url: str, site_text: str, whatsapp_link: str, is_f
     )
     try:
         raw = ai_pool.ai_chat([{"role": "user", "content": prompt}], json_mode=True, temperature=0.6, timeout=30)
-        return json.loads(raw)
+        parsed = json.loads(raw)
+        return parsed if isinstance(parsed, dict) else None
     except Exception:
         return None
 
@@ -300,8 +306,9 @@ def _send_resend_email(to_email: str, subject: str, html_body: str) -> bool:
     if not api_key:
         print("[outreach] RESEND_API_KEY missing!", flush=True)
         return False
+    sender = os.environ.get("RESEND_FROM", "").strip() or "Mustafa - Websipe <mustafa@websipe.com>"
     payload = {
-        "from": "Mustafa - Websipe <mustafa@websipe.com>",
+        "from": sender,
         "to": [to_email],
         "subject": subject,
         "html": html_body,
