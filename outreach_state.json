@@ -33,7 +33,37 @@
     "muscatcare.com",
     "moh.gov.om",
     "medcare.ae",
-    "alharubmedical.com"
+    "alharubmedical.com",
+    "beconstruction.com.sa",
+    "worldwsm.sa",
+    "estateiraq.com",
+    "arabsmarketplace.com",
+    "shanashel.com",
+    "daralasema.com",
+    "ibaity.com",
+    "muscatprivatehospital.com",
+    "google.com",
+    "omaninternationalhospital.com",
+    "sobehmc.com",
+    "gov.om",
+    "alsaehcargo.com",
+    "alfarescargo.com",
+    "alnaboodahlogistics.com",
+    "dhl.com",
+    "azlogistic.net",
+    "arabic.naukrigulf.com",
+    "nqlyat.com",
+    "dpworld.com",
+    "bbccargo.ae",
+    "dubaihealth.ae",
+    "ahdubai.com",
+    "ehs.gov.ae",
+    "smileavenuedxb.com",
+    "nooralmamzar.com",
+    "emirateshospitals.ae",
+    "drjoydentalclinic.com",
+    "libertydentalclinic.ae",
+    "arwamedicalcenter.com"
   ],
   "sent_emails": [
     {
@@ -71,6 +101,114 @@
       "email": "info@medcare.ae",
       "domain": "medcare.ae",
       "sent_at": "2026-12-16T22:01:25.873048+00:00"
+    },
+    {
+      "company": "شركات المقاولات بالدمام والخبر",
+      "email": "info@beconstruction.com.sa",
+      "domain": "beconstruction.com.sa",
+      "sent_at": "2026-12-17T13:53:54.635958+00:00"
+    },
+    {
+      "company": "شركة عالم وسم للمقاولات",
+      "email": "info@worldwsm.sa",
+      "domain": "worldwsm.sa",
+      "sent_at": "2026-12-17T13:54:10.283083+00:00"
+    },
+    {
+      "company": "شركة عقارات بغداد للاستثمار العقاري",
+      "email": "aqarat.baghdad@gmail.com",
+      "domain": "estateiraq.com",
+      "sent_at": "2026-12-17T13:54:24.322190+00:00"
+    },
+    {
+      "company": "مجموعة بغداد للعقارات",
+      "email": "info@baghdad-re.iq",
+      "domain": "arabsmarketplace.com",
+      "sent_at": "2026-12-17T13:54:38.190649+00:00"
+    },
+    {
+      "company": "شركة اليث للاستثمارات العقاري",
+      "email": "info@shanashel.com",
+      "domain": "shanashel.com",
+      "sent_at": "2026-12-17T13:54:53.434692+00:00"
+    },
+    {
+      "company": "دار العاصمة العقارية",
+      "email": "info@daralasema.com",
+      "domain": "daralasema.com",
+      "sent_at": "2026-12-17T13:55:08.199685+00:00"
+    },
+    {
+      "company": "دليل بغداد للعقارات",
+      "email": "sales@ibaity.com",
+      "domain": "ibaity.com",
+      "sent_at": "2026-12-17T13:55:23.185850+00:00"
+    },
+    {
+      "company": "مستشفى مسقط الخاص",
+      "email": "appointments@muscatprivatehospital.com",
+      "domain": "muscatprivatehospital.com",
+      "sent_at": "2026-12-17T13:55:38.604030+00:00"
+    },
+    {
+      "company": "مستشفى",
+      "email": "press@google.com",
+      "domain": "google.com",
+      "sent_at": "2026-12-17T13:55:51.669784+00:00"
+    },
+    {
+      "company": "Sobeh Medical Center",
+      "email": "info@sobehmc.com",
+      "domain": "sobehmc.com",
+      "sent_at": "2026-12-17T13:56:06.427621+00:00"
+    },
+    {
+      "company": "احجز موعد عيادة",
+      "email": "support@gov.om",
+      "domain": "gov.om",
+      "sent_at": "2026-12-17T13:56:24.090849+00:00"
+    },
+    {
+      "company": "أفضل شركة شحن في دبي للسعودية والخليج",
+      "email": "info@alsaehcargo.com",
+      "domain": "alsaehcargo.com",
+      "sent_at": "2026-12-17T13:56:37.820306+00:00"
+    },
+    {
+      "company": "شركة النابوده لوجيستيكس",
+      "email": "your@email.com",
+      "domain": "alnaboodahlogistics.com",
+      "sent_at": "2026-12-17T13:57:03.818523+00:00"
+    },
+    {
+      "company": "AZ Logistic",
+      "email": "info@azlogistic.net",
+      "domain": "azlogistic.net",
+      "sent_at": "2026-12-17T13:57:38.939283+00:00"
+    },
+    {
+      "company": "حمولات وشاحنات في دبي",
+      "email": "support@nqlyat.com",
+      "domain": "nqlyat.com",
+      "sent_at": "2026-12-17T13:58:18.143662+00:00"
+    },
+    {
+      "company": "مركز دبي التخصصي لطب الأسنان",
+      "email": "info@ehs.gov.ae",
+      "domain": "ehs.gov.ae",
+      "sent_at": "2026-12-17T13:59:08.672161+00:00"
+    },
+    {
+      "company": "Smile Avenue Dubai",
+      "email": "info@smileavenuedxb.com",
+      "domain": "smileavenuedxb.com",
+      "sent_at": "2026-12-17T13:59:26.535056+00:00"
+    },
+    {
+      "company": "أفضل عيادة أسنان في جميرا دبي",
+      "email": "info@arwadentalclinic.com",
+      "domain": "arwamedicalcenter.com",
+      "sent_at": "2026-12-17T13:59:47.634030+00:00"
     }
   ],
   "ig_queue": [
@@ -486,6 +624,195 @@
       "website": "",
       "pitch": "مرحباً فريق artline_studio_05، لاحظت متابعتكم لحسابنا @websipe.iq — نساعد الشركات على مضاعفة عملائها عبر مواقع حديثة وريلز موشن غرافيك احترافية. للتفاصيل تواصلوا معنا مباشرة: https://wa.me/9647738901404",
       "added_at": "2026-12-16T22:01:36.876209+00:00"
+    },
+    {
+      "handle": "beconstructionsa",
+      "company": "شركات المقاولات بالدمام والخبر",
+      "website": "https://beconstruction.com.sa/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D8%AE%D8%A8%D8%B1/",
+      "pitch": "Websipe تقدم حلولًا رقمية متكاملة لتسريع نمو أعمالكم عبر تحسين المواقع وإضافة أتمتة مجانية.",
+      "added_at": "2026-12-17T13:53:54.635958+00:00"
+    },
+    {
+      "handle": "worldwsm",
+      "company": "شركة عالم وسم للمقاولات",
+      "website": "https://worldwsm.sa/contact-us",
+      "pitch": "Websipe تُحسّن مواقع المقاولات بأتمتة ذكية وتكامل حديث لتسريع توليد العملاء وتعزيز تجربة المستخدم.",
+      "added_at": "2026-12-17T13:54:10.283083+00:00"
+    },
+    {
+      "handle": "shanashelapp",
+      "company": "شركة اليث للاستثمارات العقاري",
+      "website": "https://shanashel.com/agents/1764",
+      "pitch": "تحسين تجربة العملاء العقارية عبر تقنيات حديثة",
+      "added_at": "2026-12-17T13:54:53.434692+00:00"
+    },
+    {
+      "handle": "daralasema",
+      "company": "دار العاصمة العقارية",
+      "website": "https://daralasema.com/contact.html",
+      "pitch": "Websipe وكالة رائدة في تطوير المواقع الرقمية وتطبيقات الأعمال، نقدم حلولاً مبتكرة لتعزيز حضوركم على الإنترنت وزيادة التفاعل مع العملاء.",
+      "added_at": "2026-12-17T13:55:08.199685+00:00"
+    },
+    {
+      "handle": "baity.application",
+      "company": "دليل بغداد للعقارات",
+      "website": "https://ibaity.com/realtors/F35HIG",
+      "pitch": "تحسين تجربة المستخدم على الهواتف المحمولة مع ميزات أتمتة مجانية بقيمة 1000 دولار مقابل عرض مشروعكم في محفظتنا.",
+      "added_at": "2026-12-17T13:55:23.185850+00:00"
+    },
+    {
+      "handle": "muscat_private_hospital",
+      "company": "مستشفى مسقط الخاص",
+      "website": "https://muscatprivatehospital.com/ar/contact/",
+      "pitch": "نحو تجربة رقمية سلسة للمرضى مع تحسينات تقنية مخصصة تدعم نمو مستشفاكم.",
+      "added_at": "2026-12-17T13:55:38.604030+00:00"
+    },
+    {
+      "handle": "sobehs_mc",
+      "company": "Sobeh Medical Center",
+      "website": "https://sobehmc.com/",
+      "pitch": "تحسين سرعة موقعكم لتجربة مريض أسرع وزيادة التحويلات.",
+      "added_at": "2026-12-17T13:56:06.427621+00:00"
+    },
+    {
+      "handle": "govom_",
+      "company": "احجز موعد عيادة",
+      "website": "https://gov.om/w/book-clinic-appointment",
+      "pitch": "Websipe تقدم حلول ويب متكاملة لتسريع التحول الرقمي وتحسين تجربة المستخدم.",
+      "added_at": "2026-12-17T13:56:24.090849+00:00"
+    },
+    {
+      "handle": "nqlyat",
+      "company": "حمولات وشاحنات في دبي",
+      "website": "https://nqlyat.com/ar/logistics-in/dubai",
+      "pitch": "Websipe تُحوّل الأفكار الرقمية إلى حلول مبتكرة تُعزّز حضوركم على الإنترنت وتزيد كفاءة أعمالكم.",
+      "added_at": "2026-12-17T13:58:18.143662+00:00"
+    },
+    {
+      "handle": "smileavenuedxb",
+      "company": "Smile Avenue Dubai",
+      "website": "https://smileavenuedxb.com/ar/home-ar/",
+      "pitch": "نُقدّم حلولًا رقمية متكاملة تُعزّز تجربة المرضى وتزيد حجوزاتكم عبر تحسين الأداء وإضافة أتمتة ذكية.",
+      "added_at": "2026-12-17T13:59:26.535056+00:00"
+    },
+    {
+      "handle": "emirateshospitals",
+      "company": "عيادة أسنان بالقرب مني في دبي، الإمارات",
+      "website": "https://emirateshospitals.ae/ar/services/dental-clinic/",
+      "pitch": "نُحسّن حضوركم الرقمي بميزات حديثة تجذب المزيد من المرضى وتزيد حجوزاتكم.",
+      "added_at": "2026-12-17T13:59:42.813966+00:00"
+    },
+    {
+      "handle": "arwadentalclinic",
+      "company": "أفضل عيادة أسنان في جميرا دبي",
+      "website": "https://arwamedicalcenter.com/ar/%D8%AC%D9%85%D9%8A%D8%B1%D8%A7/",
+      "pitch": "Websipe: وكالة رقمية متخصصة في تحسين المواقع وتطوير التطبيقات لتجربة مستخدم متميزة وزيادة التحويلات.",
+      "added_at": "2026-12-17T13:59:47.634030+00:00"
+    },
+    {
+      "handle": "artnet_interior",
+      "company": "Artnet Interior",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. من خلال إنشاء موقع حديث يضم جولات افتراضية لمشاريع التصميم الداخلي، ستجذبون عملاءً يرغبون في رؤية تفاصيل أعمالكم قبل اتخاذ القرار. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "asayesh_cafe",
+      "company": "Asayesh Cafe",
+      "website": "",
+      "pitch": "نحن سعداء بمتابعتكم لـ @websipe.iq. موقع إلكتروني بتصميم عصري يضم قائمة مشروباتكم مع نظام حجز طاولات إلكتروني سيساعد على زيادة عدد الزوار اليومي. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "aslidz.beauty",
+      "company": "Aslidz Beauty",
+      "website": "",
+      "pitch": "نشكر متابعتكم لـ @websipe.iq. مقطع موشن‑غرافيك يبرز تحولات قبل وبعد العناية بالبشرة سيجذب عملاءً جدد يبحثون عن نتائج ملموسة. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "atel.ierdesign",
+      "company": "Atel Ierdesign",
+      "website": "",
+      "pitch": "نحن نتابعكم عبر @websipe.iq. موقع إلكتروني يُظهر محفظة أعمالكم بتصميم تفاعلي سيسهل على العملاء المحتملين استعراض خدماتكم وحجز مواعيد. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "auto_ecole_atef_berguiga",
+      "company": "Auto Ecole Aref Berguiga",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. إنشاء موقع حديث يتيح التسجيل الإلكتروني للمتدربين وعرض جداول الحصص سيزيد من عدد المتقدمين للدورات. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "autobel_rentcars",
+      "company": "Autobel Rentcars",
+      "website": "",
+      "pitch": "نحن سعداء بمتابعتكم لـ @websipe.iq. فيديو موشن‑غرافيك يبرز أسطول السيارات مع عروض خاصة سيحفز العملاء على الحجز عبر الإنترنت. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "autoecolejaya",
+      "company": "Autoecolejaya",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني يضم حجز دروس القيادة عبر الإنترنت وجدول مرن سيجذب المزيد من المتعلمين. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "ayosrimarketing",
+      "company": "Ayosri Marketing",
+      "website": "",
+      "pitch": "نشكر متابعتكم لـ @websipe.iq. موقع حديث يعرض دراسات حالة حملاتكم مع نماذج طلب استشارة سيولد عملاء محتملين مهتمين بخدماتكم. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "ayten_store2",
+      "company": "Ayten Store",
+      "website": "",
+      "pitch": "نحن نتابعكم عبر @websipe.iq. منصة تجارة إلكترونية بتصميم جذاب وعروض ترويجية ستحقق زيادة ملحوظة في مبيعات المنتجات. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "azizelectrostore",
+      "company": "Aziz Electrostore",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. موقع إلكتروني يعرض كاتالوج منتجاتكم مع فلاتر بحث متقدمة سيسهل على العملاء اختيار الأجهزة المناسبة. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "babystorejor",
+      "company": "Babystorejor",
+      "website": "",
+      "pitch": "نحن سعداء بمتابعتكم لـ @websipe.iq. إنشاء متجر إلكتروني يدمج صور منتجات عالية الجودة وخدمة توصيل سريعة سيعزز عدد المشترين. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "bakhsh_group",
+      "company": "Bakhsh Group",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. فيديو موشن‑غرافيك تعريفى يبرز قيم ومشاريع المجموعة سيترك انطباعاً قوياً لدى الشركاء والعملاء. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "baraa.designed1",
+      "company": "Baraa Designed",
+      "website": "",
+      "pitch": "نحن نتابعكم عبر @websipe.iq. موقع بورتفوليو حديث يتيح عرض أعمال التصميم بصورة تفاعلية سيجذب عملاء يبحثون عن إبداع فريد. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "basel_mallak",
+      "company": "Basel Mallak",
+      "website": "",
+      "pitch": "نشكركم على متابعتكم لـ @websipe.iq. موقع إلكتروني يضم نظام حجز مواعيد خدماتكم سيزيد من عدد العملاء الذين يختارونكم بسهولة. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
+    },
+    {
+      "handle": "basmalla_khd",
+      "company": "Basmalla Khd",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. مقطع موشن‑غرافيك يوضح خدماتكم بطريقة بصرية جذابة سيجذب عملاءً جدد يبحثون عن حلول سريعة. للتواصل: https://wa.me/9647738901404",
+      "added_at": "2026-12-17T14:00:02.380732+00:00"
     }
   ],
   "wa_queue": [
@@ -544,8 +871,85 @@
       "website": "https://www.medcare.ae/en",
       "pitch": "مرحباً فريق JCI Accredited Hospital in Dubai & Sharjah I Medcare Clinics ...، راجعت حضوركم الرقمي اليوم وعندي فكرة عملية لمضاعفة طلبات العملاء عبر تحديث الموقع والريلز — نقدّم هذا الأسبوع ميزة تطويرية بقيمة 1,000$ مجاناً لـ 3 شركات فقط. للتواصل السريع: https://wa.me/9647738901404",
       "added_at": "2026-12-16T22:01:25.873048+00:00"
+    },
+    {
+      "phone": "966569765744",
+      "company": "شركات المقاولات بالدمام والخبر",
+      "website": "https://beconstruction.com.sa/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D8%AE%D8%A8%D8%B1/",
+      "pitch": "Websipe تقدم حلولًا رقمية متكاملة لتسريع نمو أعمالكم عبر تحسين المواقع وإضافة أتمتة مجانية.",
+      "added_at": "2026-12-17T13:53:54.635958+00:00"
+    },
+    {
+      "phone": "966580801135",
+      "company": "شركة عالم وسم للمقاولات",
+      "website": "https://worldwsm.sa/contact-us",
+      "pitch": "Websipe تُحسّن مواقع المقاولات بأتمتة ذكية وتكامل حديث لتسريع توليد العملاء وتعزيز تجربة المستخدم.",
+      "added_at": "2026-12-17T13:54:10.283083+00:00"
+    },
+    {
+      "phone": "9640000000000",
+      "company": "مجموعة بغداد للعقارات",
+      "website": "https://arabsmarketplace.com/businesses/baghdad-real-estate",
+      "pitch": "Websipe وكالة رقمية متخصصة في تطوير مواقع وعملاء العقارات مع تحسين السرعة، تحسين محركات البحث، وأتمتة عمليات الحجز لزيادة المبيعات.",
+      "added_at": "2026-12-17T13:54:38.190649+00:00"
+    },
+    {
+      "phone": "96871702915",
+      "company": "مستشفى مسقط الخاص",
+      "website": "https://muscatprivatehospital.com/ar/contact/",
+      "pitch": "نحو تجربة رقمية سلسة للمرضى مع تحسينات تقنية مخصصة تدعم نمو مستشفاكم.",
+      "added_at": "2026-12-17T13:55:38.604030+00:00"
+    },
+    {
+      "phone": "96871732950",
+      "company": "Sobeh Medical Center",
+      "website": "https://sobehmc.com/",
+      "pitch": "تحسين سرعة موقعكم لتجربة مريض أسرع وزيادة التحويلات.",
+      "added_at": "2026-12-17T13:56:06.427621+00:00"
+    },
+    {
+      "phone": "96898919288",
+      "company": "احجز موعد عيادة",
+      "website": "https://gov.om/w/book-clinic-appointment",
+      "pitch": "Websipe تقدم حلول ويب متكاملة لتسريع التحول الرقمي وتحسين تجربة المستخدم.",
+      "added_at": "2026-12-17T13:56:24.090849+00:00"
+    },
+    {
+      "phone": "971556309665",
+      "company": "أفضل شركة شحن في دبي للسعودية والخليج",
+      "website": "https://alsaehcargo.com/",
+      "pitch": "Websipe وكالة رقمية متخصصة في تطوير المواقع وتطبيقات الأعمال، ندمج أحدث التقنيات لتسريع النمو وزيادة التحويلات.",
+      "added_at": "2026-12-17T13:56:37.820306+00:00"
+    },
+    {
+      "phone": "971800290",
+      "company": "AZ Logistic",
+      "website": "https://azlogistic.net/ar/",
+      "pitch": "نقدم ترقية تقنية مجانية بقيمة 1,000 دولار لموقعكم في إطار عرض محفظتنا، لتسريع عمليات الشحن وتبسيط تجربة العملاء.",
+      "added_at": "2026-12-17T13:57:38.939283+00:00"
+    },
+    {
+      "phone": "966561043036",
+      "company": "حمولات وشاحنات في دبي",
+      "website": "https://nqlyat.com/ar/logistics-in/dubai",
+      "pitch": "Websipe تُحوّل الأفكار الرقمية إلى حلول مبتكرة تُعزّز حضوركم على الإنترنت وتزيد كفاءة أعمالكم.",
+      "added_at": "2026-12-17T13:58:18.143662+00:00"
+    },
+    {
+      "phone": "97145837999",
+      "company": "Smile Avenue Dubai",
+      "website": "https://smileavenuedxb.com/ar/home-ar/",
+      "pitch": "نُقدّم حلولًا رقمية متكاملة تُعزّز تجربة المرضى وتزيد حجوزاتكم عبر تحسين الأداء وإضافة أتمتة ذكية.",
+      "added_at": "2026-12-17T13:59:26.535056+00:00"
+    },
+    {
+      "phone": "971508597482",
+      "company": "أفضل عيادة أسنان في جميرا دبي",
+      "website": "https://arwamedicalcenter.com/ar/%D8%AC%D9%85%D9%8A%D8%B1%D8%A7/",
+      "pitch": "Websipe: وكالة رقمية متخصصة في تحسين المواقع وتطوير التطبيقات لتجربة مستخدم متميزة وزيادة التحويلات.",
+      "added_at": "2026-12-17T13:59:47.634030+00:00"
     }
   ],
-  "last_run": "2026-12-16 22:01 UTC",
-  "last_summary": "فُحصت 8 | إيميلات 6 | انستا +18 | واتساب +3"
+  "last_run": "2026-12-17 14:00 UTC",
+  "last_summary": "فُحصت 30 | إيميلات 18 | انستا +27 | واتساب +11"
 }
