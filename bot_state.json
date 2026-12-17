@@ -15,7 +15,7 @@
       "17:00",
       "21:00"
     ],
-    "voice_speed": 1.2,
+    "voice_speed": 1.07,
     "daily_count": 5,
     "qa_threshold": 9.7,
     "last_slots": {},
