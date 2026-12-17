@@ -159,13 +159,12 @@ def tg_send_document(chat_id, path: Path, caption: str = "",
 
 def menu_keyboard() -> dict:
     rows = [
-        [("🎬 آخر فيديو جاهز", "last_video"), ("🏭 شغّل المصنع الآن", "run_now")],
-        [("📊 حالة التشغيلات", "status"), ("📅 جدول النشر", "schedule")],
-        [("💡 أفكار ريلز", "ideas"), ("🎞️ سجل المنشورات", "history")],
-        [("🎙️ صوت التعليق", "voice"), ("✍️ موضوع الريل الجاي", "topic")],
-        [("💰 الباقات والأسعار", "prices"), ("🖼️ معرض الأعمال", "portfolio")],
+        [("🏢 لوحة العملاء", "outreach_menu"), ("🚀 تشغيل دفعة الآن", "outreach_run")],
+        [("📊 ملخص العملاء", "outreach_stats"), ("📧 معاينة الإيميلات", "outreach_emails")],
+        [("📋 شركات إنستغرام", "outreach_ig_list"), ("📥 تحميل الجداول CSV", "outreach_csv")],
+        [("⏸️ إيقاف / تشغيل الإرسال", "outreach_toggle"), ("💰 الباقات والأسعار", "prices")],
         [("📱 حالة إنستغرام", "insta"), ("🔔 تنبيهات تيليغرام", "notify_toggle")],
-        [("🚀 النشر التلقائي", "publish_toggle"), ("🏢 لوحة العملاء والعروض", "outreach_menu")],
+        [("🎬 عينات فيديو (يدوي)", "last_video"), ("🏭 تشغيل يدوي", "run_now")],
         [("🆘 مساعدة", "help")],
     ]
     return {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row]
@@ -176,7 +175,8 @@ def outreach_keyboard() -> dict:
     rows = [
         [("📊 ملخص العملاء", "outreach_stats"), ("🚀 تشغيل دفعة الآن", "outreach_run")],
         [("📋 شركات إنستغرام", "outreach_ig_list"), ("📥 تحميل الجداول CSV", "outreach_csv")],
-        [("⏸️ إيقاف / تشغيل", "outreach_toggle"), ("🔙 القائمة الرئيسية", "menu")],
+        [("📧 معاينة الإيميلات", "outreach_emails"), ("⏸️ إيقاف / تشغيل", "outreach_toggle")],
+        [("🔙 القائمة الرئيسية", "menu")],
     ]
     return {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row]
                                 for row in rows]}
@@ -317,15 +317,13 @@ def _propose_styles_for_topic(topic_txt: str) -> dict:
 def menu_text(state: dict) -> str:
     s = state["settings"]
     return (
-        "🎬 بوت مصنع Websipe — مركز التحكم\n\n"
-        "المصنع يولّد ريل + تعليق صوتي + نشر تلقائي مرتين باليوم، "
-        "وبعد كل تشغيل يوصلك الفيديو هنا مباشرة 🎬\n\n"
-        f"🚀 النشر التلقائي: {'شغّال ✅' if s['auto_publish'] else 'موقوف ⏸️'}\n"
+        "🏢 بوت Websipe — مركز جلب العملاء\n\n"
+        "المصنع يبحث يومياً عن شركات جديدة، يدرس مواقعها، ويرسل لها إيميلات احترافية بعروض Websipe "
+        "وينظم العملاء بقوائم إنستغرام وواتساب — وأنت تتحكم بكل شيء من هنا 🎯\n\n"
         f"🔔 التنبيهات: {'شغّالة ✅' if s['notify'] else 'موقوفة ⏸️'}\n"
-        f"🎙️ الصوت الحالي: {s['voice']} (سرعة {s.get('voice_speed', 1.2)}x)\n"
-        f"🕔 مواعيد النشر (بغداد): {'، '.join(s.get('publish_times_baghdad') or ['—'])}\n"
-        f"🎬 إنتاج اليوم: {s.get('daily_count', 5)} فيديوهات | جودة ≥{s.get('qa_threshold', 9.7)}\n\n"
-        "اختر وحدة من القائمة 👇"
+        f"🎙️ صوت العينات اليدوية: {s['voice']} (سرعة {s.get('voice_speed', 1.2)}x)\n\n"
+        "اكتبلي أي أمر بالعربي الحر (مثلاً: «شغّل دفعة إيميلات اليوم»، "
+        "«الحد اليومي 30»، «شوف آخر الإيميلات») وأنا أنفّذه فوراً ✅"
     )
 
 
@@ -582,12 +580,11 @@ def act_help(chat_id, state: dict) -> None:
                   "/topic — تحديد موضوع الريل الجاي ✍️\n"
                   "/price — الباقات 💰\n"
                   "/help — هذه القائمة\n\n"
-                  "💬 أو اكتبلي بأي صيغة حرة وأنا أفهمك وأنفذ:\n"
-                  "«شغّل المصنع»، «خلي الصوت Charon»، «اختر المرشح الثاني»،\n"
-                  "«النشر يكون ب٥ العصر و٩ بالليل»، «سرعة الصوت 1.2»، «عدد الفيديوهات 7»،\n"
-                  "«عدّل الفيديو: قص أول 5 ثواني وسرّعه»، «الجودة ≥9.5»\n"
-                  "«ضيف هذا المصدر <رابط>»، «شو حالة التشغيل؟»\n"
-                  "🎬 كل يوم يوصلك إنتاج بجودة ≥9.7 — اختر اثنين بأزرار الاختيار وينشرون فوراً.", menu_keyboard())
+                  "🏢 البوت الآن مركز جلب عملاء: بحث وإيميلات وقوائم إنستغرام/واتساب يومياً.\n\n"
+                  "💬 اكتبلي بأي صيغة حرة وأنا أنفذ:\n"
+                  "«شغّل دفعة إيميلات اليوم»، «وقف الإرسال»، «شوف آخر الإيميلات»،\n"
+                  "«الحد اليومي 30»، «لوحة العملاء»، «شو حالة التشغيل؟»\n"
+                  "🎬 إنتاج الفيديو والعينات صار يدوياً فقط عند الطلب.", menu_keyboard())
 
 
 ACTIONS = {
@@ -712,6 +709,24 @@ def dispatch(chat_id, key: str, state: dict) -> None:
             send(chat_id, "🚀 تم تشغيل دفعة فحص وإرسال الإيميلات على السحابة (GitHub Actions)! سيصلك التقرير هنا فور الانتهاء.", outreach_keyboard())
         except Exception as e:
             send(chat_id, f"⚠️ تعذّر تشغيل السحابة تلقائياً ({str(e)[:120]}) — تأكد من رفع `daily-outreach.yml` إلى GitHub.", outreach_keyboard())
+        return
+    if key == "outreach_emails":
+        os_st = _load_live_outreach_state()
+        sent = os_st.get("sent_emails", []) or []
+        lines = [f"• {x.get('company')} ({x.get('email')}) — {str(x.get('sent_at', ''))[:10]}"
+                 for x in sent[-5:]] or ["لا توجد إيميلات مرسلة بعد."]
+        _wa = (os_st.get("wa_queue") or [{}])[0]
+        sample = _wa.get("pitch") or "—"
+        send(
+            chat_id,
+            "📧 إيميلات العملاء — كيف تُرسل؟\n\n"
+            "القالب المعتمد: عنوان شخصي باسم الشركة (بدون كلمات خصم)، ثم 4-5 جمل فصحى راقية: "
+            "ملاحظة حقيقية من موقع الشركة + عرض ميزة أتمتة مجانية ضمن بناء موقعها/تطبيقها "
+            "مقابل إدراج المشروع بمعرض الأعمال + رابط واتساب مباشر، والتوقيع: «مصطفى — Websipe»."
+            f"\n\n📬 آخر المُرسلين ({len(sent)} إيميل):\n" + "\n".join(lines)
+            + f"\n\n💬 مثال رسالة واتساب مختصرة جاهزة من القوائم:\n{str(sample)[:300]}",
+            outreach_keyboard(),
+        )
         return
     if key == "notify_toggle":
         state["settings"]["notify"] = not state["settings"].get("notify", True)
@@ -1134,6 +1149,19 @@ def _local_intent(text: str, state: dict) -> dict | None:
     low = t.lower()
     s = state["settings"]
     cmap = s.get("candidates_map") or {}
+    # 0) client-outreach commands (the factory's primary mission now)
+    if any(w in t for w in ("ايميل", "إيميل")) and any(w in t for w in ("شوف", "معاينة", "شنو", "عرض", "ارسله", "أرسله")):
+        return {"action": "outreach_emails", "params": {}, "reply": ""}
+    if ("يومي" in t or "حد" in t) and ("ايميل" in t or "إيميل" in t or "ارسال" in t or "إرسال" in t):
+        _nums = _find_numbers(t)
+        if _nums:
+            return {"action": "outreach_cap", "params": {"value": _nums[-1]}, "reply": ""}
+    if any(w in t for w in ("وقف", "اوقف", "أوقف")) and any(w in t for w in ("ارسال", "إرسال", "ايميل", "إيميل", "دفعة")):
+        return {"action": "outreach_toggle", "params": {}, "reply": ""}
+    if any(w in t for w in ("ارسال", "إرسال", "ارسل", "أرسل", "شغل", "شغّل")) and any(w in t for w in ("ايميل", "إيميل", "دفعة", "اليوم", "اليومية")):
+        return {"action": "outreach_run", "params": {}, "reply": ""}
+    if "عملاء" in t or "لوحة" in t:
+        return {"action": "outreach_menu", "params": {}, "reply": ""}
     # 1) video edits (explicit video context wins over settings)
     edit_words = any(w in t for w in ("عدّل", "عدل", "تعديل", "قص", "سرّع", "سرع",
                                       "كتم", "بدون صوت", "ارفع الصوت", "خفض الصوت"))
@@ -1247,6 +1275,9 @@ def handle_free_text(chat_id, text: str, state: dict) -> None:
         "- run_idea {index}: تنفيذ فكرة رقم index (1..5) من الأفكار الأخيرة\n"
         "- outreach_menu: فتح لوحة العملاء والعروض\n"
         "- outreach_run: تشغيل دفعة فحص وإرسال إيميلات للشركات الآن\n"
+        "- outreach_toggle: إيقاف/تشغيل الإرسال اليومي\n"
+        "- outreach_emails: عرض قالب الإيميلات وآخر المرسلين\n"
+        "- outreach_cap {value}: ضبط الحد اليومي لإيميلات العملاء\n"
         "- outreach_csv: إرسال لوحة العملاء التفاعلية HTML وجداول CSV\n"
         "- outreach_stats: عرض آخر الشركات التي أُرسل لها إيميل\n"
         "- outreach_ig_list: عرض قائمة شركات إنستغرام ورسائلها\n"
@@ -1331,6 +1362,19 @@ def handle_free_text(chat_id, text: str, state: dict) -> None:
             send(chat_id, msg, menu_keyboard())
         elif action == "edit_video":
             _apply_video_edit(chat_id, state, params)
+        elif action == "outreach_cap":
+            try:
+                import outreach_engine as _oe
+                _os = _oe.load_outreach_state()
+                _v = max(1, min(200, int(params.get("value"))))
+                _os["daily_cap"] = _v
+                _oe.save_outreach_state(_os)
+                send(chat_id, f"✅ تمام! الحد اليومي لإيميلات العملاء صار {_v} إيميل/يوم 📧",
+                     menu_keyboard())
+            except Exception as e:  # noqa: BLE001
+                send(chat_id, f"⚠️ تعذّر ضبط الحد: {str(e)[:140]}", menu_keyboard())
+        elif action.startswith("outreach_"):
+            dispatch(chat_id, action, state)
         elif action == "help":
             act_help(chat_id, state)
         else:
@@ -1366,33 +1410,13 @@ def sync_used_topic(state: dict) -> None:
 
 
 def tick_schedules(state: dict) -> None:
-    """Fire the factory at the owner-set publish times (Baghdad)."""
-    s = state["settings"]
-    times = s.get("publish_times_baghdad") or []
-    if not times:
-        return
-    now_b = datetime.now(timezone.utc) + timedelta(hours=3)
-    slot = now_b.strftime("%H:%M")
-    if slot not in times:
-        return
-    key = f"{now_b:%Y-%m-%d}@{slot}"
-    done = s.setdefault("last_slots", {})
-    if key in done:
-        return
-    done[key] = int(time.time())
-    for old in sorted(done.keys())[:-30]:
-        done.pop(old, None)
-    save_state(state)
-    try:
-        gh("POST", f"/repos/{REPO}/actions/workflows/websipe-factory.yml/dispatches",
-           {"ref": "main"})
-        chat_id = get("TELEGRAM_CHAT_ID") or s.get("owner_chat_id", "")
-        if chat_id and s.get("notify", True):
-            send(chat_id, f"🕔 حان وقت النشر المجدول ({slot} بغداد) — انطلق المصنع 🏭 "
-                          "يوصلك الإنتاج هنا كملف 🎬")
-        log(f"scheduled run dispatched for slot {key}")
-    except Exception as e:  # noqa: BLE001
-        log(f"scheduled dispatch failed: {e}")
+    """Reels scheduling is retired (2026-12-18).
+
+    Client outreach runs from daily-outreach.yml in this repo. Keep this
+    no-op hook so the hourly bot loop never dispatches the old reels
+    factory at publish times.
+    """
+    return None
 
 
 def poll_once(state: dict, wait: int = 5) -> int:

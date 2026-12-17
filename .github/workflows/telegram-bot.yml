@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "websipe-factory"
           git config user.email "factory@websipe.iq"
-          git add bot_state.json
+          git add bot_state.json outreach_state.json
           if git diff --cached --quiet; then
             echo "bot_state.json unchanged"
           else
