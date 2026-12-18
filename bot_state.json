@@ -1,5 +1,5 @@
 {
-  "offset": 61881900,
+  "offset": 61881902,
   "settings": {
     "auto_publish": false,
     "notify": true,
@@ -77,6 +77,14 @@
     {
       "role": "assistant",
       "content": "تم ضبط ستايل الـ Motion Graphic على \"brick toy\" وتم تشغيل المصنع لإنتاج عينة فيديو مدتها 3 ثوانٍ. رح أرسل لك الفيديو أول ما يجهز عبر أمر last_video."
+    },
+    {
+      "role": "user",
+      "content": "ارسل لي شركات انستغرام"
+    },
+    {
+      "role": "assistant",
+      "content": "هاي قائمة شركات إنستغرام والرسائل المرفقة."
     }
   ]
 }
