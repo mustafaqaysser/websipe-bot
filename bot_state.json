@@ -1,5 +1,5 @@
 {
-  "offset": 61881902,
+  "offset": 61881908,
   "settings": {
     "auto_publish": false,
     "notify": true,
@@ -85,6 +85,10 @@
     {
       "role": "assistant",
       "content": "هاي قائمة شركات إنستغرام والرسائل المرفقة."
+    },
+    {
+      "role": "user",
+      "content": "هل هناك احد رد علينا من الايميلات \nوكم ايميل تم ارساله"
     }
   ]
 }
