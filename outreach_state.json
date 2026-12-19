@@ -106,7 +106,10 @@
     "intimekw.com",
     "tocaan.com",
     "meatmoot.com.tr",
-    "jubailisland.ae"
+    "jubailisland.ae",
+    "nmc.ae",
+    "eastalliancepest.com",
+    "theoutletvillage.ae"
   ],
   "sent_emails": [
     {
@@ -360,6 +363,18 @@
       "email": "info@jubailisland.com",
       "domain": "jubailisland.ae",
       "sent_at": "2026-12-19T12:53:45.866534+00:00"
+    },
+    {
+      "company": "عقود الصيانة السنوية لمكافحة الآفات في السعودية",
+      "email": "info@eastalliancepest.com",
+      "domain": "eastalliancepest.com",
+      "sent_at": "2026-12-19T19:42:08.273961+00:00"
+    },
+    {
+      "company": "تواصل معنا",
+      "email": "customercare@dubairetail.ae",
+      "domain": "theoutletvillage.ae",
+      "sent_at": "2026-12-19T19:42:25.667619+00:00"
     }
   ],
   "ig_queue": [
@@ -1272,6 +1287,118 @@
       "website": "",
       "pitch": "نحن ممتنون لمتابعتكم @websipe.iq. موقع إلكتروني يضم كتالوجًا تفاعليًا للنباتات مع خيارات طلب سريعة سيزيد مبيعاتكم. للتواصل https://wa.me/9647738901404",
       "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "nmchealthcare",
+      "company": "عيادة طب الأسنان المتقدمة وأفضل أطباء الأسنان في دبي",
+      "website": "https://nmc.ae/ar/locations/dubai/dentistry",
+      "pitch": "ترقية مجانية بقيمة 1000$ لتحسين حجز المواعيد وتجربة المستخدم، مقابل عرض المشروع في محفظة Websipe.",
+      "added_at": "2026-12-19T19:42:04.844894+00:00"
+    },
+    {
+      "handle": "theoutletvillage",
+      "company": "تواصل معنا",
+      "website": "https://theoutletvillage.ae/ar/faqs",
+      "pitch": "Websipe تقدم حلول ويب رقمية متكاملة تُعزز تجربة المستخدم وتُسرّع التحول الرقمي لشركتكم.",
+      "added_at": "2026-12-19T19:42:25.667619+00:00"
+    },
+    {
+      "handle": "dream_store.sd",
+      "company": "Dream Store",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع إلكتروني حديث يعرض منتجاتكم بأقسام منظمة ومعارض صور تفاعلية سيجذب المزيد من الزوار ويحولهم إلى عملاء. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "drspaw",
+      "company": "Dr. Spaw",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني احترافي يضم حجز مواعيد عبر الإنترنت سيُسهل على المرضى حجز جلساتهم ويزيد من عدد الاستشارات. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "dyab_designer99",
+      "company": "Dyab Designer",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. عرض أعمالكم عبر ريل موشن جرافيك متحرك يبرز إبداعكم سيجذب عملاء جدد يبحثون عن تصاميم مميزة. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "eagleby_market_",
+      "company": "Eagleby Market",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع تجارة إلكترونية متكامل مع خاصية البحث المتقدم وعروض ترويجية سيساعدكم على توسيع قاعدة العملاء وزيادة المبيعات. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "ebrand.ss",
+      "company": "eBrand",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. ريل موشن جرافيك يوضح هوية العلامة التجارية وخدماتها سيعزز الثقة لدى العملاء المحتملين. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "elena.beauty.99",
+      "company": "Elena Beauty",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع إلكتروني يحتوي على معرض صور قبل وبعد وعرض حجز جلسات تجميل عبر الإنترنت سيزيد من حجوزاتكم. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "elhodatyreshop",
+      "company": "El Hodatyre Shop",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني يعرض منتجاتكم مع نظام تقييم العملاء سيعزز مصداقيتكم ويجذب متسوقين جدد. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "emaddecor6",
+      "company": "Emad Decor",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. ريل موشن جرافيك يبرز مشاريع الديكور السابقة بطريقة سينمائية سيجذب عملاء يبحثون عن تصاميم داخلية فريدة. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "espada.sam44",
+      "company": "Espada Sam",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني يضم معرضًا تفاعليًا للمنتجات مع إمكانية طلب عينات سيزيد من فرص التحويل إلى عملاء. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "farah_malla",
+      "company": "Farah Malla",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. ريل موشن جرافيك يوضح خدماتكم بأسلوب جذاب سيجذب متابعين جدد إلى حسابكم. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "feezyshop.shop",
+      "company": "Feezy Shop",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. إنشاء متجر إلكتروني متكامل مع خيارات دفع متعددة سيُسهل على العملاء الشراء ويزيد من المبيعات. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "female_graphic.designer",
+      "company": "Female Graphic Designer",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. ريل موشن جرافيك يبرز مهاراتكم في التصميم سيجذب شركات تبحث عن مصمم مبدع. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "fifi_tima_beauty",
+      "company": "Fifi Tima Beauty",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني يضم حجز جلسات تجميل عبر الإنترنت وتقييمات العملاء سيزيد من ثقة الزوار ويحولهم إلى عملاء. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "filing_design",
+      "company": "Filing Design",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. ريل موشن جرافيك يوضح عملية التصميم خطوة بخطوة سيجذب عملاء يرغبون في فهم أسلوبكم الفريد. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-19T19:42:39.863124+00:00"
     }
   ],
   "wa_queue": [
@@ -1500,6 +1627,6 @@
       "added_at": "2026-12-19T12:53:11.274078+00:00"
     }
   ],
-  "last_run": "2026-12-19 12:53 UTC",
-  "last_summary": "فُحصت 10 | إيميلات 5 | انستا +19 | واتساب +3"
+  "last_run": "2026-12-19 19:42 UTC",
+  "last_summary": "فُحصت 3 | إيميلات 2 | انستا +16 | واتساب +0"
 }
