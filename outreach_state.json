@@ -96,7 +96,17 @@
     "munjiz-eg.com",
     "mzadqatar.com",
     "aajsy.com",
-    "raya-tours.com"
+    "raya-tours.com",
+    "alrawaacompany.com",
+    "algedra.ae",
+    "trymyroom.com",
+    "diqakw.com",
+    "archgroupkw.com",
+    "viewdesign-kw.com",
+    "intimekw.com",
+    "tocaan.com",
+    "meatmoot.com.tr",
+    "jubailisland.ae"
   ],
   "sent_emails": [
     {
@@ -320,6 +330,36 @@
       "email": "info@raya-tours.com",
       "domain": "raya-tours.com",
       "sent_at": "2026-12-18T13:38:14.670705+00:00"
+    },
+    {
+      "company": "شركة الروعة للتصميم الداخلي والتشطيبات في الكويت",
+      "email": "alrawaacompany0@gmail.com",
+      "domain": "alrawaacompany.com",
+      "sent_at": "2026-12-19T12:52:17.797350+00:00"
+    },
+    {
+      "company": "شركة تصميم داخلي في الكويت",
+      "email": "hello@algedra.ae",
+      "domain": "algedra.ae",
+      "sent_at": "2026-12-19T12:52:39.774323+00:00"
+    },
+    {
+      "company": "شركة تصميم داخلي وتنفيذ ديكور في الكويت",
+      "email": "info@archgroupkw.com",
+      "domain": "archgroupkw.com",
+      "sent_at": "2026-12-19T12:52:53.424644+00:00"
+    },
+    {
+      "company": "Meat Moot",
+      "email": "a.wp-has-curok@gmail.comrent",
+      "domain": "meatmoot.com.tr",
+      "sent_at": "2026-12-19T12:53:27.733230+00:00"
+    },
+    {
+      "company": "منار أبوظبي",
+      "email": "info@jubailisland.com",
+      "domain": "jubailisland.ae",
+      "sent_at": "2026-12-19T12:53:45.866534+00:00"
     }
   ],
   "ig_queue": [
@@ -1099,6 +1139,139 @@
       "website": "",
       "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني حديث يعرض أعمالكم الإبداعية مع معرض تفاعلي سيجذب عملاء يبحثون عن خدمات تصميم متميزة. للتواصل: https://wa.me/9647738901404",
       "added_at": "2026-12-18T13:38:31.201531+00:00"
+    },
+    {
+      "handle": "al_raw3a",
+      "company": "شركة الروعة للتصميم الداخلي والتشطيبات في الكويت",
+      "website": "https://alrawaacompany.com/",
+      "pitch": "Websipe وكالة رقمية متخصصة في تطوير المواقع وتكامل الأنظمة، نساعد الشركات على تحسين حضورها الرقمي وزيادة التحويلات.",
+      "added_at": "2026-12-19T12:52:17.797350+00:00"
+    },
+    {
+      "handle": "algedradesign",
+      "company": "شركة تصميم داخلي في الكويت",
+      "website": "https://algedra.ae/ar/services/interior-design/residential/exceptional-interior-design-services-in-kuwait",
+      "pitch": "Websipe هي وكالة رقمية متخصصة في تحسين المواقع وتطبيقات الأعمال، نساعد الشركات على تعزيز تجربة العملاء وزيادة التحويلات عبر حلول مخصصة.",
+      "added_at": "2026-12-19T12:52:39.774323+00:00"
+    },
+    {
+      "handle": "archgroup",
+      "company": "شركة تصميم داخلي وتنفيذ ديكور في الكويت",
+      "website": "https://www.archgroupkw.com/ar/",
+      "pitch": "Websipe تقدم حلول ويب متكاملة مع أتمتة ذكية وتصاميم حديثة لتعزيز حضوركم الرقمي وزيادة تفاعل العملاء.",
+      "added_at": "2026-12-19T12:52:53.424644+00:00"
+    },
+    {
+      "handle": "tocaan",
+      "company": "تصميم موقع هوم 360 في الكويت",
+      "website": "https://tocaan.com/portfolio/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%88%D9%82%D8%B9-%D9%87%D9%88%D9%85-360-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9/",
+      "pitch": "نحو موقع أكثر تفاعلية وسرعة مع Websipe",
+      "added_at": "2026-12-19T12:53:11.274078+00:00"
+    },
+    {
+      "handle": "chouaib_das_auto",
+      "company": "Chouaib Das Auto",
+      "website": "",
+      "pitch": "نحن سعداء بمتابعتكم لحساب @websipe.iq. من خلال تصميم موقع إلكتروني حديث يتيح حجز صيانة السيارات عبر الإنترنت، ستزيد طلباتكم بشكل ملحوظ. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "coffeeketaby",
+      "company": "Coffee Ketaby",
+      "website": "",
+      "pitch": "نشكركم على متابعة @websipe.iq. يمكن لفيديو موشن جرافيك يبرز طريقة تحضير القهوة الخاصة بكم أن يجذب عشاق القهوة ويزيد مبيعاتكم. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "damaspas",
+      "company": "Damaspas",
+      "website": "",
+      "pitch": "متابعتكم لحساب @websipe.iq تُسعدنا. موقع إلكتروني حديث يضم حجز الجلسات وتقييمات العملاء سيعزز ثقة الزوار ويزيد الحجوزات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "daniel_mallak",
+      "company": "Daniel Mallak",
+      "website": "",
+      "pitch": "نقدر متابعتكم لحساب @websipe.iq. Reel موشن جرافيك يبرز أفضل أعمالكم الفوتوغرافية سيجذب عملاء جدد بسرعة. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "decor_alkhalij",
+      "company": "Decor Al Khalij",
+      "website": "",
+      "pitch": "شكراً لمتابعتكم @websipe.iq. موقع إلكتروني يضم معرض ثلاثي الأبعاد لتصاميم الديكور سيمنح العملاء تجربة افتراضية ويزيد الطلبات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "decor_fastline",
+      "company": "Decor Fastline",
+      "website": "",
+      "pitch": "نحن ممتنون لمتابعتكم @websipe.iq. فيديو موشن جرافيك يوضح عملية التحويل السريع للديكور سيُظهر كفاءتكم ويجلب عملاء جدد. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "decorat.raoaa",
+      "company": "Decorat Raoaa",
+      "website": "",
+      "pitch": "متابعتكم لحساب @websipe.iq تسعدنا. موقع إلكتروني يتيح جولة افتراضية داخل المشاريع سيزيد اهتمام الزوار ويحولهم إلى عملاء. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "dellys_tourisme",
+      "company": "Dellys Tourisme",
+      "website": "",
+      "pitch": "نشكركم على متابعة @websipe.iq. إنشاء موقع إلكتروني يحتوي على محرك حجز رحلات سيسهل على السياح اختيار باقاتكم ويزيد الحجوزات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "designer_ala",
+      "company": "Designer Ala",
+      "website": "",
+      "pitch": "متابعتكم لحساب @websipe.iq تُلهمنا. Reel موشن جرافيك يبرز أسلوبكم الفريد في التصميم سيجذب عملاء مهتمين بالابتكار. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "designer_art.8",
+      "company": "Designer Art 8",
+      "website": "",
+      "pitch": "نحن سعداء بمتابعتكم @websipe.iq. موقع إلكتروني يضم معرضًا رقمياً لأعمالكم سيزيد فرص التعاقد مع عملاء جدد. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "designerehsan2026",
+      "company": "Designer Ehsan 2026",
+      "website": "",
+      "pitch": "متابعتكم لحساب @websipe.iq تُسعدنا. فيديو موشن جرافيك يوضح مراحل تصميمكم سيعطي العملاء ثقة أكبر ويزيد الطلبات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "dianaflowers6495",
+      "company": "Diana Flowers",
+      "website": "",
+      "pitch": "شكراً لمتابعتكم @websipe.iq. موقع إلكتروني يتيح طلب الزهور عبر الإنترنت مع عرض صور عالية الجودة سيزيد مبيعاتكم. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "doctor_beauty_iraq",
+      "company": "Doctor Beauty Iraq",
+      "website": "",
+      "pitch": "نقدر متابعتكم لحساب @websipe.iq. إنشاء موقع إلكتروني يضم حجز مواعيد عناية بالبشرة سيجذب عملاء جدد ويزيد الزيارات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "dr.biotechnologest",
+      "company": "Dr. Biotechnologest",
+      "website": "",
+      "pitch": "متابعتكم لحساب @websipe.iq تُسعدنا. Reel موشن جرافيك يشرح خدماتكم البيوتكنولوجية سيجذب مؤسسات وشركات مهتمة. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
+    },
+    {
+      "handle": "dr.plant_center_syria",
+      "company": "Dr. Plant Center Syria",
+      "website": "",
+      "pitch": "نحن ممتنون لمتابعتكم @websipe.iq. موقع إلكتروني يضم كتالوجًا تفاعليًا للنباتات مع خيارات طلب سريعة سيزيد مبيعاتكم. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-19T12:53:58.689593+00:00"
     }
   ],
   "wa_queue": [
@@ -1304,8 +1477,29 @@
       "website": "https://elmgal.com/web-design-company.php",
       "pitch": "نحو موقع أكثر سرعةً وجاذبيةً يبرز هوية شركتكم ويحول الزوار إلى عملاء.",
       "added_at": "2026-12-18T13:35:03.527280+00:00"
+    },
+    {
+      "phone": "96599412993",
+      "company": "شركة الروعة للتصميم الداخلي والتشطيبات في الكويت",
+      "website": "https://alrawaacompany.com/",
+      "pitch": "Websipe وكالة رقمية متخصصة في تطوير المواقع وتكامل الأنظمة، نساعد الشركات على تحسين حضورها الرقمي وزيادة التحويلات.",
+      "added_at": "2026-12-19T12:52:17.797350+00:00"
+    },
+    {
+      "phone": "96565928383",
+      "company": "شركة تصميم داخلي وتنفيذ ديكور في الكويت",
+      "website": "https://www.archgroupkw.com/ar/",
+      "pitch": "Websipe تقدم حلول ويب متكاملة مع أتمتة ذكية وتصاميم حديثة لتعزيز حضوركم الرقمي وزيادة تفاعل العملاء.",
+      "added_at": "2026-12-19T12:52:53.424644+00:00"
+    },
+    {
+      "phone": "96594971095",
+      "company": "تصميم موقع هوم 360 في الكويت",
+      "website": "https://tocaan.com/portfolio/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%88%D9%82%D8%B9-%D9%87%D9%88%D9%85-360-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9/",
+      "pitch": "نحو موقع أكثر تفاعلية وسرعة مع Websipe",
+      "added_at": "2026-12-19T12:53:11.274078+00:00"
     }
   ],
-  "last_run": "2026-12-18 13:38 UTC",
-  "last_summary": "فُحصت 33 | إيميلات 13 | انستا +25 | واتساب +10"
+  "last_run": "2026-12-19 12:53 UTC",
+  "last_summary": "فُحصت 10 | إيميلات 5 | انستا +19 | واتساب +3"
 }
