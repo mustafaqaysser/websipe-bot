@@ -109,7 +109,23 @@
     "jubailisland.ae",
     "nmc.ae",
     "eastalliancepest.com",
-    "theoutletvillage.ae"
+    "theoutletvillage.ae",
+    "naviqatar.com",
+    "caa.gov.qa",
+    "visitqatar.com",
+    "qatar.arablocal.com",
+    "rehlatytravel.com",
+    "info.wafa.ps",
+    "pdf.alanba.com.kw",
+    "media.akhbar-alkhaleej.com",
+    "calameo.com",
+    "aljazeeraksa.com",
+    "mudunalbina.com",
+    "bassis.com.sa",
+    "river-eng.com",
+    "saryat-alraya.com",
+    "eimmar.com",
+    "codeiks.com"
   ],
   "sent_emails": [
     {
@@ -375,6 +391,84 @@
       "email": "customercare@dubairetail.ae",
       "domain": "theoutletvillage.ae",
       "sent_at": "2026-12-19T19:42:25.667619+00:00"
+    },
+    {
+      "company": "قائمة بأهم 20 سفر",
+      "email": "support@naviqatar.com",
+      "domain": "naviqatar.com",
+      "sent_at": "2026-12-20T12:57:33.400252+00:00"
+    },
+    {
+      "company": "دليل مكاتب السفر",
+      "email": "maylene@skylink.qa",
+      "domain": "caa.gov.qa",
+      "sent_at": "2026-12-20T12:57:53.467316+00:00"
+    },
+    {
+      "company": "Visit Qatar",
+      "email": "example@mail.com",
+      "domain": "visitqatar.com",
+      "sent_at": "2026-12-20T12:58:08.244586+00:00"
+    },
+    {
+      "company": "Rehlaty Travel & Tourism",
+      "email": "info@rehlatytravel.com",
+      "domain": "rehlatytravel.com",
+      "sent_at": "2026-12-20T12:58:20.085750+00:00"
+    },
+    {
+      "company": "دليل المؤسسات",
+      "email": "jc_dhr@hotmail.com",
+      "domain": "info.wafa.ps",
+      "sent_at": "2026-12-20T12:58:38.095358+00:00"
+    },
+    {
+      "company": "أمـــن البحريـــن مـــن أمن الســـعودية وســـائر دول ا",
+      "email": "h@l.oa",
+      "domain": "media.akhbar-alkhaleej.com",
+      "sent_at": "2026-12-20T12:58:56.361198+00:00"
+    },
+    {
+      "company": "شركة خدمة الجزيرة للمقاولات",
+      "email": "info@aljazeeraksa.com",
+      "domain": "aljazeeraksa.com",
+      "sent_at": "2026-12-20T12:59:13.751830+00:00"
+    },
+    {
+      "company": "شركة مُدن الإنشاءات والبناء العالمي",
+      "email": "info@mudunalbina.com",
+      "domain": "mudunalbina.com",
+      "sent_at": "2026-12-20T12:59:27.223979+00:00"
+    },
+    {
+      "company": "بصيص المتحدة للمقاولات العامة",
+      "email": "support@bassis.com.sa",
+      "domain": "bassis.com.sa",
+      "sent_at": "2026-12-20T12:59:39.397657+00:00"
+    },
+    {
+      "company": "River Engineering",
+      "email": "info@river-eng.com",
+      "domain": "river-eng.com",
+      "sent_at": "2026-12-20T12:59:53.218388+00:00"
+    },
+    {
+      "company": "شركة سارية الرآية للمقاولات العامة",
+      "email": "info@sariatalraya.com",
+      "domain": "saryat-alraya.com",
+      "sent_at": "2026-12-20T13:00:09.216876+00:00"
+    },
+    {
+      "company": "شركة الإعمار المتطور الحديث للمقاولات",
+      "email": "operation@eimmar.com",
+      "domain": "eimmar.com",
+      "sent_at": "2026-12-20T13:00:27.525956+00:00"
+    },
+    {
+      "company": "مؤسسة المختصر للمقاولات العامة",
+      "email": "mkt.institute@outlook.sa",
+      "domain": "codeiks.com",
+      "sent_at": "2026-12-20T13:00:40.859348+00:00"
     }
   ],
   "ig_queue": [
@@ -1399,6 +1493,146 @@
       "website": "",
       "pitch": "نلاحظ أنكم تتابعون @websipe.iq. ريل موشن جرافيك يوضح عملية التصميم خطوة بخطوة سيجذب عملاء يرغبون في فهم أسلوبكم الفريد. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
       "added_at": "2026-12-19T19:42:39.863124+00:00"
+    },
+    {
+      "handle": "CAAQATAR",
+      "company": "دليل مكاتب السفر",
+      "website": "https://caa.gov.qa/ar/travel-agencies-0",
+      "pitch": "نُحسّن تجربة المستخدم لموقعكم بميزات أتمتة حديثة مجانًا مقابل عرض المشروع في محفظتنا.",
+      "added_at": "2026-12-20T12:57:53.467316+00:00"
+    },
+    {
+      "handle": "visitqatar",
+      "company": "Visit Qatar",
+      "website": "https://visitqatar.com/qa-ar/contact-us",
+      "pitch": "أنا مصطفى مؤسس Websipe، وكالة رائدة في تطوير المواقع والأنظمة الرقمية. نساعد العلامات التجارية مثل Visit Qatar على تحسين تجربة المستخدم وزيادة التحويلات عبر تحسينات تقنية مخصصة. نقدم الآن فرصة حصرية لتحديث موقعكم بقيمة 1000$ مجانًا مقابل عرض المشروع في محفظتنا. دعونا نجعل موقعكم أكثر فاعلية وجاذبية للزوار.",
+      "added_at": "2026-12-20T12:58:08.244586+00:00"
+    },
+    {
+      "handle": "rehlaty4travel",
+      "company": "Rehlaty Travel & Tourism",
+      "website": "https://rehlatytravel.com/",
+      "pitch": "نحو تحسين أداء موقعكم وتقديم أتمتة مجانية لتعزيز تجربة العملاء.",
+      "added_at": "2026-12-20T12:58:20.085750+00:00"
+    },
+    {
+      "handle": "calameo_publishing",
+      "company": "Calaméo",
+      "website": "https://www.calameo.com/books/002117410502f49d4f41d",
+      "pitch": "نحو تحسين سرعة تحميل مستنداتكم وتوفير تجربة مستخدم سلسة عبر أتمتة ذكية، مع عرض ترقية مجانية بقيمة 1,000 دولار للعرض في محفظتنا.",
+      "added_at": "2026-12-20T12:59:10.566732+00:00"
+    },
+    {
+      "handle": "hdthtllh",
+      "company": "شركة مُدن الإنشاءات والبناء العالمي",
+      "website": "https://mudunalbina.com/contact-us/",
+      "pitch": "نقدم تحسينات تقنية تعزز تجربة المستخدم وتزيد التحويلات، مع عرض مجاني بقيمة 1000 دولار لثلاث شركات مختارة.",
+      "added_at": "2026-12-20T12:59:27.223979+00:00"
+    },
+    {
+      "handle": "firassmallak",
+      "company": "Firass Mallak",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. من خلال إنشاء موقع إلكتروني حديث متجاوب يعرض خدماتكم بشكل واضح، ستحققون زيادة ملحوظة في عدد العملاء المحتملين وتسهيل عملية الحجز عبر الإنترنت. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "flowersflow.y",
+      "company": "Flowers Flow",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. اقتراحنا هو عمل Reel موشن‑غرافيك يُظهر تنسيقات الزهور بألوان جذابة، ما سيجذب عملاء جدد ويزيد من طلبات الشراء. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "foxautomotivesallc",
+      "company": "Fox Automotives LLC",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني تفاعلي يضم معرضاً للسيارات مع صور 3D وفيديوهات قصيرة سيزيد من ثقة العملاء ويعزز مبيعاتكم. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "gardx_auto_sa",
+      "company": "Gardx Auto SA",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. من خلال إضافة جولات 360° للسيارات على موقعكم، سيتاح للعملاء تجربة افتراضية ستدفعهم إلى الحجز الفوري. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "gisellainstitute",
+      "company": "Gisella Institute",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقع حديث يتيح الحجز الإلكتروني للدورات مع جدول زمني واضح سيزيد من عدد المتدربين ويسهل إدارتكم. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "glam_by_misso_beauty",
+      "company": "Glam by Misso Beauty",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. Reel موشن‑غرافيك يبرز خدمات التجميل قبل وبعد مع موسيقى جذابة سيجذب عملاء جدد إلى صالونكم. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "gpt_travel_dubai",
+      "company": "GPT Travel Dubai",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقع ديناميكي يعرض باقات السفر مع خرائط تفاعلية سيزيد من حجوزات الرحلات ويعزز تفاعل الزوار. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "gtx.tech",
+      "company": "GTX Tech",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع يضم عروضاً تقنية متحركة وفيديوهات توضيحية سيبرز منتجاتكم ويجذب عملاء مؤسساتية. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "hadystudios.photography",
+      "company": "Hadys Studios Photography",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقع بورتفوليو احترافي مع معرض صور متحرك سيساعد العملاء على اختيار خدماتكم بسرعة. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "haitham_decor",
+      "company": "Haitham Decor",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. Reel موشن‑غرافيك يُظهر مشاريع الديكور بتفاصيلها سيزيد من طلبات الاستشارات ويعزز سمعتكم. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "hamada_tech",
+      "company": "Hamada Tech",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني يحتوي على فيديوهات توضيحية للمنتجات التقنية سيعزز فهم العملاء ويزيد من مبيعاتكم. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "hanane_mallek",
+      "company": "Hanane Mallek",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقع شخصي حديث يضم مدونة وفيديوهات تعريفية سيجذب متابعين جدد ويقوي حضوركم الرقمي. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "hand_made_cafe",
+      "company": "Hand Made Café",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني يضم قائمة طعام بصور جذابة وخيار طلب عبر الإنترنت سيزيد من عدد الزوار اليومي. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "hf_group_dubai_yachts_rental_1",
+      "company": "HF Group Dubai Yachts Rental",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. Reel موشن‑غرافيك عالي الجودة يُظهر اليخوت في البحر سيجذب عملاء فاخرة ويزيد من حجوزات الإيجار. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
+    },
+    {
+      "handle": "hk.media.1",
+      "company": "HK Media",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. Reel موشن‑غرافيك يبرز خدماتكم الإعلامية بطريقة إبداعية سيزيد من طلبات العملاء ويعزز سمعتكم في السوق. للمزيد تواصلوا عبر واتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-20T13:00:54.366443+00:00"
     }
   ],
   "wa_queue": [
@@ -1625,8 +1859,36 @@
       "website": "https://tocaan.com/portfolio/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%88%D9%82%D8%B9-%D9%87%D9%88%D9%85-360-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9/",
       "pitch": "نحو موقع أكثر تفاعلية وسرعة مع Websipe",
       "added_at": "2026-12-19T12:53:11.274078+00:00"
+    },
+    {
+      "phone": "97450900577",
+      "company": "Rehlaty Travel & Tourism",
+      "website": "https://rehlatytravel.com/",
+      "pitch": "نحو تحسين أداء موقعكم وتقديم أتمتة مجانية لتعزيز تجربة العملاء.",
+      "added_at": "2026-12-20T12:58:20.085750+00:00"
+    },
+    {
+      "phone": "966592334678",
+      "company": "شركة خدمة الجزيرة للمقاولات",
+      "website": "https://www.aljazeeraksa.com/ar/contact.html",
+      "pitch": "Websipe وكالة رائدة في تطوير المواقع الرقمية، نوفر حلولاً مبتكرة تُعزز حضوركم الإلكتروني وتزيد من تفاعل العملاء.",
+      "added_at": "2026-12-20T12:59:13.751830+00:00"
+    },
+    {
+      "phone": "966545539300",
+      "company": "شركة مُدن الإنشاءات والبناء العالمي",
+      "website": "https://mudunalbina.com/contact-us/",
+      "pitch": "نقدم تحسينات تقنية تعزز تجربة المستخدم وتزيد التحويلات، مع عرض مجاني بقيمة 1000 دولار لثلاث شركات مختارة.",
+      "added_at": "2026-12-20T12:59:27.223979+00:00"
+    },
+    {
+      "phone": "966564561717",
+      "company": "بصيص المتحدة للمقاولات العامة",
+      "website": "https://bassis.com.sa/contact/",
+      "pitch": "Websipe وكالة رقمية متخصصة في تطوير مواقع وتطبيقات مبتكرة، ندمج الأتمتة لتسريع أعمالكم وتحسين تجربة العملاء.",
+      "added_at": "2026-12-20T12:59:39.397657+00:00"
     }
   ],
-  "last_run": "2026-12-19 19:42 UTC",
-  "last_summary": "فُحصت 3 | إيميلات 2 | انستا +16 | واتساب +0"
+  "last_run": "2026-12-20 13:00 UTC",
+  "last_summary": "فُحصت 16 | إيميلات 13 | انستا +20 | واتساب +4"
 }
