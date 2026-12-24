@@ -182,11 +182,15 @@
 </div>
 
 <div class="filters">
-  <button class="pill active" onclick="setFilter('meta', this)">إعلانات Meta النشطة (8)</button>
-  <button class="pill" onclick="setFilter('kitchen', this)">المطابخ والديكور (11)</button>
-  <button class="pill" onclick="setFilter('all', this)">الكل (67)</button>
+  <button class="pill active" onclick="setFilter('kitchen', this)">1. المطابخ والديكور</button>
+  <button class="pill" onclick="setFilter('realestate', this)">2. العقارات</button>
+  <button class="pill" onclick="setFilter('clinics', this)">3. العيادات والتجميل</button>
+  <button class="pill" onclick="setFilter('travel', this)">4. السياحة والسفر</button>
+  <button class="pill" onclick="setFilter('other', this)">5. مطاعم وسيارات ومعاهد</button>
+  <button class="pill" onclick="setFilter('meta', this)">إعلانات Meta (8)</button>
   <button class="pill" onclick="setFilter('retry', this)">للمتابعة</button>
   <button class="pill" onclick="setFilter('win', this)">اتفاقات</button>
+  <button class="pill" onclick="setFilter('all', this)">الكل (67)</button>
   <button class="pill" onclick="toggleView(this)" id="viewBtn">القائمة</button>
 </div>
 
@@ -297,7 +301,7 @@ const LEADS = [
 
 let state = JSON.parse(localStorage.getItem('websipe_focus_v2') || '{"statuses":{},"notes":{},"mgrs":{},"secLeft":9000}');
 if (!state.mgrs) state.mgrs = {};
-let filter = 'meta';
+let filter = 'kitchen';
 let viewMode = 'focus';
 let curIdx = 0;
 let timerRunning = false;
@@ -334,11 +338,20 @@ function updateHeader() {
   document.getElementById('progFill').style.width = `${Math.min(100, (done / LEADS.length) * 100)}%`;
 }
 
+function sectorKey(c) {
+  const s = c[3];
+  if (/مطابخ|ديكور|أثاث/.test(s)) return 'kitchen';
+  if (/عقار|أبراج/.test(s)) return 'realestate';
+  if (/أسنان|تجميل|ليزر|جلدية|طبي|عيادات|تقويم|زراعة|وجه/.test(s)) return 'clinics';
+  if (/سياحة|سفر|طيران|رحلات/.test(s)) return 'travel';
+  return 'other';
+}
+
 function getFiltered() {
   return LEADS.filter(c => {
     const st = state.statuses[c[0]];
     if (filter === 'meta') return c[1] === 1;
-    if (filter === 'kitchen') return /مطابخ|ديكور/.test(c[3]);
+    if (['kitchen','realestate','clinics','travel','other'].includes(filter)) return sectorKey(c) === filter;
     if (filter === 'retry') return st === 'retry' || st === 'wa';
     if (filter === 'win') return st === 'win';
     return true;
@@ -421,24 +434,23 @@ function searchTopic(sector) {
 }
 
 function buildCustomMsg(c) {
-  const sName = shortName(c[2]);
   const city = cleanCity(c[4]);
   const topic = searchTopic(c[3]);
   const mgr = (state.mgrs && state.mgrs[c[0]] || '').trim();
   const hasSite = Boolean(c[11] && c[11].trim());
   const intro = mgr
-    ? `السلام عليكم ${mgr}،\nمعكم مصطفى من فريق Websipe`
-    : `السلام عليكم إدارة ${sName}،\nمعكم مصطفى من فريق Websipe`;
+    ? `السلام عليكم ${mgr}،\nمعكم مصطفى من شركة ويبسايب لتطوير محتوى الشركات`
+    : `السلام عليكم،\nمعكم مصطفى من شركة ويبسايب لتطوير محتوى الشركات`;
 
   const observation = c[1]
     ? `اطلعنا على إعلانكم الحالي في ${city}، وبصراحة شغلكم ممتاز، لكن الاعتماد على الإعلان المباشر فقط يرفع كلفة الترويج وما يبني جمهور يتابعكم على المدى الطويل — وهنا يجي دور المحتوى المفيد والتفاعلي.`
-    : `اطلعنا على شغلكم المميز في ${city}، وإحنا في Websipe نساعد الشركات القوية مثل ${sName} على مضاعفة وصولها وتحويل المشاهدين إلى عملاء عبر صناعة محتوى فيديو مفيد وتفاعلي.`;
+    : `اطلعنا على شغلكم المميز في ${city}، وإحنا في شركة ويبسايب نساعد الشركات القوية على مضاعفة وصولها وتحويل المشاهدين إلى عملاء عبر صناعة محتوى فيديو مفيد وتفاعلي.`;
 
   const videoPoint = `1. 12 فيديو محتوى حقيقي (3D وموشن احترافي) شهرياً: مو مجرد إعلان بيع مباشر، بل محتوى يخلي الشخص اللي ناوي يشتري اليوم، بعد شهر، او حتى بعد سنة، يتفرج وينعجب بشغلكم ويتابع صفحتكم، فيجيب لكم مشاهدات ومتابعين ومبيعات مستمرة بدون ما تعتمدون فقط على صرف الترويج.`;
 
   const sitePoint = hasSite
-    ? `2. تطوير موقعكم الحالي وظهوركم في ChatGPT و Gemini و Google Maps: أغلب الزبائن العراقيين اليوم صاروا يبحثون في ChatGPT و Gemini عن ${topic} في ${city}، وإحنا نشتغل على أن يطلع اسم ${sName} من الأوائل بالنتائج.`
-    : `2. موقع عرض وحجز واتساب سريع واحترافي يرتب خدماتكم للزبون.\n3. تهيئة ظهوركم في ChatGPT و Gemini و Google Maps: أغلب الزبائن العراقيين اليوم صاروا يبحثون في ChatGPT و Gemini عن ${topic} في ${city}، وإحنا نشتغل على أن يطلع اسم ${sName} من الأوائل بالنتائج.`;
+    ? `2. تطوير موقعكم الحالي وظهوركم في ChatGPT و Gemini و Google Maps: أغلب الزبائن العراقيين اليوم صاروا يبحثون في ChatGPT و Gemini عن ${topic} في ${city}، وإحنا نشتغل على أن يطلع اسمكم من الأوائل بالنتائج.`
+    : `2. موقع عرض وحجز واتساب سريع واحترافي يرتب خدماتكم للزبون.\n3. تهيئة ظهوركم في ChatGPT و Gemini و Google Maps: أغلب الزبائن العراقيين اليوم صاروا يبحثون في ChatGPT و Gemini عن ${topic} في ${city}، وإحنا نشتغل على أن يطلع اسمكم من الأوائل بالنتائج.`;
 
   const offer = `عرض الشراكة الشهرية لشركتكم ($600 شهرياً):\n${videoPoint}\n${sitePoint}`;
 
