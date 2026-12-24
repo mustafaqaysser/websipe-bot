@@ -133,7 +133,13 @@
     "altameerworks.com",
     "alkhalifa.sa",
     "ishtarvip.com",
-    "modoniq.com"
+    "modoniq.com",
+    "damams.com",
+    "check-buildings.com",
+    "primemed.om",
+    "gcc-cargo.com",
+    "harmonymc.ae",
+    "kingscollegehospitaldubai.com"
   ],
   "sent_emails": [
     {
@@ -501,6 +507,18 @@
       "email": "info@modoniq.com",
       "domain": "modoniq.com",
       "sent_at": "2026-12-23T14:31:16.221741+00:00"
+    },
+    {
+      "company": "Prime Medical Centre",
+      "email": "info@primemed.om",
+      "domain": "primemed.om",
+      "sent_at": "2026-12-24T14:31:45.930586+00:00"
+    },
+    {
+      "company": "جي سي سي للشحن",
+      "email": "info@gcc-cargo.com",
+      "domain": "gcc-cargo.com",
+      "sent_at": "2026-12-24T14:31:58.880301+00:00"
     }
   ],
   "ig_queue": [
@@ -1994,6 +2012,125 @@
       "website": "",
       "pitch": "نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع شخصي حديث يبرز خبراتك وإنجازاتك سيعزز حضورك الرقمي ويجذب فرص عمل جديدة. للتواصل عبر الواتساب: https://wa.me/9647738901404",
       "added_at": "2026-12-23T14:31:30.629449+00:00"
+    },
+    {
+      "handle": "primemcoman",
+      "company": "Prime Medical Centre",
+      "website": "https://primemed.om/",
+      "pitch": "نُحسّن تجربة الحجز على موقعكم بميزة ذكية مجانية، ونُبرز مشروعكم في محفظتنا.",
+      "added_at": "2026-12-24T14:31:45.930586+00:00"
+    },
+    {
+      "handle": "gcccargo",
+      "company": "جي سي سي للشحن",
+      "website": "https://gcc-cargo.com/ar/",
+      "pitch": "نقدم حلول ويب متكاملة تعزز حضوركم الرقمي وتزيد كفاءة عملياتكم اللوجستية.",
+      "added_at": "2026-12-24T14:31:58.880301+00:00"
+    },
+    {
+      "handle": "mahmoudgamall___",
+      "company": "Mahmoud Gamall",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع إلكتروني حديث يتيح عرض منتجاتكم وتسهيل عملية الشراء سيزيد من عدد العملاء المحتملين. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "mall.alali.aleppo",
+      "company": "Mall Al Ali Aleppo",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. تصميم موقع إلكتروني عصري يدمج خريطة المتجر ومواعيد العمل سيجذب زوارًا جددًا ويزيد المبيعات. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "mallad_7",
+      "company": "Mallad 7",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنشاء فيديو موشن جرافيك يبرز عروضكم الخاصة سيجذب انتباه العملاء على وسائل التواصل. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "malllaa_aakk",
+      "company": "Malllaa Aakk",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. تطوير موقع إلكتروني متجاوب مع نظام حجز إلكتروني سيزيد من عدد الزوار المتحولين إلى عملاء. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "markat_store777",
+      "company": "Markat Store 777",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إضافة قسم موشن جرافيك يوضح ميزات منتجاتكم سيعزز الثقة ويزيد المبيعات. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "market_hapenna",
+      "company": "Market Hapenna",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع إلكتروني يضم كتالوج منتجات تفاعلي سيسهل على العملاء اختيار ما يحتاجون إليه. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "marketing_expert_libya",
+      "company": "Marketing Expert Libya",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنتاج Reel موشن جرافيك يوضح خدماتكم التسويقية سيجذب عملاء جدد بسرعة. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "marketingmelonagency",
+      "company": "Marketing Melon Agency",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. تصميم موقع حديث يضم دراسات حالة مرئية سيعزز مصداقيتكم ويجذب عملاء محتملين. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "marocuir.store",
+      "company": "Marocuir Store",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع إلكتروني يتيح تجربة عرض ثلاثية الأبعاد للمنتجات سيزيد من اهتمام العملاء. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "marsedes.benz.spare.parts",
+      "company": "Marsedes Benz Spare Parts",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. تطوير فيديو موشن جرافيك يوضح عملية تركيب قطع الغيار سيعطي العملاء ثقة أكبر في الشراء. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "marshan.market",
+      "company": "Marshan Market",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع إلكتروني يدمج خدمة الطلب عبر الإنترنت سيزيد من عدد المشترين. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "maskanrealestateiq",
+      "company": "Maskan Real Estate IQ",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنتاج Reel موشن جرافيك يبرز مشاريعكم العقارية سيجذب مستثمرين محتملين. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "md_aistudio",
+      "company": "MD AI Studio",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع إلكتروني يضم معرضًا تفاعليًا لأعمالكم سيزيد من فرص التعاون. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "med.amallah",
+      "company": "Med Amallah",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. تصميم موقع حديث يتيح حجز مواعيد إلكترونيًا سيجلب المزيد من المرضى. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "medianyossef",
+      "company": "Mediany Yossef",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنتاج فيديو موشن جرافيك يوضح خدماتكم الطبية سيعزز الثقة ويجذب عملاء جدد. https://wa.me/9647738901404",
+      "added_at": "2026-12-24T14:32:23.248609+00:00"
     }
   ],
   "wa_queue": [
@@ -2276,8 +2413,15 @@
       "website": "https://ishtarvip.com/",
       "pitch": "تحسين واجهة الحجز في موقعكم لتسريع تحويل الزوار إلى عملاء وزيادة المبيعات.",
       "added_at": "2026-12-23T14:31:06.634295+00:00"
+    },
+    {
+      "phone": "971501807767",
+      "company": "جي سي سي للشحن",
+      "website": "https://gcc-cargo.com/ar/",
+      "pitch": "نقدم حلول ويب متكاملة تعزز حضوركم الرقمي وتزيد كفاءة عملياتكم اللوجستية.",
+      "added_at": "2026-12-24T14:31:58.880301+00:00"
     }
   ],
-  "last_run": "2026-12-23 14:31 UTC",
-  "last_summary": "فُحصت 5 | إيميلات 3 | انستا +17 | واتساب +2"
+  "last_run": "2026-12-24 14:32 UTC",
+  "last_summary": "فُحصت 6 | إيميلات 2 | انستا +17 | واتساب +1"
 }
