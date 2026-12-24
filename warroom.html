@@ -80,7 +80,18 @@
     border-radius: 12px; padding: 11px 13px; margin-bottom: 8px;
     font-size: 13px; line-height: 1.65; color: #334155;
   }
-  .block-label { font-size: 11px; color: var(--accent); margin-bottom: 2px; font-weight: 800; }
+  .block-label { font-size: 11px; color: var(--accent); margin-bottom: 2px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .copy-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 8px;
+    padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .copy-btn:active { transform: scale(0.96); }
+  .msg-preview {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; margin-top: 6px;
+    font-family: inherit; font-size: 12.5px; line-height: 1.7; color: #1e293b;
+    resize: none; outline: none; white-space: pre-wrap;
+  }
 
   .links-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
   .link-chip {
@@ -360,17 +371,46 @@ function nextTodo() {
   render();
 }
 function saveNote(id, val) { state.notes[id] = val; save(); }
+function buildCustomMsg(c) {
+  const name = c[2];
+  const city = c[4];
+  const obs = (c[7] || '').replace(/\.$/, '').trim();
+  const hasSite = Boolean(c[11] && c[11].trim());
+  const intro = `السلام عليكم ورحمة الله إدارة وفريق ${name} المحترمين،\nمعكم مصطفى من فريق Websipe.`;
+  const observation = c[1]
+    ? `اطلعنا على إعلانكم الحالي في ${city}، وبصراحة شغلكم ممتاز، لكن لاحظنا نقطة مهمة: ${obs}. هذا الشيء يرفع عليكم كلفة الرسالة بالإعلان ويخلي كثير من الزبائن يسألون عن السعر فقط بدل ما يقتنعون بالقيمة.`
+    : `تابعنا حضوركم في مجال ${c[3]} (${city})، ولاحظنا إن ${obs}. هذا يعني إنكم تخسرون زبائن جاهزين للشراء وقت يبحثون أونلاين.`;
+
+  const siteLine = hasSite
+    ? `2. تطوير ظهور موقعكم الحالي واسمكم في نتائج ChatGPT و Gemini و Google Maps حتى يتصدر اسم ${name} عند بحث الزبائن في ${city}.`
+    : `2. تجهيز صفحة عرض وحجز سريعة باسمكم مع ربط مباشر للواتساب.\n3. تهيئة ظهوركم في ChatGPT و Gemini و Google Maps حتى يتصدر اسم ${name} عند بحث الزبائن في ${city}.`;
+
+  const offer = `لهذا رتبنا لكم منظومة نمو شهرية ($600 شهرياً) هدفها زيادة مبيعاتكم وتقليل كلفة الترويج:\n1. 12 فيديو 3D وموشن احترافي شهرياً تشرح جودة شغلكم وتقنع الزبون قبل ما يتصل أو يزوركم.\n${siteLine}`;
+
+  const cta = `إذا تحبون تشوفون الفرق عملياً، نقدر نجهز لكم نموذج فيديو 3D قصير خاص بـ ${name} تشوفونه قبل أي التزام.\n\nإنستغرام: https://instagram.com/websipe.iq\nالبريد الإلكتروني: mustafa@websipe.com`;
+
+  return `${intro}\n\n${observation}\n\n${offer}\n\n${cta}`;
+}
+
+function copyCustomMsg(id, btn) {
+  const c = LEADS.find(x => x[0] === id);
+  if (!c) return;
+  const txt = buildCustomMsg(c);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      const old = btn.textContent;
+      btn.textContent = 'تم النسخ';
+      setTimeout(() => btn.textContent = old, 1500);
+    });
+  } else {
+    const el = document.getElementById('msgPreview');
+    if (el) { el.select(); document.execCommand('copy'); }
+  }
+}
+
 function waUrl(c) {
   const intl = intlPhone(c[5]);
-  const msg = encodeURIComponent(
-`السلام عليكم أستاذ، معكم مصطفى من فريق التطوير والإنتاج في Websipe 👋
-
-اطلعنا على إعلانكم الحالي لـ (${c[2]})، ونقترح عليكم شراكة شهرية ثابتة (600$/شهر):
-1) 12 فيديو احترافي شهرياً (3D ومقارنة خامات) تقلل كلفة الترويج وترفع المبيعات.
-2) تطوير ظهوركم في ChatGPT و Gemini و Google Maps على مدى 3 أشهر.
-
-هذا نموذج حقيقي من إنتاجنا 👆 وتكدرون تبدون بفيديو تجربة بـ 120$. تحب نرتب مكالمة 10 دقائق اليوم؟`
-  );
+  const msg = encodeURIComponent(buildCustomMsg(c));
   return intl ? `https://wa.me/${intl}?text=${msg}` : c[10];
 }
 
@@ -420,6 +460,14 @@ function render() {
       <div class="block">
         <div class="block-label">عرض الشريك المقترح (600$/شهر: 12 فيديو + ChatGPT & Maps)</div>
         ${c[8]}
+      </div>
+
+      <div class="block">
+        <div class="block-label">
+          <span>الرسالة المخصصة الجاهزة للإرسال (بدون إيموجي)</span>
+          <button class="copy-btn" onclick="copyCustomMsg(${c[0]}, this)">نسخ الرسالة</button>
+        </div>
+        <textarea id="msgPreview" class="msg-preview" rows="8" readonly>${buildCustomMsg(c)}</textarea>
       </div>
 
       <div class="links-row">
