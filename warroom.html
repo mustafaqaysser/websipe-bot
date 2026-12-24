@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Websipe War Room — مكالمات اليوم 🇮🇶</title>
+<style>
+  :root {
+    --bg: #070d1a; --card: #111a2e; --card2: #17233d; --border: #243354;
+    --gold: #fbbf24; --blue: #38bdf8; --green: #22c55e; --red: #ef4444;
+    --amber: #f59e0b; --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 0 0 84px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 13, 26, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 10px 14px;
+  }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { font-weight: 800; font-size: 15px; color: var(--gold); }
+  .timer-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: #172554; border: 1px solid #3b82f6; border-radius: 999px;
+    padding: 5px 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 6px 4px; text-align: center;
+  }
+  .stat b { display: block; font-size: 15px; color: #fff; }
+  .stat span { font-size: 10px; color: var(--muted); }
+  .xp-wrap { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .xp-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #fbbf24, #22c55e); transition: width 0.35s ease; }
+
+  .tabs {
+    display: flex; gap: 6px; padding: 10px 14px 4px; overflow-x: auto;
+  }
+  .tab {
+    flex: 0 0 auto; background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .tab.active { background: var(--gold); color: #000; border-color: var(--gold); }
+
+  .wrap { padding: 10px 14px; max-width: 600px; margin: 0 auto; }
+
+  .focus-card {
+    background: linear-gradient(180deg, var(--card) 0%, #0d1526 100%);
+    border: 1.5px solid var(--border); border-radius: 18px; padding: 16px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .rank-pill {
+    background: rgba(251, 191, 36, 0.16); border: 1px solid var(--gold);
+    color: var(--gold); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  }
+  .city-pill { font-size: 12px; color: var(--blue); font-weight: 700; }
+  .co-name { font-size: 21px; font-weight: 800; color: #fff; margin: 0 0 4px; line-height: 1.25; }
+  .co-sec { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+  .info-box {
+    background: rgba(15, 23, 42, 0.8); border: 1px solid #1e293b;
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.5;
+  }
+  .info-box b { display: block; font-size: 11px; color: var(--blue); margin-bottom: 3px; }
+  .pitch-box { border-right: 4px solid var(--gold); }
+  .pitch-box b { color: var(--gold); }
+
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 10px; }
+  .big-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none; border: none; border-radius: 14px; padding: 14px 10px;
+    font-size: 15px; font-weight: 800; cursor: pointer; color: #fff;
+  }
+  .btn-call { background: linear-gradient(135deg, #16a34a, #15803d); box-shadow: 0 6px 18px rgba(22,163,74,0.35); }
+  .btn-wa { background: linear-gradient(135deg, #0284c7, #0369a1); box-shadow: 0 6px 18px rgba(2,132,199,0.35); }
+
+  .outcome-title { font-size: 11px; color: var(--muted); margin: 12px 0 6px; text-align: center; }
+  .outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .out-btn {
+    border: 1px solid var(--border); background: var(--card2); color: #fff;
+    border-radius: 12px; padding: 11px 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .out-win { border-color: #22c55e; background: rgba(34,197,94,0.14); color: #86efac; }
+  .out-wa { border-color: #38bdf8; background: rgba(56,189,248,0.14); color: #7dd3fc; }
+  .out-retry { border-color: #f59e0b; background: rgba(245,158,11,0.12); color: #fcd34d; }
+  .out-no { border-color: #475569; color: #94a3b8; }
+
+  .note-input {
+    width: 100%; margin-top: 10px; background: #091020; border: 1px solid var(--border);
+    color: #fff; border-radius: 10px; padding: 10px; font-size: 13px; font-family: inherit;
+  }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .nav-btn {
+    background: var(--card); border: 1px solid var(--border); color: #e2e8f0;
+    padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  .list-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    cursor: pointer;
+  }
+  .list-item b { font-size: 14px; display: block; }
+  .list-item span { font-size: 11px; color: var(--muted); }
+  .badge-st { font-size: 11px; padding: 4px 8px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
+
+  .bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: rgba(11, 18, 32, 0.96); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 10px 14px;
+  }
+  .bb-btn {
+    background: var(--card2); border: 1px solid var(--border); color: #fff;
+    border-radius: 12px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .bb-gold { background: rgba(251, 191, 36, 0.16); border-color: var(--gold); color: var(--gold); }
+
+  .modal {
+    display: none; position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,0.75); padding: 14px; overflow-y: auto;
+  }
+  .modal.open { display: block; }
+  .modal-box {
+    background: #0f172a; border: 1.5px solid var(--gold); border-radius: 16px;
+    padding: 16px; max-width: 560px; margin: 20px auto;
+  }
+  .modal-box h3 { margin: 0 0 8px; color: var(--gold); font-size: 16px; }
+  .script-q {
+    background: #1e293b; border-right: 4px solid var(--blue); padding: 10px 12px;
+    border-radius: 8px; font-size: 13.5px; line-height: 1.65; margin-bottom: 10px;
+  }
+  .obj { background: #111827; border: 1px solid #334155; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.55; }
+  .obj b { color: var(--amber); display: block; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-row">
+    <div class="brand">🔥 Websipe War Room — العراق</div>
+    <div class="timer-pill" onclick="toggleTimer()">
+      <span id="tIcon">▶️</span>
+      <span id="tDisp">02:30:00</span>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><b id="stCalls">0/55</b><span>مكالمات</span></div>
+    <div class="stat"><b id="stWa" style="color:#38bdf8">0</b><span>طلب واتساب</span></div>
+    <div class="stat"><b id="stWins" style="color:#22c55e">0</b><span>اتفاق/موعد</span></div>
+    <div class="stat"><b id="stXp" style="color:#fbbf24">0 XP</b><span>حماس اليوم</span></div>
+  </div>
+  <div class="xp-wrap"><div class="xp-bar" id="xpBar"></div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="setFilter('all', this)">🔥 الكل (55)</button>
+  <button class="tab" onclick="setFilter('top10', this)">⭐ Top 10</button>
+  <button class="tab" onclick="setFilter('todo', this)">📞 المتبقية</button>
+  <button class="tab" onclick="setFilter('retry', this)">⏳ متابعة</button>
+  <button class="tab" onclick="setFilter('win', this)">✅ اتفاقات</button>
+  <button class="tab" onclick="toggleView(this)" id="viewBtn">📋 عرض القائمة</button>
+</div>
+
+<div class="wrap" id="mainWrap"></div>
+
+<div class="bottom-bar">
+  <button class="bb-btn bb-gold" onclick="openModal('scriptModal')">📜 السكربت والردود</button>
+  <button class="bb-btn" onclick="openModal('geoModal')">🤖 ميزة ChatGPT</button>
+  <button class="bb-btn" onclick="jumpNextTodo()">⏭️ الشركة التالية</button>
+</div>
+
+<!-- Script Modal -->
+<div class="modal" id="scriptModal" onclick="if(event.target===this)closeModal('scriptModal')">
+  <div class="modal-box">
+    <h3>📜 دستور المكالمة (بصيغة فريق Websipe — حازم ومتساوي)</h3>
+    <div class="script-q">
+      «صباح الخير أستاذ/دكتور، وياكم <b>مصطفى</b> من قسم التطوير والإنتاج في شركة <b>Websipe</b>.<br><br>
+      فريقنا راجع تواجدكم الرقمي اليوم ولاحظ نقطتين تؤثر مباشرة على مبيعاتكم:<br>
+      <b>الأولى:</b> ماكو نظام حجز/فلترة سريع بالموبايل، وما تظهرون بنتائج بحث ChatGPT و Gemini من الزبون يبحث عنكم.<br>
+      <b>الثانية:</b> محتوى الفيديو الحالي ما يعرض خدماتكم بمستوى 3D احترافي يرفع ثقة الزبون فوراً.<br><br>
+      نحن في <b>Websipe</b> نشتغل على المسارين معاً. ما أخذ من وقتك — تحب أرسلك على واتساب <b>فيديو نموذج حقيقي من إنتاج فريقنا + فكرة التنفيذ الخاصة بشركتكم</b>، وإذا ناسبتكم نرتب اجتماع 10 دقائق مع الفريق اليوم أو باچر؟»
+    </div>
+    <div class="obj"><b>«دزلي التفاصيل عالواتساب»</b>«تمام، هسه يوصلك نموذج فيديو حقيقي مع مقترح مختصر لشركتكم. بس حتى أبلغ الفريق التقني يجهز العرض الصح: تركيزكم هذا الشهر أكثر على الفيديوهات اللي تجيب زبائن لو تطوير الموقع ونظام الحجز؟»</div>
+    <div class="obj"><b>«عدنا مصمم / مسوّق»</b>«ممتاز، إحنا ما نبدّل فريقكم. شركات هواي تتعامل ويانا كـ شريك تقني وإنتاجي للمشاريع الثقيلة (أنظمة الـ Web والـ GEO لـ ChatGPT وفيديوهات الـ 3D) اللي ترفع عائد إعلاناتكم الحالية.»</div>
+    <div class="obj"><b>«شكد الأسعار؟»</b>«نبدأ بباقة تجريبية للشركات الجديدة: فيديو 3D احترافي بـ <b>120$</b>، وتطوير موقع ونظام حجز + تهيئة ChatGPT بـ <b>390$</b> خلال 5 أيام.»</div>
+    <button class="bb-btn bb-gold" style="width:100%;margin-top:6px" onclick="closeModal('scriptModal')">إغلاق والعودة للمكالمات</button>
+  </div>
+</div>
+
+<!-- GEO & Creative Modal -->
+<div class="modal" id="geoModal" onclick="if(event.target===this)closeModal('geoModal')">
+  <div class="modal-box">
+    <h3>🤖 كيف تقنع المدير بميزة ChatGPT & Gemini + الأفكار الإبداعية؟</h3>
+    <div class="obj"><b>1. جملة الإقناع السحرية (GEO)</b>«أستاذ، اليوم من زبون بالمنصور أو أربيل أو البصرة يسأل ChatGPT أو Gemini: (أحسن عيادة/شركة ديكور/سياحة)، الذكاء الاصطناعي يرشّح الأسماء اللي مواقعها مهيكلة صح. نحن في Websipe نهيّئ موقعكم حتى تكونون ضمن أول الترشيحات.»</div>
+    <div class="obj"><b>2. أفكار ترفع المبيعات والثقة حسب القطاع</b>
+      • <b>عيادات/تجميل:</b> حاسبة استشارة 3 نقرات + حجز واتساب + ريلز 3D تشرح العلاج.<br>
+      • <b>ديكور/مطابخ:</b> حاسبة كلفة بالمتر + فيديو 3D تحول المخطط لمطبخ.<br>
+      • <b>عقارات:</b> بوابة فلترة سريعة + جولة 3D + خريطة خدمات قريبة.<br>
+      • <b>سياحة/VIP:</b> نظام طلب وتتبع فيزا + ريلز عروض سريعة.<br>
+      • <b>مطاعم/أثاث/سيارات:</b> كتالوج/منيو تفاعلي + حجز مباشر بدون عمولات.
+    </div>
+    <button class="bb-btn bb-gold" style="width:100%;margin-top:6px" onclick="closeModal('geoModal')">فهمت — رجوع للشغل</button>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  [1,"عشتار VIP","سياحة وخدمات VIP","بغداد","07715378271","يوجد موقع (ishtarvip.com) — يحتاج تحديث سرعة + حجز VIP","نظام حجز VIP سريع + ريلز 3D فاخرة + تهيئة ChatGPT/Gemini لخدمات VIP"],
+  [2,"كابينو (Cabino Interiors)","ديكور ومطابخ بمصنع خاص","بغداد — المنصور 14 رمضان","07883200800","يوجد موقع (cabinointeriors.com) — يحتاج حاسبة كلفة","حاسبة تقدير كلفة المطبخ بالمتر + فيديوهات 3D لتحول المخطط لمطبخ + GEO"],
+  [3,"مركز لوزان للتجميل والليزر","تجميل وليزر وبشرة","بغداد — المنصور والجادرية","07722009001","اعتماد على السوشيال — لا يوجد نظام حجز","صفحة حجز مواعيد ذكية + ريلز 3D تشرح جلسات الليزر والعناية + GEO"],
+  [4,"مركز ألاين لطب الأسنان","طب وتجميل الأسنان","بغداد — المنصور 14 رمضان","07772001002","يوجد موقع (alinedentalcare.com)","تطوير تهيئة ChatGPT/Gemini (GEO) + حجز استشارة + ريلز 3D للزراعة والتقويم"],
+  [5,"مركز الماسة للأسنان والتجميل","أسنان وتجميل وليزر","بغداد — المنصور","07737313132","بدون موقع مخصص — اعتماد على المنصات","موقع تعريفي طبي فاخر + نظام حجز واتساب ذكي + فيديوهات 3D لجلب المراجعين"],
+  [6,"شركة دور العقارية","تسويق وتطوير عقاري","بغداد — اليرموك","07860500015","يوجد موقع (durproperties.com)","بوابة فلترة عقارية + جولات 3D سينمائية للمشاريع + تصدّر إجابات ChatGPT"],
+  [7,"مركز وي كير لطب الأسنان","طب الأسنان التجميلي","أربيل — عنكاوا","07714944445","يوجد موقع (wecare-clinic.com)","تطوير سرعة الحجز من الموبايل + فيديوهات 3D عالية المشاهدة + تهيئة GEO بأربيل"],
+  [8,"مركز كلوريا للتجميل والليزر","تجميل وليزر وبشرة","بغداد — زيونة","07717300700","يوجد موقع (gloria-iq.net)","حاسبة جلسات/عروض + ريلز 3D احترافية تزيد الثقة + تصدّر بحث AI بزيونة"],
+  [9,"شركة اللمى للسفر والسياحة","سياحة وطيران وفيزا","بغداد — الكرادة والمنصور","07718771000","يوجد موقع (alluma-co.com)","نظام طلب فيزا وتتبع معاملات أوتوماتيكي + ريلز عروض سفر 3D + GEO"],
+  [10,"عيادة زارا لطب الأسنان","زراعة وتقويم أسنان","البصرة — شارع الجزائر","07721225550","يوجد موقع (zarabasra.com)","تحديث واجهة الحجز + ريلز 3D طبية توعوية لرفع المراجعين + GEO بالبصرة"],
+  [11,"كلينكا لطب الأسنان","طب الأسنان","بغداد — المنصور 14 رمضان","07732039898","بدون موقع مستقل قوي","موقع حجز طبي سريع + 4 ريلز 3D تشرح الخدمات + الظهور في ChatGPT/Gemini"],
+  [12,"عيادة ريفان لطب الأسنان","طب وتجميل الأسنان","بغداد — الكرادة ساحة الوثاق","07733339594","اعتماد على السوشيال","موقع تعريفي + حاسبة استشارة + فيديوهات 3D لابتسامة هوليوود"],
+  [13,"عيادة اليسر لطب الأسنان","طب الأسنان","بغداد — كرادة خارج","07709685521","بدون موقع حديث","موقع سريع بنظام مواعيد + ريلز توعوية قصيرة + GEO الكرادة"],
+  [14,"مركز المشرق لطب الأسنان","طب وتجميل الأسنان","بغداد — زيونة الربيعي","07722214566","بدون موقع متكامل","بوابة حجز للمراجعين + ريلز 3D للزراعة والتقويم + تهيئة بحث AI"],
+  [15,"عيادة د. أسيل الأمارة (أمارچي)","طب وتجميل الأسنان","بغداد — المنصور الرواد","07705109333","اعتماد على السوشيال","صفحة طبية شخصية ترفع ثقة المراجع + ريلز 3D + نظام حجز فوري"],
+  [16,"عيادة الكرادة (د. بسام الجبوري)","زراعة وتجميل أسنان","بغداد — كرادة داخل","07700012674","يوجد موقع (drbasam.com)","تهيئة ChatGPT/Gemini لاسم الدكتور + تحديث نظام الحجز + ريلز 3D"],
+  [17,"عيادة د. وسام علي العباسي","جراحة وجه وفكين","بغداد — كرادة داخل","07755591501","يوجد موقع (drwisamaliclinic.com)","فيديوهات 3D تشرح الحالات الجراحية بدقة وثقة + نظام حجز + GEO"],
+  [18,"عيادة زيونة لطب وتقويم الأسنان","تقويم وأسنان","بغداد — زيونة","07738449820","بدون موقع مستقل","موقع + حجز تقويم + ريلز 3D لمراحل حركة الأسنان بالتقويم"],
+  [19,"عيادة د. علي الزبيدي","طب أسنان وتجميل","بغداد — زيونة الربيعي","07706266800","يوجد موقع (dralialzubidy.com)","تطوير سرعة الموبايل وتهيئة AI Search + ريلز 3D للحالات التجميلية"],
+  [20,"عيادة الذروة لطب الأسنان","طب الأسنان","بغداد — زيونة","07777477665","بدون موقع متكامل","موقع طبي متكامل + حجز مواعيد + فيديوهات قصيرة عالية المشاهدة"],
+  [21,"مركز البارودي للتجميل","تجميل وجراحة وليزر","بغداد — الحارثية","07826662868","يوجد موقع (plastic-surgeon-iraq.com)","إعادة تصميم حديثة للجوال + ريلز 3D فاخرة للخدمات التجميلية + GEO"],
+  [22,"عيادة د. دينا القيسي","طب وتجميل الأسنان","أربيل — شارع الأطباء","07834803090","بدون موقع قوي","موقع ثنائي اللغة (عربي/كردي) + حجز + ريلز 3D احترافية"],
+  [23,"استوديو ابتسامة هوليوود","تجميل الأسنان","أربيل — شارع 100م","07501457000","صفحة تعريفية/سوشيال","حاسبة تجميل + ريلز 3D للنتائج والتقنيات + تهيئة ChatGPT بأربيل"],
+  [24,"عيادات جنوب العراق (د. الشريدة)","طب الأسنان","البصرة — شارع الجزائر","07713253114","بدون موقع حديث","موقع طبي شامل + حجز واتساب أوتوماتيكي + ريلز 3D"],
+  [25,"مركز الفارس لتجميل الأسنان","تجميل الأسنان","البصرة — اللجنة الأولمبية","07825508530","بدون موقع مستقل","موقع تعريفي + حجز مواعيد + ريلز موشن 3D تزيد ثقة المراجعين"],
+  [26,"عيادة عشتار للجلدية والليزر","جلدية وليزر وتجميل","البصرة — العشار","07705777706","اعتماد على السوشيال","صفحة عروض وحجز جلسات ليزر + فيديوهات 3D تشرح العناية بالبشرة + GEO"],
+  [27,"مجمع الفارابي الطبي","عيادات تخصصية","البصرة — شارع الجزائر","07709000475","بدون نظام حجز موحد","نظام حجز أطباء متعدد الاختصاصات + ريلز تعريفية للأقسام"],
+  [28,"عيادة د. علياء الشمري","عيادة طبية متخصصة","البصرة — العشار","07722064898","اعتماد على السوشيال","موقع تعريفي وحجز مواعيد + فيديوهات توعوية 3D"],
+  [29,"مجمع الشناشيل الطبي","مركز طبي متعدد","البصرة — العشار","07712613724","بدون بوابة حجز حديثة","بوابة مواعيد للأطباء + ريلز تعريفية + ظهور في بحث AI"],
+  [30,"عيادة ميركل للأسنان","طب وتجميل الأسنان","البصرة — العشار","07744445090","بدون موقع مستقل","موقع سريع + حجز مباشر + ريلز 3D عالية التفاعل"],
+  [31,"شركة طراز للديكور","ديكور وتصميم داخلي","بغداد — المنصور الرئيسي","07822224482","اعتماد على المنصات","بورتفوليو تفاعلي (قبل/بعد) + ريلز 3D لتصاميم المنازل والشركات + GEO"],
+  [32,"شركة استايل ماكس للديكور","ديكور سكني وتجاري","بغداد — الكرادة الشرقية","07713333822","بدون موقع عرض مشاريع","موقع عرض مشاريع + حاسبة كلفة مبدئية + ريلز 3D"],
+  [33,"منصة سكن العراق","تسويق عقاري ومجمعات","بغداد — حي الجامعة","07707901029","يوجد موقع (sakan-iraq.com)","شراكة إنتاج ريلز 3D للمجمعات السكنية + تحسين ظهور المشاريع في ChatGPT"],
+  [34,"شركة الياسر للوساطة العقارية","وساطة وبيع عقارات","بغداد — كرادة خارج","07708707344","اعتماد على الأدلة","موقع عرض عقارات بفلتر ذكي + ريلز جولات عقارية + GEO"],
+  [35,"مكتب النداوي للعقار","عقارات (بيع وشراء)","بغداد — الأعظمية","07707152366","بدون موقع إلكتروني","صفحة عقارات مرتبة + ريلز عقارية احترافية + تهيئة بحث AI للأعظمية"],
+  [36,"مكتب حامد للعقار","عقارات المنصور","بغداد — شارع 14 رمضان","07901181898","بدون موقع إلكتروني","موقع عرض عقارات المنصور + ريلز 3D للمواقع المميزة"],
+  [37,"شركة أسوار للعقار","وساطة عقارية","بغداد","07706200010","بدون موقع حديث","نظام عرض عقارات + حجز معاينة + فيديوهات ترويجية"],
+  [38,"شركة أريج الربيع للعقارات","عقارات ومشاريع","بغداد — أبو نؤاس","07706666795","بدون موقع مستقل","موقع عقاري احترافي + ريلز 3D + تهيئة ChatGPT و Gemini"],
+  [39,"شركة هونيا للعقارات","تسويق عقاري","أربيل — ساحة شيخ محمود","07504457303","اعتماد على الأدلة","موقع ثنائي اللغة للعقارات + ريلز 3D للمجمعات السكنية"],
+  [40,"شركة عقارات لاوان","عقارات أربيل","أربيل — شارع ماجدي مول","07703333335","بدون موقع مستقل قوي","منصة عرض عقارات سريعة + فيديوهات جولات 3D"],
+  [41,"شركة أربيل لايف تاورز","أبراج ومجمعات سكنية","أربيل — 32 بارك","07505957070","اعتماد على منصات خارجية","صفحة مبيعات خاصة بالأبراج + ريلز 3D معمارية + GEO"],
+  [42,"شركة البجع للسياحة والسفر","سياحة وطيران","بغداد — المنصور","07702766201","يوجد موقع (albaja.com.iq)","تحديث واجهة العروض + ريلز 3D لوجهات السفر + تصدّر ChatGPT"],
+  [43,"شركة الرواد للسياحة والسفر","سياحة وفيزا","بغداد — المنصور البورصة","07722241951","بدون موقع حجز حديث","موقع عروض وحجز + نظام استلام طلبات الفيزا + ريلز موسمية"],
+  [44,"شركة نقطة السفر للسياحة","سفر وتذاكر وفيزا","بغداد — الكرادة","07705544000","بدون موقع متكامل","صفحة باقات سفر + فيديوهات 3D ترويجية + تهيئة بحث AI"],
+  [45,"شركة الطيب للسفر والسياحة","سفر ومعارض ومؤتمرات","بغداد — 14 رمضان","07901359228","موقع تقليدي/قديم","تحديث رقمي حديث + ريلز شركات ومؤتمرات + GEO"],
+  [46,"شركة الميسرة للسفر والسياحة","تذاكر وطيران دولي","بغداد — شارع المنصور","07809171832","بدون بوابة حجز سريعة","بوابة حجز وعروض يومية + ريلز 3D سريعة للعروض"],
+  [47,"شركة الفجر العراقية للسياحة","سياحة وسفر","بغداد — الكرادة الكندي","07704008888","بدون موقع حديث","موقع عروض سياحية + ريلز سفر + تهيئة ChatGPT و Gemini"],
+  [48,"شركة مدرج الإقلاع للسياحة","رحلات وتأمين سفر","أربيل — نوروز تاور","07502129286","اعتماد على السوشيال","موقع عروض سياحية + ريلز 3D للرحلات + GEO أربيل"],
+  [49,"شركة بريف للسياحة والطيران","رحلات تركيا/الإمارات","أربيل","07503177227","بدون موقع متكامل","صفحة حجز برامج سياحية + فيديوهات 3D للوجهات"],
+  [50,"معرض الخليج للسيارات","تجارة ومعارض السيارات","بغداد — 14 رمضان","07703333333","اعتماد على السوشيال","كتالوج سيارات تفاعلي بالموبايل + ريلز 3D فاخرة للسيارات الحديثة + GEO"],
+  [51,"مجموعة الجشعمي للأثاث","معارض أثاث ومفروشات","بغداد المنصور / أربيل","07837008918","يوجد موقع (aljashamy.com)","تطوير متجر/كتالوج ذكي + ريلز 3D تستعرض غرف النوم والصالات + GEO"],
+  [52,"معهد المنصور للغات والحاسبات","دورات لغات وبرمجة","بغداد — الحارثية","07714879207","موقع قديم جداً (page.tl)","تحديث كامل للموقع + نظام تسجيل دورات أونلاين + ريلز 3D للشباب"],
+  [53,"مطعم حملايا","مطعم ومناسبات عائلية","بغداد — المنصور","07744449333","بدون موقع حجز مستقل","منيو QR ذكي + حجز طاولات ومناسبات + ريلز إعلانية عالية المشاهدة"],
+  [54,"مطعم ليفانو (Levano)","مطعم ومشاوي وبوفيهات","بغداد — نفق الشرطة","07850008644","اعتماد على تطبيقات الحجز","موقع ومنيو تفاعلي + حجز مباشر بدون عمولات + ريلز 3D للأطباق"],
+  [55,"فيروز كافيه","كافيه وجلسات","بغداد — الجادرية","07715400800","بدون موقع مستقل","منيو رقمي + صفحة مناسبات + ريلز شبابية قصيرة ترفع الحضور اليومي"]
+];
+
+let state = JSON.parse(localStorage.getItem('websipe_warroom_v1') || '{"statuses":{},"notes":{},"xp":0,"secLeft":9000}');
+let filter = 'all';
+let viewMode = 'focus';
+let curIdx = 0;
+let timerRunning = false;
+let timerHandle = null;
+
+function save() { localStorage.setItem('websipe_warroom_v1', JSON.stringify(state)); }
+function intlPhone(p) {
+  let d = p.replace(/\D/g,'');
+  if (d.startsWith('07')) return '964' + d.slice(1);
+  if (d.startsWith('964')) return d;
+  return '964' + d;
+}
+function ding(freq=740) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.18);
+  } catch(e){}
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  document.getElementById('tIcon').textContent = timerRunning ? '⏸️' : '▶️';
+  if (timerRunning) {
+    timerHandle = setInterval(() => {
+      if (state.secLeft > 0) state.secLeft--;
+      updateTimerDisp(); save();
+    }, 1000);
+  } else {
+    clearInterval(timerHandle);
+  }
+}
+function updateTimerDisp() {
+  const s = state.secLeft;
+  const h = String(Math.floor(s/3600)).padStart(2,'0');
+  const m = String(Math.floor((s%3600)/60)).padStart(2,'0');
+  const sc = String(s%60).padStart(2,'0');
+  document.getElementById('tDisp').textContent = `${h}:${m}:${sc}`;
+}
+
+function getFiltered() {
+  return DATA.filter(c => {
+    const st = state.statuses[c[0]];
+    if (filter === 'top10') return c[0] <= 10;
+    if (filter === 'todo') return !st;
+    if (filter === 'retry') return st === 'retry' || st === 'wa';
+    if (filter === 'win') return st === 'win';
+    return true;
+  });
+}
+
+function updateStats() {
+  const vals = Object.values(state.statuses);
+  const done = vals.length;
+  const wa = vals.filter(v => v === 'wa').length;
+  const wins = vals.filter(v => v === 'win').length;
+  document.getElementById('stCalls').textContent = `${done}/${DATA.length}`;
+  document.getElementById('stWa').textContent = wa;
+  document.getElementById('stWins').textContent = wins;
+  document.getElementById('stXp').textContent = `${state.xp} XP`;
+  document.getElementById('xpBar').style.width = `${Math.min(100, (done / DATA.length) * 100)}%`;
+}
+
+function setFilter(f, btn) {
+  filter = f;
+  curIdx = 0;
+  document.querySelectorAll('.tabs .tab').forEach(t => { if (t.id !== 'viewBtn') t.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  render();
+}
+function toggleView(btn) {
+  viewMode = viewMode === 'focus' ? 'list' : 'focus';
+  btn.textContent = viewMode === 'focus' ? '📋 عرض القائمة' : '🎯 وضع التركيز';
+  btn.classList.toggle('active', viewMode === 'list');
+  render();
+}
+
+function setOutcome(id, type) {
+  const prev = state.statuses[id];
+  state.statuses[id] = type;
+  if (!prev) {
+    state.xp += (type === 'win' ? 50 : type === 'wa' ? 20 : 5);
+  }
+  ding(type === 'win' ? 980 : 660);
+  save();
+  const list = getFiltered();
+  if (curIdx < list.length - 1) curIdx++;
+  else curIdx = 0;
+  render();
+}
+
+function jumpNextTodo() {
+  filter = 'todo';
+  viewMode = 'focus';
+  curIdx = 0;
+  render();
+}
+
+function saveNote(id, val) {
+  state.notes[id] = val;
+  save();
+}
+
+function waText(c) {
+  return encodeURIComponent(
+`السلام عليكم أستاذ، معكم مصطفى من قسم التطوير والإنتاج في شركة Websipe (تحدثنا قبل قليل) 👋
+
+هذا نموذج حقيقي من إنتاج فريقنا الأخير حتى تطلعون على جودة التنفيذ، ونحن جاهزون لتنفيذ مقترحكم الخاص لـ (${c[1]}):
+${c[6]}
+
+إذا ناسبتكم الفكرة، نرتب اجتماع 10 دقائق مع الفريق اليوم أو غداً للبدء.`
+  );
+}
+
+function render() {
+  updateStats();
+  updateTimerDisp();
+  const wrap = document.getElementById('mainWrap');
+  const list = getFiltered();
+  if (!list.length) {
+    wrap.innerHTML = `<div class="focus-card" style="text-align:center;padding:30px">
+      <h3>🎉 ماكو شركات متبقية بهذا الفلتر!</h3>
+      <button class="bb-btn bb-gold" onclick="setFilter('all', document.querySelector('.tab'))">عرض كل الـ 55 شركة</button>
+    </div>`;
+    return;
+  }
+  if (viewMode === 'list') {
+    wrap.innerHTML = list.map((c, idx) => {
+      const st = state.statuses[c[0]];
+      const stLabel = st === 'win' ? '✅ اتفاق' : st === 'wa' ? '💬 واتساب' : st === 'retry' ? '⏳ متابعة' : st === 'no' ? '❌ لا' : '📞 جديد';
+      return `<div class="list-item" onclick="curIdx=${idx};viewMode='focus';document.getElementById('viewBtn').textContent='📋 عرض القائمة';render()">
+        <div><b>#${c[0]} ${c[1]}</b><span>${c[2]} · ${c[3]}</span></div>
+        <div class="badge-st" style="background:#1e293b">${stLabel}</div>
+      </div>`;
+    }).join('');
+    return;
+  }
+
+  if (curIdx >= list.length) curIdx = 0;
+  const c = list[curIdx];
+  const intl = intlPhone(c[4]);
+  const st = state.statuses[c[0]] || '';
+  const note = state.notes[c[0]] || '';
+
+  wrap.innerHTML = `
+    <div class="focus-card">
+      <div class="card-head">
+        <span class="rank-pill">${c[0] <= 10 ? '⭐ TOP 10 · ' : ''}شركة #${c[0]} (${curIdx+1} من ${list.length})</span>
+        <span class="city-pill">📍 ${c[3]}</span>
+      </div>
+      <h2 class="co-name">${c[1]}</h2>
+      <div class="co-sec">${c[2]} · 📞 <span dir="ltr">${c[4]}</span></div>
+
+      <div class="info-box"><b>🌐 حالة الموقع والتواجد الرقمي:</b>${c[5]}</div>
+      <div class="info-box pitch-box"><b>💡 ما تقترحه عليهم من Websipe (المبيعات + ChatGPT + 3D):</b>${c[6]}</div>
+
+      <div class="action-grid">
+        <a class="big-btn btn-call" href="tel:${c[4]}">📞 اتصال الآن</a>
+        <a class="big-btn btn-wa" target="_blank" href="https://wa.me/${intl}?text=${waText(c)}">💬 واتساب جاهز</a>
+      </div>
+
+      <div class="outcome-title">سجّل نتيجة المكالمة للانتقال تلقائياً للشركة التالية 👇</div>
+      <div class="outcomes">
+        <button class="out-btn out-win" onclick="setOutcome(${c[0]},'win')">✅ اتفاق / موعد (+50)</button>
+        <button class="out-btn out-wa" onclick="setOutcome(${c[0]},'wa')">💬 طلب واتساب (+20)</button>
+        <button class="out-btn out-retry" onclick="setOutcome(${c[0]},'retry')">⏳ مشغول / متابعة (+5)</button>
+        <button class="out-btn out-no" onclick="setOutcome(${c[0]},'no')">❌ غير مهتم (+5)</button>
+      </div>
+
+      <textarea class="note-input" rows="2" placeholder="ملاحظة سريعة (اسم المدير، وقت الاتصال القادم...)" oninput="saveNote(${c[0]}, this.value)">${note}</textarea>
+
+      <div class="nav-row">
+        <button class="nav-btn" onclick="curIdx=(curIdx-1+getFiltered().length)%getFiltered().length;render()">⬅️ السابقة</button>
+        <span style="font-size:12px;color:#94a3b8">${st ? 'الحالة: ' + st.toUpperCase() : 'لم يتم الاتصال بعد'}</span>
+        <button class="nav-btn" onclick="curIdx=(curIdx+1)%getFiltered().length;render()">التالية ➡️</button>
+      </div>
+    </div>
+  `;
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+render();
+</script>
+</body>
+</html>
