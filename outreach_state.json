@@ -139,7 +139,21 @@
     "primemed.om",
     "gcc-cargo.com",
     "harmonymc.ae",
-    "kingscollegehospitaldubai.com"
+    "kingscollegehospitaldubai.com",
+    "highfastdubai.com",
+    "halandelivery.ae",
+    "trustlogfzco.com",
+    "blueoceanacademy.com",
+    "reportagegroup.com",
+    "bayut.com",
+    "al-akaria.com",
+    "fayunited.com.sa",
+    "main-properties.com",
+    "view.sa",
+    "darwishunited.com",
+    "flymi.com",
+    "victoria-travels.com",
+    "adriaticatravel.com"
   ],
   "sent_emails": [
     {
@@ -519,6 +533,72 @@
       "email": "info@gcc-cargo.com",
       "domain": "gcc-cargo.com",
       "sent_at": "2026-12-24T14:31:58.880301+00:00"
+    },
+    {
+      "company": "High Fast Logistics Services",
+      "email": "highfastdubai@gmail.com",
+      "domain": "highfastdubai.com",
+      "sent_at": "2026-12-25T14:25:08.511795+00:00"
+    },
+    {
+      "company": "أفضل شركات الخدمات اللوجستية في دبي",
+      "email": "marketing.halandelivery@gmail.com",
+      "domain": "halandelivery.ae",
+      "sent_at": "2026-12-25T14:25:21.319705+00:00"
+    },
+    {
+      "company": "ترست لوجستك ش.م.ح",
+      "email": "admin@trustlogfzco.com",
+      "domain": "trustlogfzco.com",
+      "sent_at": "2026-12-25T14:25:33.564399+00:00"
+    },
+    {
+      "company": "Blue Ocean Academy",
+      "email": "info@blueoceanacademy.com",
+      "domain": "blueoceanacademy.com",
+      "sent_at": "2026-12-25T14:25:46.540235+00:00"
+    },
+    {
+      "company": "شركات العقارات في الرياض",
+      "email": "info@reportageuae.com",
+      "domain": "reportagegroup.com",
+      "sent_at": "2026-12-25T14:26:05.212542+00:00"
+    },
+    {
+      "company": "Fay Properties",
+      "email": "info@fayunited.com",
+      "domain": "fayunited.com.sa",
+      "sent_at": "2026-12-25T14:26:22.219828+00:00"
+    },
+    {
+      "company": "شركة الممتلكات الرئيسية",
+      "email": "info@main-properties.com",
+      "domain": "main-properties.com",
+      "sent_at": "2026-12-25T14:26:34.647107+00:00"
+    },
+    {
+      "company": "السفر والسياحة",
+      "email": "arayan@flyrayan.com",
+      "domain": "darwishunited.com",
+      "sent_at": "2026-12-25T14:26:56.087928+00:00"
+    },
+    {
+      "company": "افضل مكتب سفريات في قطر",
+      "email": "info@flymi.com",
+      "domain": "flymi.com",
+      "sent_at": "2026-12-25T14:27:21.160313+00:00"
+    },
+    {
+      "company": "مكتب سفر في قطر",
+      "email": "wecare@victoria-travels.com",
+      "domain": "victoria-travels.com",
+      "sent_at": "2026-12-25T14:27:33.189889+00:00"
+    },
+    {
+      "company": "أدرياتيكا للسفر والسياحة",
+      "email": "info@adriaticatravel.com",
+      "domain": "adriaticatravel.com",
+      "sent_at": "2026-12-25T14:27:45.634349+00:00"
     }
   ],
   "ig_queue": [
@@ -2131,6 +2211,167 @@
       "website": "",
       "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إنتاج فيديو موشن جرافيك يوضح خدماتكم الطبية سيعزز الثقة ويجذب عملاء جدد. https://wa.me/9647738901404",
       "added_at": "2026-12-24T14:32:23.248609+00:00"
+    },
+    {
+      "handle": "highfastdubai",
+      "company": "High Fast Logistics Services",
+      "website": "https://highfastdubai.com/",
+      "pitch": "Websipe وكالة رقمية متخصصة في بناء مواقع وتطبيقات عالية الأداء مع أتمتة ذكية لتسريع عملياتكم اللوجستية.",
+      "added_at": "2026-12-25T14:25:08.511795+00:00"
+    },
+    {
+      "handle": "halandelivery.ae",
+      "company": "أفضل شركات الخدمات اللوجستية في دبي",
+      "website": "https://halandelivery.ae/ar/blog/%D8%A7%D9%81%D8%B6%D9%84-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D8%A8%D9%8A/",
+      "pitch": "نحو تجربة لوجستية رقمية متكاملة مع Websipe",
+      "added_at": "2026-12-25T14:25:21.319705+00:00"
+    },
+    {
+      "handle": "trust.logisticfzco",
+      "company": "ترست لوجستك ش.م.ح",
+      "website": "https://www.trustlogfzco.com/ar",
+      "pitch": "Websipe وكالة رقمية متخصصة في تطوير المواقع وتطبيقات الأعمال، نوظّف أحدث التقنيات لتسريع نمو عملائنا وتحسين تجربة المستخدم.",
+      "added_at": "2026-12-25T14:25:33.564399+00:00"
+    },
+    {
+      "handle": "blueoceandubai",
+      "company": "Blue Ocean Academy",
+      "website": "https://www.blueoceanacademy.com/ar/logistics-training-in-dubai/?srsltid=AY6E960yi2c7j7rfrPRirDxXtSbJ_8tRZZyBALbyuU9lHx9cqegukHxo",
+      "pitch": "Websipe: وكالة رقمية متكاملة تُحوّل حضوركم الإلكتروني إلى تجربة متميزة وتزيد من عائد الاستثمار.",
+      "added_at": "2026-12-25T14:25:46.540235+00:00"
+    },
+    {
+      "handle": "reportage.saudi",
+      "company": "شركات العقارات في الرياض",
+      "website": "https://reportagegroup.com/ksa/ar/blog/top-real-estate-companies-in-riyadh/",
+      "pitch": "Websipe تقدم حلول ويب متكاملة لتسريع نمو الشركات العقارية عبر أتمتة العمليات وتحسين تجربة المستخدم.",
+      "added_at": "2026-12-25T14:26:05.212542+00:00"
+    },
+    {
+      "handle": "fayproperties",
+      "company": "Fay Properties",
+      "website": "https://fayunited.com.sa/",
+      "pitch": "Websipe هي وكالة رقمية متخصصة في تطوير المواقع وتطبيقات الأعمال مع تركيز على تحسين الأداء وتوفير حلول أتمتة مبتكرة.",
+      "added_at": "2026-12-25T14:26:22.219828+00:00"
+    },
+    {
+      "handle": "millennium_travel",
+      "company": "افضل مكتب سفريات في قطر",
+      "website": "https://flymi.com/ar/",
+      "pitch": "تحسين حضوركم الرقمي وزيادة حجوزاتكم عبر موقع سريع وآمن.",
+      "added_at": "2026-12-25T14:27:21.160313+00:00"
+    },
+    {
+      "handle": "adriatica_travel",
+      "company": "أدرياتيكا للسفر والسياحة",
+      "website": "https://adriaticatravel.com/",
+      "pitch": "Websipe هي وكالة رقمية متخصصة في تطوير مواقع وتطبيقات حديثة، ندمج الأتمتة وتحسين تجربة المستخدم لرفع كفاءة الأعمال.",
+      "added_at": "2026-12-25T14:27:45.634349+00:00"
+    },
+    {
+      "handle": "melodictechhouse",
+      "company": "Melodic Tech House",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. يمكن لموقع إلكتروني حديث يضم معرضًا تفاعليًا لأعمالكم الموسيقية أن يجذب جمهورًا أوسع ويزيد الحجوزات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mibrahim.microtech",
+      "company": "M. Ibrahim Microtech",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقعًا احترافيًا يعرض خدماتكم التقنية بواجهة تفاعلية سيساعدكم على تحويل الزوار إلى عملاء محتملين بسرعة. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "michael__salon",
+      "company": "Michael Salon",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. نظام حجز إلكتروني متكامل على موقعكم سيسهل على العملاء حجز المواعيد ويزيد نسبة الزيارة الفعلية. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "milano_alkhaleej_decors.2030",
+      "company": "Milano Al Khaleej Decors 2030",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. معرضًا ثلاثي الأبعاد للديكور على موقعكم سيمنح العملاء تجربة افتراضية تُظهر جودة تصاميمكم وتزيد الطلبات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "minamisakmarketing",
+      "company": "Minamisak Marketing",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. صفحة هبوط مخصصة لحملاتكم الإعلانية ستحقق تحويلات أعلى وتجمع بيانات العملاء بسهولة. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mj_88_design",
+      "company": "MJ 88 Design",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. عرضًا موشن‑جرافيك لأبرز أعمالكم سيعطي انطباعًا بصريًا قويًا ويجذب عملاء جدد. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mohamadjamallll0",
+      "company": "Mohamad Jamal",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقعًا بسيطًا وسريعًا يضم معرضًا لأعمالكم سيساعد في بناء ثقة العملاء وزيادة المبيعات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mohamed_harfosh_designs",
+      "company": "Mohamed Harfosh Designs",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. فيديو موشن‑جرافيك يبرز تفاصيل تصاميمكم سيجذب انتباه المتابعين ويحولهم إلى عملاء. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mohammad_mallis",
+      "company": "Mohammad Mallis",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقعًا احترافيًا يضم مدونة تقنية سيوفر محتوى قيمًا يجلب زيارات عضوية مستهدفة. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mohammed_beauty",
+      "company": "Mohammed Beauty",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. صفحة حجز إلكترونية مع معرض صور قبل وبعد ستزيد من ثقة العملاء وتدفعهم لتجربة خدماتكم. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mohammed_pharmacy.1",
+      "company": "Mohammed Pharmacy",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. إضافة متجر إلكتروني يتيح طلب الأدوية عبر الإنترنت سيزيد من مبيعاتكم ويوسع قاعدة العملاء. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mohammed_store",
+      "company": "Mohammed Store",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقع تجارة إلكترونية متكامل مع نظام دفع سهل سيعزز تجربة الشراء ويزيد من حجم المبيعات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mohmmed_mallah_1658",
+      "company": "Mohmmed Mallah",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. موقعًا يضم سيرة ذاتية مهنية وعرضًا لمشاريعكم سيجذب فرص عمل جديدة بسرعة. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mokaied4tech",
+      "company": "Mokaied 4 Tech",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. واجهة موقع حديث تُظهر حلولكم التقنية بطرق تفاعلية ستزيد من استفسارات العملاء المحتملين. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "mora_automotive_care__luxury",
+      "company": "Mora Automotive Care Luxury",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. معرض فيديو موشن‑جرافيك يبرز خدمات الصيانة الفاخرة سيجذب مالكي السيارات الفاخرة ويزيد الحجوزات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-25T14:27:58.571893+00:00"
     }
   ],
   "wa_queue": [
@@ -2420,8 +2661,43 @@
       "website": "https://gcc-cargo.com/ar/",
       "pitch": "نقدم حلول ويب متكاملة تعزز حضوركم الرقمي وتزيد كفاءة عملياتكم اللوجستية.",
       "added_at": "2026-12-24T14:31:58.880301+00:00"
+    },
+    {
+      "phone": "971503826417",
+      "company": "High Fast Logistics Services",
+      "website": "https://highfastdubai.com/",
+      "pitch": "Websipe وكالة رقمية متخصصة في بناء مواقع وتطبيقات عالية الأداء مع أتمتة ذكية لتسريع عملياتكم اللوجستية.",
+      "added_at": "2026-12-25T14:25:08.511795+00:00"
+    },
+    {
+      "phone": "971544305022",
+      "company": "أفضل شركات الخدمات اللوجستية في دبي",
+      "website": "https://halandelivery.ae/ar/blog/%D8%A7%D9%81%D8%B6%D9%84-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D8%A8%D9%8A/",
+      "pitch": "نحو تجربة لوجستية رقمية متكاملة مع Websipe",
+      "added_at": "2026-12-25T14:25:21.319705+00:00"
+    },
+    {
+      "phone": "971561037628",
+      "company": "ترست لوجستك ش.م.ح",
+      "website": "https://www.trustlogfzco.com/ar",
+      "pitch": "Websipe وكالة رقمية متخصصة في تطوير المواقع وتطبيقات الأعمال، نوظّف أحدث التقنيات لتسريع نمو عملائنا وتحسين تجربة المستخدم.",
+      "added_at": "2026-12-25T14:25:33.564399+00:00"
+    },
+    {
+      "phone": "971521769265",
+      "company": "Blue Ocean Academy",
+      "website": "https://www.blueoceanacademy.com/ar/logistics-training-in-dubai/?srsltid=AY6E960yi2c7j7rfrPRirDxXtSbJ_8tRZZyBALbyuU9lHx9cqegukHxo",
+      "pitch": "Websipe: وكالة رقمية متكاملة تُحوّل حضوركم الإلكتروني إلى تجربة متميزة وتزيد من عائد الاستثمار.",
+      "added_at": "2026-12-25T14:25:46.540235+00:00"
+    },
+    {
+      "phone": "966565522990",
+      "company": "شركات العقارات في الرياض",
+      "website": "https://reportagegroup.com/ksa/ar/blog/top-real-estate-companies-in-riyadh/",
+      "pitch": "Websipe تقدم حلول ويب متكاملة لتسريع نمو الشركات العقارية عبر أتمتة العمليات وتحسين تجربة المستخدم.",
+      "added_at": "2026-12-25T14:26:05.212542+00:00"
     }
   ],
-  "last_run": "2026-12-24 14:32 UTC",
-  "last_summary": "فُحصت 6 | إيميلات 2 | انستا +17 | واتساب +1"
+  "last_run": "2026-12-25 14:27 UTC",
+  "last_summary": "فُحصت 14 | إيميلات 11 | انستا +23 | واتساب +5"
 }
