@@ -153,7 +153,14 @@
     "darwishunited.com",
     "flymi.com",
     "victoria-travels.com",
-    "adriaticatravel.com"
+    "adriaticatravel.com",
+    "hsdc.ae",
+    "bluepages.com.sa",
+    "alhodaithi.com",
+    "riyadh.dev",
+    "q8-design.com",
+    "eatapp.co",
+    "guide.michelin.com"
   ],
   "sent_emails": [
     {
@@ -599,6 +606,30 @@
       "email": "info@adriaticatravel.com",
       "domain": "adriaticatravel.com",
       "sent_at": "2026-12-25T14:27:45.634349+00:00"
+    },
+    {
+      "company": "Real estate and property management in Riyadh",
+      "email": "info@expert-sa.com",
+      "domain": "bluepages.com.sa",
+      "sent_at": "2026-12-26T13:53:46.903550+00:00"
+    },
+    {
+      "company": "العقارات الصناعية في الرياض",
+      "email": "info@alhodaithi.com",
+      "domain": "alhodaithi.com",
+      "sent_at": "2026-12-26T13:54:08.113031+00:00"
+    },
+    {
+      "company": "تصميم داخلي في الكويت",
+      "email": "info@q8-design.com",
+      "domain": "q8-design.com",
+      "sent_at": "2026-12-26T13:54:29.223142+00:00"
+    },
+    {
+      "company": "أفضل المطاعم في أبوظبي",
+      "email": "info@eatapp.co",
+      "domain": "eatapp.co",
+      "sent_at": "2026-12-26T13:54:45.000107+00:00"
     }
   ],
   "ig_queue": [
@@ -2372,6 +2403,132 @@
       "website": "",
       "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. معرض فيديو موشن‑جرافيك يبرز خدمات الصيانة الفاخرة سيجذب مالكي السيارات الفاخرة ويزيد الحجوزات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
       "added_at": "2026-12-25T14:27:58.571893+00:00"
+    },
+    {
+      "handle": "harleystreetmedicalcentre",
+      "company": "أفضل عيادة أسنان في أبوظبي",
+      "website": "https://www.hsdc.ae/ar/",
+      "pitch": "Websipe هي وكالة رقمية متخصصة في تطوير المواقع وتطبيقات الأعمال، ندمج أحدث التقنيات لتسريع النمو وتحسين تجربة المستخدم.",
+      "added_at": "2026-12-26T13:53:43.587649+00:00"
+    },
+    {
+      "handle": "alhodaithi",
+      "company": "العقارات الصناعية في الرياض",
+      "website": "https://alhodaithi.com/ar/",
+      "pitch": "Websipe تُقدّم حلولًا رقمية متكاملة لتسريع وتحديث المواقع وتطبيقات الأعمال، مع تركيز على تحسين الأداء وتجربة المستخدم.",
+      "added_at": "2026-12-26T13:54:08.113031+00:00"
+    },
+    {
+      "handle": "eatapp",
+      "company": "أفضل المطاعم في أبوظبي",
+      "website": "https://eatapp.co/ar/abu-dhabi/restaurants",
+      "pitch": "نُحسّن تجربة المستخدم وزيادة التحويلات عبر تحسين الفلاتر وتكامل حجز ذكي.",
+      "added_at": "2026-12-26T13:54:45.000107+00:00"
+    },
+    {
+      "handle": "mouradshop85",
+      "company": "Mourad Shop",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. من خلال موقع إلكتروني عصري يبرز منتجاتكم بصور عالية الجودة وتكامل مع وسائل التواصل، ستزيدون عدد الزوار وتحويلاتهم إلى عملاء. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "mr.store.3",
+      "company": "Mr Store",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع تجارة إلكترونية متجاوب مع عرض فيديو ترويجي سريع سيساعدكم على جذب عملاء جدد وزيادة المبيعات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "mt__salon",
+      "company": "MT Salon",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. تصميم موقع حجز مواعيد إلكتروني مع فيديو موشن جرافيك يوضح خدمات الصالون سيزيد حجز العملاء ويعزز سمعتكم. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "my.coffee_7",
+      "company": "My Coffee",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني يضم قائمة منتجاتكم مع فيديو قصير يبرز عملية إعداد القهوة سيجذب عشاق القهوة ويزيد المبيعات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "my.twenty_store",
+      "company": "My Twenty Store",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. إنشاء متجر إلكتروني مع عرض موشن جرافيك للمنتجات سيسمح للمتسوقين بالتفاعل مع عروضكم وزيادة التحويلات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "nabd_tech_yemen",
+      "company": "Nabd Tech Yemen",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع تقني حديث يضم عرض فيديو موشن يوضح حلولكم التقنية سيعزز ثقة العملاء ويجلب مشاريع جديدة. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "noura.lumina.spark",
+      "company": "Noura Lumina Spark",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني أنيق مع ريل موشن جرافيك يبرز منتجاتكم الإضاءة سيزيد الوعي بالعلامة ويجذب متسوقين جدد. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "nukhba.design_",
+      "company": "Nukhba Design",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. عرض موشن جرافيك يوضح مشاريعكم التصميمية على موقع حديث سيعطي العملاء فكرة واضحة ويزيد طلبات الخدمات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "omar.mallaahmmed",
+      "company": "Omar Mallaahmmed",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. بناء موقع شخصي مع فيديو موشن يسلط الضوء على خبراتكم سيعزز حضوركم الرقمي ويجلب فرص عمل جديدة. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "omar_estate",
+      "company": "Omar Estate",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع عقاري حديث مع جولة فيديو موشن للممتلكات سيزيد عدد الزيارات ويحول المتابعين إلى مشترين. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "oro_clinic",
+      "company": "Oro Clinic",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع إلكتروني يضم حجز مواعيد وفيديو موشن يوضح خدمات العيادة سيعزز ثقة المرضى ويزيد عدد الحجوزات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "osan_group_",
+      "company": "Osan Group",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. إنشاء موقع مؤسسي مع ريل موشن يوضح مشاريعكم سيقوي صورة العلامة ويجذب عملاء مؤسساتيين جدد. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "ousikin_brand",
+      "company": "Ousikin Brand",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع تجاري مع فيديو موشن يبرز منتجاتكم سيزيد الوعي بالعلامة ويساعد على رفع المبيعات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "oussama__tech13",
+      "company": "Oussama Tech",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. موقع تقني مع عرض موشن يوضح حلولكم سيجذب عملاء جدد ويعزز فرص التعاون. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "pand.ashop09000",
+      "company": "Pand Ashop",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. متجر إلكتروني حديث مع ريل موشن يبرز تشكيلة منتجاتكم سيزيد عدد الزيارات ويحولها إلى مبيعات. للتواصل https://wa.me/9647738901404",
+      "added_at": "2026-12-26T13:54:57.244617+00:00"
     }
   ],
   "wa_queue": [
@@ -2696,8 +2853,22 @@
       "website": "https://reportagegroup.com/ksa/ar/blog/top-real-estate-companies-in-riyadh/",
       "pitch": "Websipe تقدم حلول ويب متكاملة لتسريع نمو الشركات العقارية عبر أتمتة العمليات وتحسين تجربة المستخدم.",
       "added_at": "2026-12-25T14:26:05.212542+00:00"
+    },
+    {
+      "phone": "966550427676",
+      "company": "Real estate and property management in Riyadh",
+      "website": "https://bluepages.com.sa/en/riyadh/%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D9%88%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%85%D9%84%D8%A7%D9%83",
+      "pitch": "نقدّم ترقية أتمتة بقيمة 1000 دولار لموقعكم مجاناً مقابل عرض المشروع في محفظتنا، لتعزيز تجربة العملاء وزيادة التحويلات.",
+      "added_at": "2026-12-26T13:53:46.903550+00:00"
+    },
+    {
+      "phone": "966505335520",
+      "company": "العقارات الصناعية في الرياض",
+      "website": "https://alhodaithi.com/ar/",
+      "pitch": "Websipe تُقدّم حلولًا رقمية متكاملة لتسريع وتحديث المواقع وتطبيقات الأعمال، مع تركيز على تحسين الأداء وتجربة المستخدم.",
+      "added_at": "2026-12-26T13:54:08.113031+00:00"
     }
   ],
-  "last_run": "2026-12-25 14:27 UTC",
-  "last_summary": "فُحصت 14 | إيميلات 11 | انستا +23 | واتساب +5"
+  "last_run": "2026-12-26 13:54 UTC",
+  "last_summary": "فُحصت 7 | إيميلات 4 | انستا +18 | واتساب +2"
 }
