@@ -160,7 +160,12 @@
     "riyadh.dev",
     "q8-design.com",
     "eatapp.co",
-    "guide.michelin.com"
+    "guide.michelin.com",
+    "dohatravelandtourism.com",
+    "qatartourism.com",
+    "starssmile.com",
+    "tebcan.com",
+    "tabibgroup.net"
   ],
   "sent_emails": [
     {
@@ -630,6 +635,24 @@
       "email": "info@eatapp.co",
       "domain": "eatapp.co",
       "sent_at": "2026-12-26T13:54:45.000107+00:00"
+    },
+    {
+      "company": "Doha Travel and Tourism",
+      "email": "info@dohatravelandtourism.com",
+      "domain": "dohatravelandtourism.com",
+      "sent_at": "2026-12-27T14:07:04.191531+00:00"
+    },
+    {
+      "company": "تواصل معنا",
+      "email": "contact@visitqatar.qa",
+      "domain": "qatartourism.com",
+      "sent_at": "2026-12-27T14:07:17.334404+00:00"
+    },
+    {
+      "company": "أفضل عيادة جلدية وتجميل بجدة",
+      "email": "info@starssmiledc.com",
+      "domain": "starssmile.com",
+      "sent_at": "2026-12-27T14:07:34.162963+00:00"
     }
   ],
   "ig_queue": [
@@ -2529,6 +2552,118 @@
       "website": "",
       "pitch": "نلاحظ أنكم تتابعون @websipe.iq. متجر إلكتروني حديث مع ريل موشن يبرز تشكيلة منتجاتكم سيزيد عدد الزيارات ويحولها إلى مبيعات. للتواصل https://wa.me/9647738901404",
       "added_at": "2026-12-26T13:54:57.244617+00:00"
+    },
+    {
+      "handle": "starssmileDC",
+      "company": "أفضل عيادة جلدية وتجميل بجدة",
+      "website": "https://www.starssmile.com/services/lyzar",
+      "pitch": "نقدم ترقية مجانية بقيمة 1000 دولار لموقعكم تشمل تحسين السرعة وإضافة أتمتة، مقابل إبراز المشروع في محفظتنا.",
+      "added_at": "2026-12-27T14:07:34.162963+00:00"
+    },
+    {
+      "handle": "photos_technology",
+      "company": "Photos Technology",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. اقتراحنا هو إنشاء موقع إلكتروني حديث يضم معرضًا تفاعليًا لصور منتجاتكم، ما سيزيد من تفاعل العملاء ويعزز المبيعات. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "pitstop_motorsports_tn",
+      "company": "Pitstop Motorsports TN",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. يمكنكم تعزيز حضوركم عبر فيديو موشن‑جرافيك يبرز خدمات الصيانة والسباقات، ما يجذب عشاق السيارات ويزيد الحجوزات. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "pixels.design.ai",
+      "company": "Pixels Design AI",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. نقترح بناء موقع بواجهة تفاعلية تُظهر نماذج التصميم بالذكاء الاصطناعي، مما سيجذب عملاء جدد يبحثون عن إبداع رقمي. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "powerbarbershop25",
+      "company": "Power Barbershop 25",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. يمكنكم الحصول على موقع حجز مواعيد إلكتروني متكامل مع عرض فيديو موشن‑جرافيك يوضح خدمات الحلاقة، ما سيزيد عدد العملاء. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "pr_design.ma",
+      "company": "PR Design MA",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. نوصي بإنشاء موقع محفظة أعمال حديث يدمج عروض فيديو موشن‑جرافيك لأحدث الحملات، لجذب عملاء تسويق جدد. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "printart.iq",
+      "company": "PrintArt IQ",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. اقتراحنا هو موقع إلكتروني يتيح عرض طباعة ثلاثية الأبعاد وفيديو موشن‑جرافيك يوضح عملية الإنتاج، لجذب طلبات طباعة أكبر. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "profe_fanyano_de_espanol",
+      "company": "Profe Fanyano de Español",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. يمكنكم تحسين حضوركم عبر موقع تعليمي يضم دروسًا فيديوية موشن‑جرافيك لتسهيل الفهم، ما سيزيد عدد المتعلمين. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "professional.academy_batna",
+      "company": "Professional Academy Batna",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. ننصح بإنشاء منصة إلكترونية تدمج جداول دروس موشن‑جرافيك تفاعلية، لجذب طلاب جدد وتسهيل التسجيل. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "promo.shop16",
+      "company": "Promo Shop 16",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. نقترح موقع تجارة إلكترونية حديث مع فيديو موشن‑جرافيك يبرز العروض الترويجية، ما سيزيد حركة المشتريات. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "r_h_auto",
+      "company": "R H Auto",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. يمكنكم تعزيز المبيعات عبر موقع يعرض خدمات الصيانة مع موشن‑جرافيك يوضح عملية الفحص، لجذب عملاء جدد. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "r_mask_to_space",
+      "company": "R Mask to Space",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. نوصي بإنشاء موقع يضم فيديو موشن‑جرافيك يوضح كيفية استخدام الأقنعة في الفضاء، ما سيجذب مهتمين بالعلوم والتقنية. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "raedjamall",
+      "company": "Raedja Mall",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. اقتراحنا هو موقع تسوق إلكتروني يدمج جولة موشن‑جرافيك داخل المتجر، ما سيزيد وقت التصفح والشراء. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "rahhal1print",
+      "company": "Rahhal 1 Print",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. يمكنكم تحسين طلبات الطباعة عبر موقع يضم فيديو موشن‑جرافيك يوضح خيارات الورق والحبر، لجذب عملاء أكثر. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "rantech.art.supplies",
+      "company": "Rantech Art Supplies",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. ننصح بإنشاء موقع يضم معرضًا موشن‑جرافيك لمنتجات الفنون، ما سيزيد الوعي بالمنتج ويعزز المبيعات. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
+    },
+    {
+      "handle": "rassoft_for_electronics",
+      "company": "Rassoft for Electronics",
+      "website": "",
+      "pitch": "نحن نلاحظ أنكم تتابعون @websipe.iq. نقترح موقع تقني يضم فيديو موشن‑جرافيك يوضح وظائف الأجهزة الإلكترونية، ما سيجذب عملاء يبحثون عن حلول متميزة. للمزيد تواصلوا عبر WhatsApp: https://wa.me/9647738901404",
+      "added_at": "2026-12-27T14:07:53.118362+00:00"
     }
   ],
   "wa_queue": [
@@ -2867,8 +3002,22 @@
       "website": "https://alhodaithi.com/ar/",
       "pitch": "Websipe تُقدّم حلولًا رقمية متكاملة لتسريع وتحديث المواقع وتطبيقات الأعمال، مع تركيز على تحسين الأداء وتجربة المستخدم.",
       "added_at": "2026-12-26T13:54:08.113031+00:00"
+    },
+    {
+      "phone": "97430102223",
+      "company": "Doha Travel and Tourism",
+      "website": "https://dohatravelandtourism.com/ar/contact",
+      "pitch": "نحو تجربة قطر المثالية عبر تحسين حجز الرحلات وتكامل أتمتة الموقع.",
+      "added_at": "2026-12-27T14:07:04.191531+00:00"
+    },
+    {
+      "phone": "966920006776",
+      "company": "أفضل عيادة جلدية وتجميل بجدة",
+      "website": "https://www.starssmile.com/services/lyzar",
+      "pitch": "نقدم ترقية مجانية بقيمة 1000 دولار لموقعكم تشمل تحسين السرعة وإضافة أتمتة، مقابل إبراز المشروع في محفظتنا.",
+      "added_at": "2026-12-27T14:07:34.162963+00:00"
     }
   ],
-  "last_run": "2026-12-26 13:54 UTC",
-  "last_summary": "فُحصت 7 | إيميلات 4 | انستا +18 | واتساب +2"
+  "last_run": "2026-12-27 14:07 UTC",
+  "last_summary": "فُحصت 5 | إيميلات 3 | انستا +16 | واتساب +2"
 }
