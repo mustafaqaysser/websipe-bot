@@ -165,7 +165,12 @@
     "qatartourism.com",
     "starssmile.com",
     "tebcan.com",
-    "tabibgroup.net"
+    "tabibgroup.net",
+    "trela.ae",
+    "udb.ae",
+    "dentist-in-dubai.com",
+    "services.dha.gov.ae",
+    "aldehyafaclinic.com"
   ],
   "sent_emails": [
     {
@@ -653,6 +658,24 @@
       "email": "info@starssmiledc.com",
       "domain": "starssmile.com",
       "sent_at": "2026-12-27T14:07:34.162963+00:00"
+    },
+    {
+      "company": "تريلا شحن في دبي , الإمارات",
+      "email": "m.zolcol@gmail.com",
+      "domain": "trela.ae",
+      "sent_at": "2026-12-31T14:58:53.481657+00:00"
+    },
+    {
+      "company": "الشحن الجوي التجاري في دبي",
+      "email": "info@udb.ae",
+      "domain": "udb.ae",
+      "sent_at": "2026-12-31T14:59:05.527442+00:00"
+    },
+    {
+      "company": "عيادة الدكتور الاحمد لطب الأسنان ش ذ م م",
+      "email": "info@dral.ae",
+      "domain": "services.dha.gov.ae",
+      "sent_at": "2026-12-31T14:59:32.613765+00:00"
     }
   ],
   "ig_queue": [
@@ -2979,6 +3002,125 @@
       "website": "",
       "pitch": "نشكر متابعتكم لحساب @websipe.iq. إنشاء موقع حديث يعرض خدماتكم مع فيديوهات توضيحية سيجذب عملاء جدد ويعزز من مصداقيتكم. للتواصل عبر الواتساب: https://wa.me/9647738901404",
       "added_at": "2026-12-30T14:47:53.525650+00:00"
+    },
+    {
+      "handle": "dr.shadiasnan",
+      "company": "عيادة الأسنان في دبي",
+      "website": "https://dentist-in-dubai.com/contact/",
+      "pitch": "نحو تجربة رقمية متكاملة لعيادتكم",
+      "added_at": "2026-12-31T14:59:24.153449+00:00"
+    },
+    {
+      "handle": "aldehyafaclinic",
+      "company": "Al Deyahfa Dental Center",
+      "website": "https://aldehyafaclinic.com/",
+      "pitch": "Websipe تقدم حلول ويب متكاملة لتعزيز تجربة المرضى وزيادة حجوزات العيادة عبر الإنترنت.",
+      "added_at": "2026-12-31T14:59:51.014106+00:00"
+    },
+    {
+      "handle": "stores_bache_",
+      "company": "Stores Bache",
+      "website": "",
+      "pitch": "نلاحظ أنكم تتابعون @websipe.iq. من خلال موقع إلكتروني حديث يعرض منتجاتكم بصور عالية الجودة وتفاصيل واضحة، ستزيدون من ثقة العملاء وتعددوا المبيعات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "sz.archi_design",
+      "company": "SZ Archi Design",
+      "website": "",
+      "pitch": "نرى أنكم تتابعون @websipe.iq. إنشاء معرض أعمال تفاعلي على موقعكم سيُظهر تصاميمكم المعمارية بشكل جذاب ويساعد على جذب عملاء جدد. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "taj_tech_4595",
+      "company": "Taj Tech",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. تطوير موقع تقني يضم شريط فيديو توضيحي للمنتجات سيعزز من فهم العملاء ويزيد الطلب. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "tammamalmallohi",
+      "company": "Tammam Al Mallohi",
+      "website": "",
+      "pitch": "نرى أنكم تتابعون @websipe.iq. موقع شخصي بتصميم حديث يضم معرضاً للإنجازات سيعطي مصداقية أكبر ويجذب عملاء محتملين. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "tech_sub_ai",
+      "company": "Tech Sub AI",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. إضافة فيديو موشن جرافيك يشرح حلول الذكاء الاصطناعي سيزيد من اهتمام العملاء ويعزز المبيعات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "think_architecte",
+      "company": "Think Architecte",
+      "website": "",
+      "pitch": "نرى أنكم تتابعون @websipe.iq. موقع إلكتروني يضم جولة ثلاثية الأبعاد لمشاريعكم سيجذب عملاء يبحثون عن إبداع معماري. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "tofaha_market",
+      "company": "Tofaha Market",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. إنشاء متجر إلكتروني متكامل مع عرض فيديو للمنتجات سيزيد من عدد الزوار والتحويلات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "tony_furniture1",
+      "company": "Tony Furniture",
+      "website": "",
+      "pitch": "نرى أنكم تتابعون @websipe.iq. موقع حديث يضم فيديو موشن جرافيك يبرز جودة الأثاث سيجذب زبائن جدد ويعزز المبيعات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "tradingislandeg",
+      "company": "Trading Island EG",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. موقع تجاري يضم كتالوجًا ديناميكيًا وفيديو تعريفي سيساعدكم على توسيع قاعدة العملاء. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "travel_rahal",
+      "company": "Travel Rahal",
+      "website": "",
+      "pitch": "نرى أنكم تتابعون @websipe.iq. إنشاء موقع سفر مع فيديو موشن يروي تجارب الرحلات سيجذب مسافرين جدد. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "traveler_12756km",
+      "company": "Traveler 12756km",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. موقع شخصي يضم Reel موشن جرافيك للرحلات سيزيد من متابعيكم ويجذب عملاء خدمات السفر. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "traveller_silent",
+      "company": "Traveller Silent",
+      "website": "",
+      "pitch": "نرى أنكم تتابعون @websipe.iq. إضافة فيديو قصير موشن يبرز وجهاتكم الهادئة سيجذب مسافرين يبحثون عن تجربة فريدة. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "travelwithahmedezzat",
+      "company": "Travel with Ahmed Ezzat",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. موقع حديث مع Reel موشن يوضح جولاتكم سيزيد من حجوزاتكم ويجذب عملاء جدد. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "triple.crown.design",
+      "company": "Triple Crown Design",
+      "website": "",
+      "pitch": "نرى أنكم تتابعون @websipe.iq. موقع يضم معرضًا تفاعليًا وفيديو موشن يوضح أسلوبكم سيجذب عملاء يبحثون عن تصاميم فريدة. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
+    },
+    {
+      "handle": "trust_trading_371",
+      "company": "Trust Trading",
+      "website": "",
+      "pitch": "نلاحظ متابعتكم لـ @websipe.iq. إنشاء موقع تجاري مع فيديو توضيحي لمنتجاتكم سيعزز الثقة ويزيد من حجم المبيعات. للتواصل عبر الواتساب: https://wa.me/9647738901404",
+      "added_at": "2026-12-31T14:59:53.667433+00:00"
     }
   ],
   "wa_queue": [
@@ -3331,8 +3473,29 @@
       "website": "https://www.starssmile.com/services/lyzar",
       "pitch": "نقدم ترقية مجانية بقيمة 1000 دولار لموقعكم تشمل تحسين السرعة وإضافة أتمتة، مقابل إبراز المشروع في محفظتنا.",
       "added_at": "2026-12-27T14:07:34.162963+00:00"
+    },
+    {
+      "phone": "97145469094",
+      "company": "الشحن الجوي التجاري في دبي",
+      "website": "https://udb.ae/services/air-freight-dubai/",
+      "pitch": "نُحسّن مواقع الشركات اللوجستية لتزيد الظهور وتُسهل عمليات الحجز عبر أتمتة ذكية.",
+      "added_at": "2026-12-31T14:59:05.527442+00:00"
+    },
+    {
+      "phone": "971585441904",
+      "company": "عيادة الأسنان في دبي",
+      "website": "https://dentist-in-dubai.com/contact/",
+      "pitch": "نحو تجربة رقمية متكاملة لعيادتكم",
+      "added_at": "2026-12-31T14:59:24.153449+00:00"
+    },
+    {
+      "phone": "97143434342",
+      "company": "Al Deyahfa Dental Center",
+      "website": "https://aldehyafaclinic.com/",
+      "pitch": "Websipe تقدم حلول ويب متكاملة لتعزيز تجربة المرضى وزيادة حجوزات العيادة عبر الإنترنت.",
+      "added_at": "2026-12-31T14:59:51.014106+00:00"
     }
   ],
-  "last_run": "2026-12-30 14:47 UTC",
-  "last_summary": "فُحصت 0 | إيميلات 0 | انستا +15 | واتساب +0"
+  "last_run": "2026-12-31 14:59 UTC",
+  "last_summary": "فُحصت 5 | إيميلات 3 | انستا +17 | واتساب +3"
 }
